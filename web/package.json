@@ -1,0 +1,10 @@
+{
+  "name": "star-paws",
+  "private": true,
+  "scripts": {"build":"node build.cjs", "test":"node test.cjs"},
+  "dependencies": {
+    "esbuild": "^0.25.12",
+    "playwright-core": "^1.50.1",
+    "sharp": "^0.34.5"
+  }
+}

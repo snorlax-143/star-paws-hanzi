@@ -1,6 +1,19 @@
 # 星爪识字队
 
-面向儿童的离线中文识字游戏，使用 Godot 4.7.2 制作。每局五个字，支持 Windows 64 位、手柄、键盘和鼠标。进入地图后可以自由选游戏，或去右下角的「星球任务」听故事、收集勋章。
+**[在线玩《星爪识字队》](https://snorlax-143.github.io/star-paws-hanzi/)** · [下载离线 HTML 单文件](https://github.com/snorlax-143/star-paws-hanzi/raw/refs/heads/main/game-build/StarPaws.html) · [网页源码与构建](web/README.md)
+
+跟着星豆认字，开工程车挖宝、找小动物、驾驶星舰。网页版有 1,100 张字卡、七种小游戏、12 个星球和 36 关任务，支持鼠标、触屏、键盘和标准手柄。
+
+### 网页版怎么玩
+
+- 想学某个字，点击地图上的「我想学」或按 `/`，输入「大」、`da` 或 `da4`。点击候选字，或按回车学习第一个字。输入中文时先用输入法选字。查字在本地完成，不申请麦克风权限。
+- 选一个游戏，出发前先学五个字。看词图、读例句，点田字格重播笔顺。选字答错后可以再试，「识字本」会收集需要再练的字。单独查字后可以直接练这一个字。
+- 方向键选择，回车确认，Esc 返回或暂停。手柄 A 确认、B 返回、X 使用本关技能、Y 重听或翻牌提示。星舰用 WASD 或左摇杆驾驶，方向键或十字键选字。
+- 普通话领读使用浏览器的语音合成，发音取决于设备上的语音支持，可以在设置里关闭。进度存在当前浏览器里，网页版、离线 HTML 和 Windows 版各自存档。
+
+### Windows 版
+
+原有的 Godot 4.7.2 版支持 Windows 64 位、手柄、键盘和鼠标。下方截图和详细操作说明来自 Windows 版。
 
 [Windows 便携版](https://github.com/snorlax-143/star-paws-hanzi/releases/latest) · [玩法与手柄说明](game-build/玩法说明.txt) · [Godot 工程](game/project.godot) · [构建和测试](game-source/README.md)
 

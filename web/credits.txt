@@ -1,0 +1,12 @@
+星爪识字队 · HTML 版
+https://github.com/snorlax-143/star-paws-hanzi
+
+场景、原创角色、游戏标志、伙伴和工程车沿用本项目的原创插画，使用 ImageGen 制作。
+课程以《义务教育语文课程标准（2022 年版）》基本字及《通用规范汉字表》一级字为基础，自编选字和课次。拼音由 pypinyin 生成初稿并按语境校订。字卡只讲所选例词里的一种意思。
+字形故事参考香港中文大学《汉语多功能字库》https://humanum.arts.cuhk.edu.hk/Lexis/lexi-mf/
+“记字妙招”是认字联想，不作为字源解释。
+Microsoft Fluent Emoji 3D, MIT, https://github.com/microsoft/fluentui-emoji/tree/1ffb34c752ecf5d402f04cfb4b392c77f57c54bc
+ChineseCharacters, Apache 2.0, https://github.com/lqfeng/ChineseCharacters/tree/6f6538e0ecc780c3e73d1c12ca3c7ba91fee82e1
+笔顺来自 Hanzi Writer Data 2.0.1 (Make Me a Hanzi)，Arphic Public License。
+网页将 1,100 字的笔画中线缩放并量化为 8 位坐标，用于笔顺示意。
+Star Paws, 2026-12-16. pen.bin contains quantized and rescaled stroke medians, distributed under the Arphic Public License. Source data and build script available at https://github.com/snorlax-143/star-paws-hanzi/tree/main/web

@@ -2,6 +2,11 @@
 *.bank binary
 *.ogg binary
 *.png binary
+*.webp binary
+*.bin binary
+game-build/StarPaws.html -diff
+game/data/handwriting.json -diff
+game/licenses/ARPHICPL.TXT -text whitespace=-blank-at-eol
 *.ico binary
 *.wav binary
 *.csv text eol=crlf
