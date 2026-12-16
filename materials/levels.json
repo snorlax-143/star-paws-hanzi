@@ -1,0 +1,68 @@
+[
+ {
+  "level": 1,
+  "name": "身边的事物",
+  "start": 1,
+  "end": 100
+ },
+ {
+  "level": 2,
+  "name": "日常生活",
+  "start": 101,
+  "end": 200
+ },
+ {
+  "level": 3,
+  "name": "动作和句子",
+  "start": 201,
+  "end": 300
+ },
+ {
+  "level": 4,
+  "name": "家人和对话",
+  "start": 301,
+  "end": 400
+ },
+ {
+  "level": 5,
+  "name": "常见事物",
+  "start": 401,
+  "end": 500
+ },
+ {
+  "level": 6,
+  "name": "衣食住行",
+  "start": 501,
+  "end": 600
+ },
+ {
+  "level": 7,
+  "name": "观察自然",
+  "start": 601,
+  "end": 700
+ },
+ {
+  "level": 8,
+  "name": "学校与城市",
+  "start": 701,
+  "end": 800
+ },
+ {
+  "level": 9,
+  "name": "动手做事",
+  "start": 801,
+  "end": 900
+ },
+ {
+  "level": 10,
+  "name": "读长一点的词",
+  "start": 901,
+  "end": 1000
+ },
+ {
+  "level": 11,
+  "name": "挑战复杂字形",
+  "start": 1001,
+  "end": 1100
+ }
+]

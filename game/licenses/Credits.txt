@@ -1,0 +1,14 @@
+星爪识字队  1.0  |  Star Paws
+
+识字范围取自《义务教育语文课程标准（2022 年版）》的 300 个基本字和《通用规范汉字表》一级字表。课次为本作自行编排。汉字字序核对了 ChineseCharacters 的一级字表，提取字形、笔画并关联词语与例句。拼音初稿由 pypinyin 生成，经语境修订。部分音节保留字典本调。领读为本机 Windows 普通话合成语音。
+
+场景、原创角色、游戏标志、矿石、伙伴与工程车使用内置 imagegen 制作。识字示意图另含 Microsoft Fluent Emoji 3D 图标，数字和时间图由其中的图标组合。音乐、音效使用本作的音频生成程序合成。
+
+Microsoft Fluent Emoji • Copyright (c) Microsoft Corporation • MIT
+https://github.com/microsoft/fluentui-emoji/tree/1ffb34c752ecf5d402f04cfb4b392c77f57c54bc
+ChineseCharacters • Apache License 2.0
+https://github.com/lqfeng/ChineseCharacters/tree/6f6538e0ecc780c3e73d1c12ca3c7ba91fee82e1
+Godot Engine 4.7.2 • https://godotengine.org/license/ 
+https://godotengine.org/license/third-party-licenses/
+
+发行时请一并保留本目录的许可和署名。

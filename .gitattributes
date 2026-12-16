@@ -1,0 +1,8 @@
+* text=auto eol=lf
+*.bank binary
+*.ogg binary
+*.png binary
+*.ico binary
+*.wav binary
+*.csv text eol=crlf
+game-build/*.txt text eol=crlf

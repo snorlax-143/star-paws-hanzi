@@ -1,0 +1,1099 @@
+﻿图片,源文件或网址
+vehicles/backhoe.png,source/vehicles-3.png #1
+vehicles/bucket_truck.png,source/vehicles-2.png #4
+vehicles/bulldozer.png,source/vehicles-1.png #2
+vehicles/crawler_crane.png,source/vehicles-3.png #5
+vehicles/drill.png,source/vehicles-3.png #2
+vehicles/dump_truck.png,source/vehicles-1.png #4
+vehicles/excavator.png,source/vehicles-1.png #1
+vehicles/forklift.png,source/vehicles-2.png #2
+vehicles/grader.png,source/vehicles-2.png #5
+vehicles/loader.png,source/vehicles-1.png #3
+vehicles/mixer.png,source/vehicles-1.png #6
+vehicles/mobile_crane.png,source/vehicles-2.png #1
+vehicles/paver.png,source/vehicles-2.png #6
+vehicles/road_roller.png,source/vehicles-1.png #5
+vehicles/scissor_lift.png,source/vehicles-3.png #6
+vehicles/skid_steer.png,source/vehicles-3.png #3
+vehicles/sprinkler.png,source/vehicles-2.png #3
+vehicles/sweeper.png,source/vehicles-3.png #4
+words/count_1.png,Fluent Emoji / tools/diagrams.cjs
+words/count_10.png,Fluent Emoji / tools/diagrams.cjs
+words/count_2.png,Fluent Emoji / tools/diagrams.cjs
+words/count_3.png,Fluent Emoji / tools/diagrams.cjs
+words/count_4.png,Fluent Emoji / tools/diagrams.cjs
+words/count_5.png,Fluent Emoji / tools/diagrams.cjs
+words/count_6.png,Fluent Emoji / tools/diagrams.cjs
+words/count_7.png,Fluent Emoji / tools/diagrams.cjs
+words/count_8.png,Fluent Emoji / tools/diagrams.cjs
+words/count_9.png,Fluent Emoji / tools/diagrams.cjs
+words/day_daily.png,Fluent Emoji / tools/diagrams.cjs
+words/day_today.png,Fluent Emoji / tools/diagrams.cjs
+words/day_tomorrow.png,Fluent Emoji / tools/diagrams.cjs
+words/day_yesterday.png,Fluent Emoji / tools/diagrams.cjs
+words/scene_01_01.png,source/dictionary-1.png #1
+words/scene_01_02.png,source/dictionary-1.png #2
+words/scene_01_03.png,source/dictionary-1.png #3
+words/scene_01_04.png,source/dictionary-1.png #4
+words/scene_01_05.png,source/dictionary-1.png #5
+words/scene_01_06.png,source/dictionary-1.png #6
+words/scene_01_07.png,source/dictionary-1.png #7
+words/scene_01_08.png,source/dictionary-1.png #8
+words/scene_01_09.png,source/dictionary-1.png #9
+words/scene_01_10.png,source/dictionary-1.png #10
+words/scene_01_11.png,source/dictionary-1.png #11
+words/scene_01_12.png,source/dictionary-1.png #12
+words/scene_01_13.png,source/dictionary-1.png #13
+words/scene_01_14.png,source/dictionary-1.png #14
+words/scene_01_15.png,source/dictionary-1.png #15
+words/scene_01_16.png,source/dictionary-1.png #16
+words/scene_02_01.png,source/dictionary-2.png #1
+words/scene_02_02.png,source/dictionary-2.png #2
+words/scene_02_03.png,source/dictionary-2.png #3
+words/scene_02_04.png,source/dictionary-2.png #4
+words/scene_02_05.png,source/dictionary-2.png #5
+words/scene_02_06.png,source/dictionary-2.png #6
+words/scene_02_07.png,source/dictionary-2.png #7
+words/scene_02_08.png,source/dictionary-2.png #8
+words/scene_02_09.png,source/dictionary-2.png #9
+words/scene_02_10.png,source/dictionary-2.png #10
+words/scene_02_11.png,source/dictionary-2.png #11
+words/scene_02_12.png,source/dictionary-2.png #12
+words/scene_02_13.png,source/dictionary-2.png #13
+words/scene_02_14.png,source/dictionary-2.png #14
+words/scene_02_15.png,source/dictionary-2.png #15
+words/scene_02_16.png,source/dictionary-2.png #16
+words/scene_03_01.png,source/dictionary-3.png #1
+words/scene_03_02.png,source/dictionary-3.png #2
+words/scene_03_03.png,source/dictionary-3.png #3
+words/scene_03_04.png,source/dictionary-3.png #4
+words/scene_03_05.png,source/dictionary-3.png #5
+words/scene_03_06.png,source/dictionary-3.png #6
+words/scene_03_07.png,source/dictionary-3.png #7
+words/scene_03_08.png,source/dictionary-3.png #8
+words/scene_03_09.png,source/dictionary-3.png #9
+words/scene_03_10.png,source/dictionary-3.png #10
+words/scene_03_11.png,source/dictionary-3.png #11
+words/scene_03_12.png,source/dictionary-3.png #12
+words/scene_03_13.png,source/dictionary-3.png #13
+words/scene_03_14.png,source/dictionary-3.png #14
+words/scene_03_15.png,source/dictionary-3.png #15
+words/scene_03_16.png,source/dictionary-3.png #16
+words/scene_04_01.png,source/dictionary-4.png #1
+words/scene_04_02.png,source/dictionary-4.png #2
+words/scene_04_03.png,source/dictionary-4.png #3
+words/scene_04_04.png,source/dictionary-4.png #4
+words/scene_04_05.png,source/dictionary-4.png #5
+words/scene_04_06.png,source/dictionary-4.png #6
+words/scene_04_07.png,source/dictionary-4.png #7
+words/scene_04_08.png,source/dictionary-4.png #8
+words/scene_04_09.png,source/dictionary-4.png #9
+words/scene_04_10.png,source/dictionary-4.png #10
+words/scene_04_11.png,source/dictionary-4.png #11
+words/scene_04_12.png,source/dictionary-4.png #12
+words/scene_04_13.png,source/dictionary-4.png #13
+words/scene_04_14.png,source/dictionary-4.png #14
+words/scene_04_15.png,source/dictionary-4.png #15
+words/scene_04_16.png,source/dictionary-4.png #16
+words/scene_05_01.png,source/dictionary-5.png #1
+words/scene_05_02.png,source/dictionary-5.png #2
+words/scene_05_03.png,source/dictionary-5.png #3
+words/scene_05_04.png,source/dictionary-5.png #4
+words/scene_05_05.png,source/dictionary-5.png #5
+words/scene_05_06.png,source/dictionary-5.png #6
+words/scene_05_07.png,source/dictionary-5.png #7
+words/scene_05_08.png,source/dictionary-5.png #8
+words/scene_05_09.png,source/dictionary-5.png #9
+words/scene_05_10.png,source/dictionary-5.png #10
+words/scene_05_11.png,source/dictionary-5.png #11
+words/scene_05_12.png,source/dictionary-5.png #12
+words/scene_05_13.png,source/dictionary-5.png #13
+words/scene_05_14.png,source/dictionary-5.png #14
+words/scene_05_15.png,source/dictionary-5.png #15
+words/scene_05_16.png,source/dictionary-5.png #16
+words/scene_06_01.png,source/dictionary-6.png #1
+words/scene_06_02.png,source/dictionary-6.png #2
+words/scene_06_03.png,source/dictionary-6.png #3
+words/scene_06_04.png,source/dictionary-6.png #4
+words/scene_06_05.png,source/dictionary-6.png #5
+words/scene_06_06.png,source/dictionary-6.png #6
+words/scene_06_07.png,source/dictionary-6.png #7
+words/scene_06_08.png,source/dictionary-6.png #8
+words/scene_06_09.png,source/dictionary-6.png #9
+words/scene_06_10.png,source/dictionary-6.png #10
+words/scene_06_11.png,source/dictionary-6.png #11
+words/scene_06_12.png,source/dictionary-6.png #12
+words/scene_06_13.png,source/dictionary-6.png #13
+words/scene_06_14.png,source/dictionary-6.png #14
+words/scene_06_15.png,source/dictionary-6.png #15
+words/scene_06_16.png,source/dictionary-6.png #16
+words/scene_07_01.png,source/dictionary-7.png #1
+words/scene_07_02.png,source/dictionary-7.png #2
+words/scene_07_03.png,source/dictionary-7.png #3
+words/scene_07_04.png,source/dictionary-7.png #4
+words/scene_07_05.png,source/dictionary-7.png #5
+words/scene_07_06.png,source/dictionary-7.png #6
+words/scene_07_07.png,source/dictionary-7.png #7
+words/scene_07_08.png,source/dictionary-7.png #8
+words/scene_07_09.png,source/dictionary-7.png #9
+words/scene_07_10.png,source/dictionary-7.png #10
+words/scene_07_11.png,source/dictionary-7.png #11
+words/scene_07_12.png,source/dictionary-7.png #12
+words/scene_07_13.png,source/dictionary-7.png #13
+words/scene_07_14.png,source/dictionary-7.png #14
+words/scene_07_15.png,source/dictionary-7.png #15
+words/scene_07_16.png,source/dictionary-7.png #16
+words/scene_08_01.png,source/dictionary-8.png #1
+words/scene_08_02.png,source/dictionary-8.png #2
+words/scene_08_03.png,source/dictionary-8.png #3
+words/scene_08_04.png,source/dictionary-8.png #4
+words/scene_08_05.png,source/dictionary-8.png #5
+words/scene_08_06.png,source/dictionary-8.png #6
+words/scene_08_07.png,source/dictionary-8.png #7
+words/scene_08_08.png,source/dictionary-8.png #8
+words/scene_08_09.png,source/dictionary-8.png #9
+words/scene_08_10.png,source/dictionary-8.png #10
+words/scene_08_11.png,source/dictionary-8.png #11
+words/scene_08_12.png,source/dictionary-8.png #12
+words/scene_08_13.png,source/dictionary-8.png #13
+words/scene_08_14.png,source/dictionary-8.png #14
+words/scene_08_15.png,source/dictionary-8.png #15
+words/scene_08_16.png,source/dictionary-8.png #16
+words/scene_09_01.png,source/dictionary-9.png #1
+words/scene_09_02.png,source/dictionary-9.png #2
+words/scene_09_03.png,source/dictionary-9.png #3
+words/scene_09_04.png,source/dictionary-9.png #4
+words/scene_09_05.png,source/dictionary-9.png #5
+words/scene_09_06.png,source/dictionary-9.png #6
+words/scene_09_07.png,source/dictionary-9.png #7
+words/scene_09_08.png,source/dictionary-9.png #8
+words/scene_09_09.png,source/dictionary-9.png #9
+words/scene_09_10.png,source/dictionary-9.png #10
+words/scene_09_11.png,source/dictionary-9.png #11
+words/scene_09_12.png,source/dictionary-9.png #12
+words/scene_09_13.png,source/dictionary-9.png #13
+words/scene_09_14.png,source/dictionary-9.png #14
+words/scene_09_15.png,source/dictionary-9.png #15
+words/scene_09_16.png,source/dictionary-9.png #16
+words/scene_10_01.png,source/dictionary-10.png #1
+words/scene_10_02.png,source/dictionary-10.png #2
+words/scene_10_03.png,source/dictionary-10.png #3
+words/scene_10_04.png,source/dictionary-10.png #4
+words/scene_10_05.png,source/dictionary-10.png #5
+words/scene_10_06.png,source/dictionary-10.png #6
+words/scene_10_07.png,source/dictionary-10.png #7
+words/scene_10_08.png,source/dictionary-10.png #8
+words/scene_10_09.png,source/dictionary-10.png #9
+words/scene_10_10.png,source/dictionary-10.png #10
+words/scene_10_11.png,source/dictionary-10.png #11
+words/scene_10_12.png,source/dictionary-10.png #12
+words/scene_10_13.png,source/dictionary-10.png #13
+words/scene_10_14.png,source/dictionary-10.png #14
+words/scene_10_15.png,source/dictionary-10.png #15
+words/scene_10_16.png,source/dictionary-10.png #16
+words/scene_11_01.png,source/dictionary-11.png #1
+words/scene_11_02.png,source/dictionary-11.png #2
+words/scene_11_03.png,source/dictionary-11.png #3
+words/scene_11_04.png,source/dictionary-11.png #4
+words/scene_11_05.png,source/dictionary-11.png #5
+words/scene_11_06.png,source/dictionary-11.png #6
+words/scene_11_07.png,source/dictionary-11.png #7
+words/scene_11_08.png,source/dictionary-11.png #8
+words/scene_11_09.png,source/dictionary-11.png #9
+words/scene_11_10.png,source/dictionary-11.png #10
+words/scene_11_11.png,source/dictionary-11.png #11
+words/scene_11_12.png,source/dictionary-11.png #12
+words/scene_11_13.png,source/dictionary-11.png #13
+words/scene_11_14.png,source/dictionary-11.png #14
+words/scene_11_15.png,source/dictionary-11.png #15
+words/scene_11_16.png,source/dictionary-11.png #16
+words/scene_12_01.png,source/dictionary-12.png #1
+words/scene_12_02.png,source/dictionary-12.png #2
+words/scene_12_03.png,source/dictionary-12.png #3
+words/scene_12_04.png,source/dictionary-12.png #4
+words/scene_12_05.png,source/dictionary-12.png #5
+words/scene_12_06.png,source/dictionary-12.png #6
+words/scene_12_07.png,source/dictionary-12.png #7
+words/scene_12_08.png,source/dictionary-12.png #8
+words/scene_12_09.png,source/dictionary-12.png #9
+words/scene_12_10.png,source/dictionary-12.png #10
+words/scene_12_11.png,source/dictionary-12.png #11
+words/scene_12_12.png,source/dictionary-12.png #12
+words/scene_12_13.png,source/dictionary-12.png #13
+words/scene_12_14.png,source/dictionary-12.png #14
+words/scene_12_15.png,source/dictionary-12.png #15
+words/scene_12_16.png,source/dictionary-12.png #16
+words/scene_13_01.png,source/dictionary-13.png #1
+words/scene_13_02.png,source/dictionary-13.png #2
+words/scene_13_03.png,source/dictionary-13.png #3
+words/scene_13_04.png,source/dictionary-13.png #4
+words/scene_13_05.png,source/dictionary-13.png #5
+words/scene_13_06.png,source/dictionary-13.png #6
+words/scene_13_07.png,source/dictionary-13.png #7
+words/scene_13_08.png,source/dictionary-13.png #8
+words/scene_13_09.png,source/dictionary-13.png #9
+words/scene_13_10.png,source/dictionary-13.png #10
+words/scene_13_11.png,source/dictionary-13.png #11
+words/scene_13_12.png,source/dictionary-13.png #12
+words/scene_13_13.png,source/dictionary-13.png #13
+words/scene_13_14.png,source/dictionary-13.png #14
+words/scene_13_15.png,source/dictionary-13.png #15
+words/scene_13_16.png,source/dictionary-13.png #16
+words/scene_14_01.png,source/dictionary-14.png #1
+words/scene_14_02.png,source/dictionary-14.png #2
+words/scene_14_03.png,source/dictionary-14.png #3
+words/scene_14_04.png,source/dictionary-14.png #4
+words/scene_14_05.png,source/dictionary-14.png #5
+words/scene_14_06.png,source/dictionary-14.png #6
+words/scene_14_07.png,source/dictionary-14.png #7
+words/scene_14_08.png,source/dictionary-14.png #8
+words/scene_14_09.png,source/dictionary-14.png #9
+words/scene_14_10.png,source/dictionary-14.png #10
+words/scene_14_11.png,source/dictionary-14.png #11
+words/scene_14_12.png,source/dictionary-14.png #12
+words/scene_14_13.png,source/dictionary-14.png #13
+words/scene_14_14.png,source/dictionary-14.png #14
+words/scene_14_15.png,source/dictionary-14.png #15
+words/scene_14_16.png,source/dictionary-14.png #16
+words/scene_15_01.png,source/dictionary-15.png #1
+words/scene_15_02.png,source/dictionary-15.png #2
+words/scene_15_03.png,source/dictionary-15.png #3
+words/scene_15_04.png,source/dictionary-15.png #4
+words/scene_15_05.png,source/dictionary-15.png #5
+words/scene_15_06.png,source/dictionary-15.png #6
+words/scene_15_07.png,source/dictionary-15.png #7
+words/scene_15_08.png,source/dictionary-15.png #8
+words/scene_15_09.png,source/dictionary-15.png #9
+words/scene_15_10.png,source/dictionary-15.png #10
+words/scene_15_11.png,source/dictionary-15.png #11
+words/scene_15_12.png,source/dictionary-15.png #12
+words/scene_15_13.png,source/dictionary-15.png #13
+words/scene_15_14.png,source/dictionary-15.png #14
+words/scene_15_15.png,source/dictionary-15.png #15
+words/scene_15_16.png,source/dictionary-15.png #16
+words/scene_16_01.png,source/dictionary-16.png #1
+words/scene_16_02.png,source/dictionary-16.png #2
+words/scene_16_03.png,source/dictionary-16.png #3
+words/scene_16_04.png,source/dictionary-16.png #4
+words/scene_16_05.png,source/dictionary-16.png #5
+words/scene_16_06.png,source/dictionary-16.png #6
+words/scene_16_07.png,source/dictionary-16.png #7
+words/scene_16_08.png,source/dictionary-16.png #8
+words/scene_16_09.png,source/dictionary-16.png #9
+words/scene_16_10.png,source/dictionary-16.png #10
+words/scene_16_11.png,source/dictionary-16.png #11
+words/scene_16_12.png,source/dictionary-16.png #12
+words/scene_16_13.png,source/dictionary-16.png #13
+words/scene_16_14.png,source/dictionary-16.png #14
+words/scene_16_15.png,source/dictionary-16.png #15
+words/scene_16_16.png,source/dictionary-16.png #16
+words/scene_17_01.png,source/dictionary-17.png #1
+words/scene_17_02.png,source/dictionary-17.png #2
+words/scene_17_03.png,source/dictionary-17.png #3
+words/scene_17_04.png,source/dictionary-17.png #4
+words/scene_17_05.png,source/dictionary-17.png #5
+words/scene_17_06.png,source/dictionary-17.png #6
+words/scene_17_07.png,source/dictionary-17.png #7
+words/scene_17_08.png,source/dictionary-17.png #8
+words/scene_17_09.png,source/dictionary-17.png #9
+words/scene_17_10.png,source/dictionary-17.png #10
+words/scene_17_11.png,source/dictionary-17.png #11
+words/scene_17_12.png,source/dictionary-17.png #12
+words/scene_17_13.png,source/dictionary-17.png #13
+words/scene_17_14.png,source/dictionary-17.png #14
+words/scene_17_15.png,source/dictionary-17.png #15
+words/scene_17_16.png,source/dictionary-17.png #16
+words/scene_18_01.png,source/dictionary-18.png #1
+words/scene_18_02.png,source/dictionary-18.png #2
+words/scene_18_03.png,source/dictionary-18.png #3
+words/scene_18_04.png,source/dictionary-18.png #4
+words/scene_18_05.png,source/dictionary-18.png #5
+words/scene_18_06.png,source/dictionary-18.png #6
+words/scene_18_07.png,source/dictionary-18.png #7
+words/scene_18_08.png,source/dictionary-18.png #8
+words/scene_18_09.png,source/dictionary-18.png #9
+words/scene_18_10.png,source/dictionary-18.png #10
+words/scene_18_11.png,source/dictionary-18.png #11
+words/scene_18_12.png,source/dictionary-18.png #12
+words/scene_18_13.png,source/dictionary-18.png #13
+words/scene_18_14.png,source/dictionary-18.png #14
+words/scene_18_15.png,source/dictionary-18.png #15
+words/scene_18_16.png,source/dictionary-18.png #16
+words/u1f301.png,https://github.com/microsoft/fluentui-emoji/blob/1ffb34c752ecf5d402f04cfb4b392c77f57c54bc/assets/Foggy/3D/foggy_3d.png
+words/u1f302.png,https://github.com/microsoft/fluentui-emoji/blob/1ffb34c752ecf5d402f04cfb4b392c77f57c54bc/assets/Closed%20umbrella/3D/closed_umbrella_3d.png
+words/u1f303.png,https://github.com/microsoft/fluentui-emoji/blob/1ffb34c752ecf5d402f04cfb4b392c77f57c54bc/assets/Night%20with%20stars/3D/night_with_stars_3d.png
+words/u1f304.png,https://github.com/microsoft/fluentui-emoji/blob/1ffb34c752ecf5d402f04cfb4b392c77f57c54bc/assets/Sunrise%20over%20mountains/3D/sunrise_over_mountains_3d.png
+words/u1f305.png,https://github.com/microsoft/fluentui-emoji/blob/1ffb34c752ecf5d402f04cfb4b392c77f57c54bc/assets/Sunrise/3D/sunrise_3d.png
+words/u1f306.png,https://github.com/microsoft/fluentui-emoji/blob/1ffb34c752ecf5d402f04cfb4b392c77f57c54bc/assets/Cityscape%20at%20dusk/3D/cityscape_at_dusk_3d.png
+words/u1f307.png,https://github.com/microsoft/fluentui-emoji/blob/1ffb34c752ecf5d402f04cfb4b392c77f57c54bc/assets/Sunset/3D/sunset_3d.png
+words/u1f308.png,https://github.com/microsoft/fluentui-emoji/blob/1ffb34c752ecf5d402f04cfb4b392c77f57c54bc/assets/Rainbow/3D/rainbow_3d.png
+words/u1f309.png,https://github.com/microsoft/fluentui-emoji/blob/1ffb34c752ecf5d402f04cfb4b392c77f57c54bc/assets/Bridge%20at%20night/3D/bridge_at_night_3d.png
+words/u1f30a.png,https://github.com/microsoft/fluentui-emoji/blob/1ffb34c752ecf5d402f04cfb4b392c77f57c54bc/assets/Water%20wave/3D/water_wave_3d.png
+words/u1f30b.png,https://github.com/microsoft/fluentui-emoji/blob/1ffb34c752ecf5d402f04cfb4b392c77f57c54bc/assets/Volcano/3D/volcano_3d.png
+words/u1f30c.png,https://github.com/microsoft/fluentui-emoji/blob/1ffb34c752ecf5d402f04cfb4b392c77f57c54bc/assets/Milky%20way/3D/milky_way_3d.png
+words/u1f30d.png,https://github.com/microsoft/fluentui-emoji/blob/1ffb34c752ecf5d402f04cfb4b392c77f57c54bc/assets/Globe%20showing%20europe-africa/3D/globe_showing_europe-africa_3d.png
+words/u1f30e.png,https://github.com/microsoft/fluentui-emoji/blob/1ffb34c752ecf5d402f04cfb4b392c77f57c54bc/assets/Globe%20showing%20americas/3D/globe_showing_americas_3d.png
+words/u1f30f.png,https://github.com/microsoft/fluentui-emoji/blob/1ffb34c752ecf5d402f04cfb4b392c77f57c54bc/assets/Globe%20showing%20asia-australia/3D/globe_showing_asia-australia_3d.png
+words/u1f315.png,https://github.com/microsoft/fluentui-emoji/blob/1ffb34c752ecf5d402f04cfb4b392c77f57c54bc/assets/Full%20moon/3D/full_moon_3d.png
+words/u1f319.png,https://github.com/microsoft/fluentui-emoji/blob/1ffb34c752ecf5d402f04cfb4b392c77f57c54bc/assets/Crescent%20moon/3D/crescent_moon_3d.png
+words/u1f31c.png,https://github.com/microsoft/fluentui-emoji/blob/1ffb34c752ecf5d402f04cfb4b392c77f57c54bc/assets/Last%20quarter%20moon%20face/3D/last_quarter_moon_face_3d.png
+words/u1f31e.png,https://github.com/microsoft/fluentui-emoji/blob/1ffb34c752ecf5d402f04cfb4b392c77f57c54bc/assets/Sun%20with%20face/3D/sun_with_face_3d.png
+words/u1f320.png,https://github.com/microsoft/fluentui-emoji/blob/1ffb34c752ecf5d402f04cfb4b392c77f57c54bc/assets/Shooting%20star/3D/shooting_star_3d.png
+words/u1f321.png,https://github.com/microsoft/fluentui-emoji/blob/1ffb34c752ecf5d402f04cfb4b392c77f57c54bc/assets/Thermometer/3D/thermometer_3d.png
+words/u1f324.png,https://github.com/microsoft/fluentui-emoji/blob/1ffb34c752ecf5d402f04cfb4b392c77f57c54bc/assets/Sun%20behind%20small%20cloud/3D/sun_behind_small_cloud_3d.png
+words/u1f325.png,https://github.com/microsoft/fluentui-emoji/blob/1ffb34c752ecf5d402f04cfb4b392c77f57c54bc/assets/Sun%20behind%20large%20cloud/3D/sun_behind_large_cloud_3d.png
+words/u1f327.png,https://github.com/microsoft/fluentui-emoji/blob/1ffb34c752ecf5d402f04cfb4b392c77f57c54bc/assets/Cloud%20with%20rain/3D/cloud_with_rain_3d.png
+words/u1f328.png,https://github.com/microsoft/fluentui-emoji/blob/1ffb34c752ecf5d402f04cfb4b392c77f57c54bc/assets/Cloud%20with%20snow/3D/cloud_with_snow_3d.png
+words/u1f329.png,https://github.com/microsoft/fluentui-emoji/blob/1ffb34c752ecf5d402f04cfb4b392c77f57c54bc/assets/Cloud%20with%20lightning/3D/cloud_with_lightning_3d.png
+words/u1f32a.png,https://github.com/microsoft/fluentui-emoji/blob/1ffb34c752ecf5d402f04cfb4b392c77f57c54bc/assets/Tornado/3D/tornado_3d.png
+words/u1f32b.png,https://github.com/microsoft/fluentui-emoji/blob/1ffb34c752ecf5d402f04cfb4b392c77f57c54bc/assets/Fog/3D/fog_3d.png
+words/u1f32c.png,https://github.com/microsoft/fluentui-emoji/blob/1ffb34c752ecf5d402f04cfb4b392c77f57c54bc/assets/Wind%20face/3D/wind_face_3d.png
+words/u1f330.png,https://github.com/microsoft/fluentui-emoji/blob/1ffb34c752ecf5d402f04cfb4b392c77f57c54bc/assets/Chestnut/3D/chestnut_3d.png
+words/u1f331.png,https://github.com/microsoft/fluentui-emoji/blob/1ffb34c752ecf5d402f04cfb4b392c77f57c54bc/assets/Seedling/3D/seedling_3d.png
+words/u1f332.png,https://github.com/microsoft/fluentui-emoji/blob/1ffb34c752ecf5d402f04cfb4b392c77f57c54bc/assets/Evergreen%20tree/3D/evergreen_tree_3d.png
+words/u1f333.png,https://github.com/microsoft/fluentui-emoji/blob/1ffb34c752ecf5d402f04cfb4b392c77f57c54bc/assets/Deciduous%20tree/3D/deciduous_tree_3d.png
+words/u1f334.png,https://github.com/microsoft/fluentui-emoji/blob/1ffb34c752ecf5d402f04cfb4b392c77f57c54bc/assets/Palm%20tree/3D/palm_tree_3d.png
+words/u1f335.png,https://github.com/microsoft/fluentui-emoji/blob/1ffb34c752ecf5d402f04cfb4b392c77f57c54bc/assets/Cactus/3D/cactus_3d.png
+words/u1f336.png,https://github.com/microsoft/fluentui-emoji/blob/1ffb34c752ecf5d402f04cfb4b392c77f57c54bc/assets/Hot%20pepper/3D/hot_pepper_3d.png
+words/u1f337.png,https://github.com/microsoft/fluentui-emoji/blob/1ffb34c752ecf5d402f04cfb4b392c77f57c54bc/assets/Tulip/3D/tulip_3d.png
+words/u1f338.png,https://github.com/microsoft/fluentui-emoji/blob/1ffb34c752ecf5d402f04cfb4b392c77f57c54bc/assets/Cherry%20blossom/3D/cherry_blossom_3d.png
+words/u1f339.png,https://github.com/microsoft/fluentui-emoji/blob/1ffb34c752ecf5d402f04cfb4b392c77f57c54bc/assets/Rose/3D/rose_3d.png
+words/u1f33a.png,https://github.com/microsoft/fluentui-emoji/blob/1ffb34c752ecf5d402f04cfb4b392c77f57c54bc/assets/Hibiscus/3D/hibiscus_3d.png
+words/u1f33b.png,https://github.com/microsoft/fluentui-emoji/blob/1ffb34c752ecf5d402f04cfb4b392c77f57c54bc/assets/Sunflower/3D/sunflower_3d.png
+words/u1f33c.png,https://github.com/microsoft/fluentui-emoji/blob/1ffb34c752ecf5d402f04cfb4b392c77f57c54bc/assets/Blossom/3D/blossom_3d.png
+words/u1f33d.png,https://github.com/microsoft/fluentui-emoji/blob/1ffb34c752ecf5d402f04cfb4b392c77f57c54bc/assets/Ear%20of%20corn/3D/ear_of_corn_3d.png
+words/u1f33e.png,https://github.com/microsoft/fluentui-emoji/blob/1ffb34c752ecf5d402f04cfb4b392c77f57c54bc/assets/Sheaf%20of%20rice/3D/sheaf_of_rice_3d.png
+words/u1f33f.png,https://github.com/microsoft/fluentui-emoji/blob/1ffb34c752ecf5d402f04cfb4b392c77f57c54bc/assets/Herb/3D/herb_3d.png
+words/u1f340.png,https://github.com/microsoft/fluentui-emoji/blob/1ffb34c752ecf5d402f04cfb4b392c77f57c54bc/assets/Four%20leaf%20clover/3D/four_leaf_clover_3d.png
+words/u1f341.png,https://github.com/microsoft/fluentui-emoji/blob/1ffb34c752ecf5d402f04cfb4b392c77f57c54bc/assets/Maple%20leaf/3D/maple_leaf_3d.png
+words/u1f342.png,https://github.com/microsoft/fluentui-emoji/blob/1ffb34c752ecf5d402f04cfb4b392c77f57c54bc/assets/Fallen%20leaf/3D/fallen_leaf_3d.png
+words/u1f343.png,https://github.com/microsoft/fluentui-emoji/blob/1ffb34c752ecf5d402f04cfb4b392c77f57c54bc/assets/Leaf%20fluttering%20in%20wind/3D/leaf_fluttering_in_wind_3d.png
+words/u1f344.png,https://github.com/microsoft/fluentui-emoji/blob/1ffb34c752ecf5d402f04cfb4b392c77f57c54bc/assets/Mushroom/3D/mushroom_3d.png
+words/u1f345.png,https://github.com/microsoft/fluentui-emoji/blob/1ffb34c752ecf5d402f04cfb4b392c77f57c54bc/assets/Tomato/3D/tomato_3d.png
+words/u1f346.png,https://github.com/microsoft/fluentui-emoji/blob/1ffb34c752ecf5d402f04cfb4b392c77f57c54bc/assets/Eggplant/3D/eggplant_3d.png
+words/u1f347.png,https://github.com/microsoft/fluentui-emoji/blob/1ffb34c752ecf5d402f04cfb4b392c77f57c54bc/assets/Grapes/3D/grapes_3d.png
+words/u1f348.png,https://github.com/microsoft/fluentui-emoji/blob/1ffb34c752ecf5d402f04cfb4b392c77f57c54bc/assets/Melon/3D/melon_3d.png
+words/u1f349.png,https://github.com/microsoft/fluentui-emoji/blob/1ffb34c752ecf5d402f04cfb4b392c77f57c54bc/assets/Watermelon/3D/watermelon_3d.png
+words/u1f34a.png,https://github.com/microsoft/fluentui-emoji/blob/1ffb34c752ecf5d402f04cfb4b392c77f57c54bc/assets/Tangerine/3D/tangerine_3d.png
+words/u1f34b.png,https://github.com/microsoft/fluentui-emoji/blob/1ffb34c752ecf5d402f04cfb4b392c77f57c54bc/assets/Lemon/3D/lemon_3d.png
+words/u1f34c.png,https://github.com/microsoft/fluentui-emoji/blob/1ffb34c752ecf5d402f04cfb4b392c77f57c54bc/assets/Banana/3D/banana_3d.png
+words/u1f34d.png,https://github.com/microsoft/fluentui-emoji/blob/1ffb34c752ecf5d402f04cfb4b392c77f57c54bc/assets/Pineapple/3D/pineapple_3d.png
+words/u1f34e.png,https://github.com/microsoft/fluentui-emoji/blob/1ffb34c752ecf5d402f04cfb4b392c77f57c54bc/assets/Red%20apple/3D/red_apple_3d.png
+words/u1f34f.png,https://github.com/microsoft/fluentui-emoji/blob/1ffb34c752ecf5d402f04cfb4b392c77f57c54bc/assets/Green%20apple/3D/green_apple_3d.png
+words/u1f350.png,https://github.com/microsoft/fluentui-emoji/blob/1ffb34c752ecf5d402f04cfb4b392c77f57c54bc/assets/Pear/3D/pear_3d.png
+words/u1f351.png,https://github.com/microsoft/fluentui-emoji/blob/1ffb34c752ecf5d402f04cfb4b392c77f57c54bc/assets/Peach/3D/peach_3d.png
+words/u1f352.png,https://github.com/microsoft/fluentui-emoji/blob/1ffb34c752ecf5d402f04cfb4b392c77f57c54bc/assets/Cherries/3D/cherries_3d.png
+words/u1f353.png,https://github.com/microsoft/fluentui-emoji/blob/1ffb34c752ecf5d402f04cfb4b392c77f57c54bc/assets/Strawberry/3D/strawberry_3d.png
+words/u1f354.png,https://github.com/microsoft/fluentui-emoji/blob/1ffb34c752ecf5d402f04cfb4b392c77f57c54bc/assets/Hamburger/3D/hamburger_3d.png
+words/u1f355.png,https://github.com/microsoft/fluentui-emoji/blob/1ffb34c752ecf5d402f04cfb4b392c77f57c54bc/assets/Pizza/3D/pizza_3d.png
+words/u1f356.png,https://github.com/microsoft/fluentui-emoji/blob/1ffb34c752ecf5d402f04cfb4b392c77f57c54bc/assets/Meat%20on%20bone/3D/meat_on_bone_3d.png
+words/u1f357.png,https://github.com/microsoft/fluentui-emoji/blob/1ffb34c752ecf5d402f04cfb4b392c77f57c54bc/assets/Poultry%20leg/3D/poultry_leg_3d.png
+words/u1f359.png,https://github.com/microsoft/fluentui-emoji/blob/1ffb34c752ecf5d402f04cfb4b392c77f57c54bc/assets/Rice%20ball/3D/rice_ball_3d.png
+words/u1f35a.png,https://github.com/microsoft/fluentui-emoji/blob/1ffb34c752ecf5d402f04cfb4b392c77f57c54bc/assets/Cooked%20rice/3D/cooked_rice_3d.png
+words/u1f35b.png,https://github.com/microsoft/fluentui-emoji/blob/1ffb34c752ecf5d402f04cfb4b392c77f57c54bc/assets/Curry%20rice/3D/curry_rice_3d.png
+words/u1f35c.png,https://github.com/microsoft/fluentui-emoji/blob/1ffb34c752ecf5d402f04cfb4b392c77f57c54bc/assets/Steaming%20bowl/3D/steaming_bowl_3d.png
+words/u1f35d.png,https://github.com/microsoft/fluentui-emoji/blob/1ffb34c752ecf5d402f04cfb4b392c77f57c54bc/assets/Spaghetti/3D/spaghetti_3d.png
+words/u1f35e.png,https://github.com/microsoft/fluentui-emoji/blob/1ffb34c752ecf5d402f04cfb4b392c77f57c54bc/assets/Bread/3D/bread_3d.png
+words/u1f35f.png,https://github.com/microsoft/fluentui-emoji/blob/1ffb34c752ecf5d402f04cfb4b392c77f57c54bc/assets/French%20fries/3D/french_fries_3d.png
+words/u1f360.png,https://github.com/microsoft/fluentui-emoji/blob/1ffb34c752ecf5d402f04cfb4b392c77f57c54bc/assets/Roasted%20sweet%20potato/3D/roasted_sweet_potato_3d.png
+words/u1f363.png,https://github.com/microsoft/fluentui-emoji/blob/1ffb34c752ecf5d402f04cfb4b392c77f57c54bc/assets/Sushi/3D/sushi_3d.png
+words/u1f364.png,https://github.com/microsoft/fluentui-emoji/blob/1ffb34c752ecf5d402f04cfb4b392c77f57c54bc/assets/Fried%20shrimp/3D/fried_shrimp_3d.png
+words/u1f366.png,https://github.com/microsoft/fluentui-emoji/blob/1ffb34c752ecf5d402f04cfb4b392c77f57c54bc/assets/Soft%20ice%20cream/3D/soft_ice_cream_3d.png
+words/u1f367.png,https://github.com/microsoft/fluentui-emoji/blob/1ffb34c752ecf5d402f04cfb4b392c77f57c54bc/assets/Shaved%20ice/3D/shaved_ice_3d.png
+words/u1f368.png,https://github.com/microsoft/fluentui-emoji/blob/1ffb34c752ecf5d402f04cfb4b392c77f57c54bc/assets/Ice%20cream/3D/ice_cream_3d.png
+words/u1f369.png,https://github.com/microsoft/fluentui-emoji/blob/1ffb34c752ecf5d402f04cfb4b392c77f57c54bc/assets/Doughnut/3D/doughnut_3d.png
+words/u1f36a.png,https://github.com/microsoft/fluentui-emoji/blob/1ffb34c752ecf5d402f04cfb4b392c77f57c54bc/assets/Cookie/3D/cookie_3d.png
+words/u1f36b.png,https://github.com/microsoft/fluentui-emoji/blob/1ffb34c752ecf5d402f04cfb4b392c77f57c54bc/assets/Chocolate%20bar/3D/chocolate_bar_3d.png
+words/u1f36c.png,https://github.com/microsoft/fluentui-emoji/blob/1ffb34c752ecf5d402f04cfb4b392c77f57c54bc/assets/Candy/3D/candy_3d.png
+words/u1f36d.png,https://github.com/microsoft/fluentui-emoji/blob/1ffb34c752ecf5d402f04cfb4b392c77f57c54bc/assets/Lollipop/3D/lollipop_3d.png
+words/u1f36e.png,https://github.com/microsoft/fluentui-emoji/blob/1ffb34c752ecf5d402f04cfb4b392c77f57c54bc/assets/Custard/3D/custard_3d.png
+words/u1f36f.png,https://github.com/microsoft/fluentui-emoji/blob/1ffb34c752ecf5d402f04cfb4b392c77f57c54bc/assets/Honey%20pot/3D/honey_pot_3d.png
+words/u1f370.png,https://github.com/microsoft/fluentui-emoji/blob/1ffb34c752ecf5d402f04cfb4b392c77f57c54bc/assets/Shortcake/3D/shortcake_3d.png
+words/u1f371.png,https://github.com/microsoft/fluentui-emoji/blob/1ffb34c752ecf5d402f04cfb4b392c77f57c54bc/assets/Bento%20box/3D/bento_box_3d.png
+words/u1f372.png,https://github.com/microsoft/fluentui-emoji/blob/1ffb34c752ecf5d402f04cfb4b392c77f57c54bc/assets/Pot%20of%20food/3D/pot_of_food_3d.png
+words/u1f373.png,https://github.com/microsoft/fluentui-emoji/blob/1ffb34c752ecf5d402f04cfb4b392c77f57c54bc/assets/Cooking/3D/cooking_3d.png
+words/u1f374.png,https://github.com/microsoft/fluentui-emoji/blob/1ffb34c752ecf5d402f04cfb4b392c77f57c54bc/assets/Fork%20and%20knife/3D/fork_and_knife_3d.png
+words/u1f375.png,https://github.com/microsoft/fluentui-emoji/blob/1ffb34c752ecf5d402f04cfb4b392c77f57c54bc/assets/Teacup%20without%20handle/3D/teacup_without_handle_3d.png
+words/u1f37c.png,https://github.com/microsoft/fluentui-emoji/blob/1ffb34c752ecf5d402f04cfb4b392c77f57c54bc/assets/Baby%20bottle/3D/baby_bottle_3d.png
+words/u1f37d.png,https://github.com/microsoft/fluentui-emoji/blob/1ffb34c752ecf5d402f04cfb4b392c77f57c54bc/assets/Fork%20and%20knife%20with%20plate/3D/fork_and_knife_with_plate_3d.png
+words/u1f37f.png,https://github.com/microsoft/fluentui-emoji/blob/1ffb34c752ecf5d402f04cfb4b392c77f57c54bc/assets/Popcorn/3D/popcorn_3d.png
+words/u1f380.png,https://github.com/microsoft/fluentui-emoji/blob/1ffb34c752ecf5d402f04cfb4b392c77f57c54bc/assets/Ribbon/3D/ribbon_3d.png
+words/u1f381.png,https://github.com/microsoft/fluentui-emoji/blob/1ffb34c752ecf5d402f04cfb4b392c77f57c54bc/assets/Wrapped%20gift/3D/wrapped_gift_3d.png
+words/u1f382.png,https://github.com/microsoft/fluentui-emoji/blob/1ffb34c752ecf5d402f04cfb4b392c77f57c54bc/assets/Birthday%20cake/3D/birthday_cake_3d.png
+words/u1f384.png,https://github.com/microsoft/fluentui-emoji/blob/1ffb34c752ecf5d402f04cfb4b392c77f57c54bc/assets/Christmas%20tree/3D/christmas_tree_3d.png
+words/u1f386.png,https://github.com/microsoft/fluentui-emoji/blob/1ffb34c752ecf5d402f04cfb4b392c77f57c54bc/assets/Fireworks/3D/fireworks_3d.png
+words/u1f387.png,https://github.com/microsoft/fluentui-emoji/blob/1ffb34c752ecf5d402f04cfb4b392c77f57c54bc/assets/Sparkler/3D/sparkler_3d.png
+words/u1f388.png,https://github.com/microsoft/fluentui-emoji/blob/1ffb34c752ecf5d402f04cfb4b392c77f57c54bc/assets/Balloon/3D/balloon_3d.png
+words/u1f389.png,https://github.com/microsoft/fluentui-emoji/blob/1ffb34c752ecf5d402f04cfb4b392c77f57c54bc/assets/Party%20popper/3D/party_popper_3d.png
+words/u1f38a.png,https://github.com/microsoft/fluentui-emoji/blob/1ffb34c752ecf5d402f04cfb4b392c77f57c54bc/assets/Confetti%20ball/3D/confetti_ball_3d.png
+words/u1f38b.png,https://github.com/microsoft/fluentui-emoji/blob/1ffb34c752ecf5d402f04cfb4b392c77f57c54bc/assets/Tanabata%20tree/3D/tanabata_tree_3d.png
+words/u1f390.png,https://github.com/microsoft/fluentui-emoji/blob/1ffb34c752ecf5d402f04cfb4b392c77f57c54bc/assets/Wind%20chime/3D/wind_chime_3d.png
+words/u1f392.png,https://github.com/microsoft/fluentui-emoji/blob/1ffb34c752ecf5d402f04cfb4b392c77f57c54bc/assets/Backpack/3D/backpack_3d.png
+words/u1f393.png,https://github.com/microsoft/fluentui-emoji/blob/1ffb34c752ecf5d402f04cfb4b392c77f57c54bc/assets/Graduation%20cap/3D/graduation_cap_3d.png
+words/u1f39e.png,https://github.com/microsoft/fluentui-emoji/blob/1ffb34c752ecf5d402f04cfb4b392c77f57c54bc/assets/Film%20frames/3D/film_frames_3d.png
+words/u1f3a0.png,https://github.com/microsoft/fluentui-emoji/blob/1ffb34c752ecf5d402f04cfb4b392c77f57c54bc/assets/Carousel%20horse/3D/carousel_horse_3d.png
+words/u1f3a1.png,https://github.com/microsoft/fluentui-emoji/blob/1ffb34c752ecf5d402f04cfb4b392c77f57c54bc/assets/Ferris%20wheel/3D/ferris_wheel_3d.png
+words/u1f3a2.png,https://github.com/microsoft/fluentui-emoji/blob/1ffb34c752ecf5d402f04cfb4b392c77f57c54bc/assets/Roller%20coaster/3D/roller_coaster_3d.png
+words/u1f3a3.png,https://github.com/microsoft/fluentui-emoji/blob/1ffb34c752ecf5d402f04cfb4b392c77f57c54bc/assets/Fishing%20pole/3D/fishing_pole_3d.png
+words/u1f3a4.png,https://github.com/microsoft/fluentui-emoji/blob/1ffb34c752ecf5d402f04cfb4b392c77f57c54bc/assets/Microphone/3D/microphone_3d.png
+words/u1f3a5.png,https://github.com/microsoft/fluentui-emoji/blob/1ffb34c752ecf5d402f04cfb4b392c77f57c54bc/assets/Movie%20camera/3D/movie_camera_3d.png
+words/u1f3a7.png,https://github.com/microsoft/fluentui-emoji/blob/1ffb34c752ecf5d402f04cfb4b392c77f57c54bc/assets/Headphone/3D/headphone_3d.png
+words/u1f3a8.png,https://github.com/microsoft/fluentui-emoji/blob/1ffb34c752ecf5d402f04cfb4b392c77f57c54bc/assets/Artist%20palette/3D/artist_palette_3d.png
+words/u1f3a9.png,https://github.com/microsoft/fluentui-emoji/blob/1ffb34c752ecf5d402f04cfb4b392c77f57c54bc/assets/Top%20hat/3D/top_hat_3d.png
+words/u1f3aa.png,https://github.com/microsoft/fluentui-emoji/blob/1ffb34c752ecf5d402f04cfb4b392c77f57c54bc/assets/Circus%20tent/3D/circus_tent_3d.png
+words/u1f3ab.png,https://github.com/microsoft/fluentui-emoji/blob/1ffb34c752ecf5d402f04cfb4b392c77f57c54bc/assets/Ticket/3D/ticket_3d.png
+words/u1f3ac.png,https://github.com/microsoft/fluentui-emoji/blob/1ffb34c752ecf5d402f04cfb4b392c77f57c54bc/assets/Clapper%20board/3D/clapper_board_3d.png
+words/u1f3ad.png,https://github.com/microsoft/fluentui-emoji/blob/1ffb34c752ecf5d402f04cfb4b392c77f57c54bc/assets/Performing%20arts/3D/performing_arts_3d.png
+words/u1f3ae.png,https://github.com/microsoft/fluentui-emoji/blob/1ffb34c752ecf5d402f04cfb4b392c77f57c54bc/assets/Video%20game/3D/video_game_3d.png
+words/u1f3b2.png,https://github.com/microsoft/fluentui-emoji/blob/1ffb34c752ecf5d402f04cfb4b392c77f57c54bc/assets/Game%20die/3D/game_die_3d.png
+words/u1f3b3.png,https://github.com/microsoft/fluentui-emoji/blob/1ffb34c752ecf5d402f04cfb4b392c77f57c54bc/assets/Bowling/3D/bowling_3d.png
+words/u1f3b5.png,https://github.com/microsoft/fluentui-emoji/blob/1ffb34c752ecf5d402f04cfb4b392c77f57c54bc/assets/Musical%20note/3D/musical_note_3d.png
+words/u1f3b6.png,https://github.com/microsoft/fluentui-emoji/blob/1ffb34c752ecf5d402f04cfb4b392c77f57c54bc/assets/Musical%20notes/3D/musical_notes_3d.png
+words/u1f3b7.png,https://github.com/microsoft/fluentui-emoji/blob/1ffb34c752ecf5d402f04cfb4b392c77f57c54bc/assets/Saxophone/3D/saxophone_3d.png
+words/u1f3b8.png,https://github.com/microsoft/fluentui-emoji/blob/1ffb34c752ecf5d402f04cfb4b392c77f57c54bc/assets/Guitar/3D/guitar_3d.png
+words/u1f3b9.png,https://github.com/microsoft/fluentui-emoji/blob/1ffb34c752ecf5d402f04cfb4b392c77f57c54bc/assets/Musical%20keyboard/3D/musical_keyboard_3d.png
+words/u1f3ba.png,https://github.com/microsoft/fluentui-emoji/blob/1ffb34c752ecf5d402f04cfb4b392c77f57c54bc/assets/Trumpet/3D/trumpet_3d.png
+words/u1f3bb.png,https://github.com/microsoft/fluentui-emoji/blob/1ffb34c752ecf5d402f04cfb4b392c77f57c54bc/assets/Violin/3D/violin_3d.png
+words/u1f3bc.png,https://github.com/microsoft/fluentui-emoji/blob/1ffb34c752ecf5d402f04cfb4b392c77f57c54bc/assets/Musical%20score/3D/musical_score_3d.png
+words/u1f3be.png,https://github.com/microsoft/fluentui-emoji/blob/1ffb34c752ecf5d402f04cfb4b392c77f57c54bc/assets/Tennis/3D/tennis_3d.png
+words/u1f3bf.png,https://github.com/microsoft/fluentui-emoji/blob/1ffb34c752ecf5d402f04cfb4b392c77f57c54bc/assets/Skis/3D/skis_3d.png
+words/u1f3c0.png,https://github.com/microsoft/fluentui-emoji/blob/1ffb34c752ecf5d402f04cfb4b392c77f57c54bc/assets/Basketball/3D/basketball_3d.png
+words/u1f3c1.png,https://github.com/microsoft/fluentui-emoji/blob/1ffb34c752ecf5d402f04cfb4b392c77f57c54bc/assets/Chequered%20flag/3D/chequered_flag_3d.png
+words/u1f3c3.png,https://github.com/microsoft/fluentui-emoji/blob/1ffb34c752ecf5d402f04cfb4b392c77f57c54bc/assets/Person%20running/Medium-Light/3D/person_running_3d_medium-light.png
+words/u1f3c4.png,https://github.com/microsoft/fluentui-emoji/blob/1ffb34c752ecf5d402f04cfb4b392c77f57c54bc/assets/Person%20surfing/Medium-Light/3D/person_surfing_3d_medium-light.png
+words/u1f3c5.png,https://github.com/microsoft/fluentui-emoji/blob/1ffb34c752ecf5d402f04cfb4b392c77f57c54bc/assets/Sports%20medal/3D/sports_medal_3d.png
+words/u1f3c6.png,https://github.com/microsoft/fluentui-emoji/blob/1ffb34c752ecf5d402f04cfb4b392c77f57c54bc/assets/Trophy/3D/trophy_3d.png
+words/u1f3c7.png,https://github.com/microsoft/fluentui-emoji/blob/1ffb34c752ecf5d402f04cfb4b392c77f57c54bc/assets/Horse%20racing/Medium-Light/3D/horse_racing_3d_medium-light.png
+words/u1f3c8.png,https://github.com/microsoft/fluentui-emoji/blob/1ffb34c752ecf5d402f04cfb4b392c77f57c54bc/assets/American%20football/3D/american_football_3d.png
+words/u1f3ca.png,https://github.com/microsoft/fluentui-emoji/blob/1ffb34c752ecf5d402f04cfb4b392c77f57c54bc/assets/Person%20swimming/Medium-Light/3D/person_swimming_3d_medium-light.png
+words/u1f3cb.png,https://github.com/microsoft/fluentui-emoji/blob/1ffb34c752ecf5d402f04cfb4b392c77f57c54bc/assets/Person%20lifting%20weights/Medium-Light/3D/person_lifting_weights_3d_medium-light.png
+words/u1f3cd.png,https://github.com/microsoft/fluentui-emoji/blob/1ffb34c752ecf5d402f04cfb4b392c77f57c54bc/assets/Motorcycle/3D/motorcycle_3d.png
+words/u1f3ce.png,https://github.com/microsoft/fluentui-emoji/blob/1ffb34c752ecf5d402f04cfb4b392c77f57c54bc/assets/Racing%20car/3D/racing_car_3d.png
+words/u1f3d0.png,https://github.com/microsoft/fluentui-emoji/blob/1ffb34c752ecf5d402f04cfb4b392c77f57c54bc/assets/Volleyball/3D/volleyball_3d.png
+words/u1f3d3.png,https://github.com/microsoft/fluentui-emoji/blob/1ffb34c752ecf5d402f04cfb4b392c77f57c54bc/assets/Ping%20pong/3D/ping_pong_3d.png
+words/u1f3d4.png,https://github.com/microsoft/fluentui-emoji/blob/1ffb34c752ecf5d402f04cfb4b392c77f57c54bc/assets/Snow-capped%20mountain/3D/snow-capped_mountain_3d.png
+words/u1f3d5.png,https://github.com/microsoft/fluentui-emoji/blob/1ffb34c752ecf5d402f04cfb4b392c77f57c54bc/assets/Camping/3D/camping_3d.png
+words/u1f3d6.png,https://github.com/microsoft/fluentui-emoji/blob/1ffb34c752ecf5d402f04cfb4b392c77f57c54bc/assets/Beach%20with%20umbrella/3D/beach_with_umbrella_3d.png
+words/u1f3d7.png,https://github.com/microsoft/fluentui-emoji/blob/1ffb34c752ecf5d402f04cfb4b392c77f57c54bc/assets/Building%20construction/3D/building_construction_3d.png
+words/u1f3d8.png,https://github.com/microsoft/fluentui-emoji/blob/1ffb34c752ecf5d402f04cfb4b392c77f57c54bc/assets/Houses/3D/houses_3d.png
+words/u1f3d9.png,https://github.com/microsoft/fluentui-emoji/blob/1ffb34c752ecf5d402f04cfb4b392c77f57c54bc/assets/Cityscape/3D/cityscape_3d.png
+words/u1f3da.png,https://github.com/microsoft/fluentui-emoji/blob/1ffb34c752ecf5d402f04cfb4b392c77f57c54bc/assets/Derelict%20house/3D/derelict_house_3d.png
+words/u1f3dc.png,https://github.com/microsoft/fluentui-emoji/blob/1ffb34c752ecf5d402f04cfb4b392c77f57c54bc/assets/Desert/3D/desert_3d.png
+words/u1f3dd.png,https://github.com/microsoft/fluentui-emoji/blob/1ffb34c752ecf5d402f04cfb4b392c77f57c54bc/assets/Desert%20island/3D/desert_island_3d.png
+words/u1f3de.png,https://github.com/microsoft/fluentui-emoji/blob/1ffb34c752ecf5d402f04cfb4b392c77f57c54bc/assets/National%20park/3D/national_park_3d.png
+words/u1f3df.png,https://github.com/microsoft/fluentui-emoji/blob/1ffb34c752ecf5d402f04cfb4b392c77f57c54bc/assets/Stadium/3D/stadium_3d.png
+words/u1f3e0.png,https://github.com/microsoft/fluentui-emoji/blob/1ffb34c752ecf5d402f04cfb4b392c77f57c54bc/assets/House/3D/house_3d.png
+words/u1f3e1.png,https://github.com/microsoft/fluentui-emoji/blob/1ffb34c752ecf5d402f04cfb4b392c77f57c54bc/assets/House%20with%20garden/3D/house_with_garden_3d.png
+words/u1f3e2.png,https://github.com/microsoft/fluentui-emoji/blob/1ffb34c752ecf5d402f04cfb4b392c77f57c54bc/assets/Office%20building/3D/office_building_3d.png
+words/u1f3e4.png,https://github.com/microsoft/fluentui-emoji/blob/1ffb34c752ecf5d402f04cfb4b392c77f57c54bc/assets/Post%20office/3D/post_office_3d.png
+words/u1f3e5.png,https://github.com/microsoft/fluentui-emoji/blob/1ffb34c752ecf5d402f04cfb4b392c77f57c54bc/assets/Hospital/3D/hospital_3d.png
+words/u1f3e6.png,https://github.com/microsoft/fluentui-emoji/blob/1ffb34c752ecf5d402f04cfb4b392c77f57c54bc/assets/Bank/3D/bank_3d.png
+words/u1f3e8.png,https://github.com/microsoft/fluentui-emoji/blob/1ffb34c752ecf5d402f04cfb4b392c77f57c54bc/assets/Hotel/3D/hotel_3d.png
+words/u1f3ea.png,https://github.com/microsoft/fluentui-emoji/blob/1ffb34c752ecf5d402f04cfb4b392c77f57c54bc/assets/Convenience%20store/3D/convenience_store_3d.png
+words/u1f3eb.png,https://github.com/microsoft/fluentui-emoji/blob/1ffb34c752ecf5d402f04cfb4b392c77f57c54bc/assets/School/3D/school_3d.png
+words/u1f3ec.png,https://github.com/microsoft/fluentui-emoji/blob/1ffb34c752ecf5d402f04cfb4b392c77f57c54bc/assets/Department%20store/3D/department_store_3d.png
+words/u1f3ed.png,https://github.com/microsoft/fluentui-emoji/blob/1ffb34c752ecf5d402f04cfb4b392c77f57c54bc/assets/Factory/3D/factory_3d.png
+words/u1f3ee.png,https://github.com/microsoft/fluentui-emoji/blob/1ffb34c752ecf5d402f04cfb4b392c77f57c54bc/assets/Red%20paper%20lantern/3D/red_paper_lantern_3d.png
+words/u1f3f0.png,https://github.com/microsoft/fluentui-emoji/blob/1ffb34c752ecf5d402f04cfb4b392c77f57c54bc/assets/Castle/3D/castle_3d.png
+words/u1f3f7.png,https://github.com/microsoft/fluentui-emoji/blob/1ffb34c752ecf5d402f04cfb4b392c77f57c54bc/assets/Label/3D/label_3d.png
+words/u1f3f8.png,https://github.com/microsoft/fluentui-emoji/blob/1ffb34c752ecf5d402f04cfb4b392c77f57c54bc/assets/Badminton/3D/badminton_3d.png
+words/u1f3fa.png,https://github.com/microsoft/fluentui-emoji/blob/1ffb34c752ecf5d402f04cfb4b392c77f57c54bc/assets/Amphora/3D/amphora_3d.png
+words/u1f400.png,https://github.com/microsoft/fluentui-emoji/blob/1ffb34c752ecf5d402f04cfb4b392c77f57c54bc/assets/Rat/3D/rat_3d.png
+words/u1f401.png,https://github.com/microsoft/fluentui-emoji/blob/1ffb34c752ecf5d402f04cfb4b392c77f57c54bc/assets/Mouse/3D/mouse_3d.png
+words/u1f402.png,https://github.com/microsoft/fluentui-emoji/blob/1ffb34c752ecf5d402f04cfb4b392c77f57c54bc/assets/Ox/3D/ox_3d.png
+words/u1f403.png,https://github.com/microsoft/fluentui-emoji/blob/1ffb34c752ecf5d402f04cfb4b392c77f57c54bc/assets/Water%20buffalo/3D/water_buffalo_3d.png
+words/u1f404.png,https://github.com/microsoft/fluentui-emoji/blob/1ffb34c752ecf5d402f04cfb4b392c77f57c54bc/assets/Cow/3D/cow_3d.png
+words/u1f405.png,https://github.com/microsoft/fluentui-emoji/blob/1ffb34c752ecf5d402f04cfb4b392c77f57c54bc/assets/Tiger/3D/tiger_3d.png
+words/u1f406.png,https://github.com/microsoft/fluentui-emoji/blob/1ffb34c752ecf5d402f04cfb4b392c77f57c54bc/assets/Leopard/3D/leopard_3d.png
+words/u1f407.png,https://github.com/microsoft/fluentui-emoji/blob/1ffb34c752ecf5d402f04cfb4b392c77f57c54bc/assets/Rabbit/3D/rabbit_3d.png
+words/u1f408.png,https://github.com/microsoft/fluentui-emoji/blob/1ffb34c752ecf5d402f04cfb4b392c77f57c54bc/assets/Cat/3D/cat_3d.png
+words/u1f408_200d_2b1b.png,https://github.com/microsoft/fluentui-emoji/blob/1ffb34c752ecf5d402f04cfb4b392c77f57c54bc/assets/Black%20cat/3D/black_cat_3d.png
+words/u1f409.png,https://github.com/microsoft/fluentui-emoji/blob/1ffb34c752ecf5d402f04cfb4b392c77f57c54bc/assets/Dragon/3D/dragon_3d.png
+words/u1f40a.png,https://github.com/microsoft/fluentui-emoji/blob/1ffb34c752ecf5d402f04cfb4b392c77f57c54bc/assets/Crocodile/3D/crocodile_3d.png
+words/u1f40b.png,https://github.com/microsoft/fluentui-emoji/blob/1ffb34c752ecf5d402f04cfb4b392c77f57c54bc/assets/Whale/3D/whale_3d.png
+words/u1f40c.png,https://github.com/microsoft/fluentui-emoji/blob/1ffb34c752ecf5d402f04cfb4b392c77f57c54bc/assets/Snail/3D/snail_3d.png
+words/u1f40d.png,https://github.com/microsoft/fluentui-emoji/blob/1ffb34c752ecf5d402f04cfb4b392c77f57c54bc/assets/Snake/3D/snake_3d.png
+words/u1f40e.png,https://github.com/microsoft/fluentui-emoji/blob/1ffb34c752ecf5d402f04cfb4b392c77f57c54bc/assets/Horse/3D/horse_3d.png
+words/u1f40f.png,https://github.com/microsoft/fluentui-emoji/blob/1ffb34c752ecf5d402f04cfb4b392c77f57c54bc/assets/Ram/3D/ram_3d.png
+words/u1f410.png,https://github.com/microsoft/fluentui-emoji/blob/1ffb34c752ecf5d402f04cfb4b392c77f57c54bc/assets/Goat/3D/goat_3d.png
+words/u1f411.png,https://github.com/microsoft/fluentui-emoji/blob/1ffb34c752ecf5d402f04cfb4b392c77f57c54bc/assets/Ewe/3D/ewe_3d.png
+words/u1f412.png,https://github.com/microsoft/fluentui-emoji/blob/1ffb34c752ecf5d402f04cfb4b392c77f57c54bc/assets/Monkey/3D/monkey_3d.png
+words/u1f413.png,https://github.com/microsoft/fluentui-emoji/blob/1ffb34c752ecf5d402f04cfb4b392c77f57c54bc/assets/Rooster/3D/rooster_3d.png
+words/u1f414.png,https://github.com/microsoft/fluentui-emoji/blob/1ffb34c752ecf5d402f04cfb4b392c77f57c54bc/assets/Chicken/3D/chicken_3d.png
+words/u1f415.png,https://github.com/microsoft/fluentui-emoji/blob/1ffb34c752ecf5d402f04cfb4b392c77f57c54bc/assets/Dog/3D/dog_3d.png
+words/u1f416.png,https://github.com/microsoft/fluentui-emoji/blob/1ffb34c752ecf5d402f04cfb4b392c77f57c54bc/assets/Pig/3D/pig_3d.png
+words/u1f417.png,https://github.com/microsoft/fluentui-emoji/blob/1ffb34c752ecf5d402f04cfb4b392c77f57c54bc/assets/Boar/3D/boar_3d.png
+words/u1f418.png,https://github.com/microsoft/fluentui-emoji/blob/1ffb34c752ecf5d402f04cfb4b392c77f57c54bc/assets/Elephant/3D/elephant_3d.png
+words/u1f419.png,https://github.com/microsoft/fluentui-emoji/blob/1ffb34c752ecf5d402f04cfb4b392c77f57c54bc/assets/Octopus/3D/octopus_3d.png
+words/u1f41a.png,https://github.com/microsoft/fluentui-emoji/blob/1ffb34c752ecf5d402f04cfb4b392c77f57c54bc/assets/Spiral%20shell/3D/spiral_shell_3d.png
+words/u1f41b.png,https://github.com/microsoft/fluentui-emoji/blob/1ffb34c752ecf5d402f04cfb4b392c77f57c54bc/assets/Bug/3D/bug_3d.png
+words/u1f41c.png,https://github.com/microsoft/fluentui-emoji/blob/1ffb34c752ecf5d402f04cfb4b392c77f57c54bc/assets/Ant/3D/ant_3d.png
+words/u1f41d.png,https://github.com/microsoft/fluentui-emoji/blob/1ffb34c752ecf5d402f04cfb4b392c77f57c54bc/assets/Honeybee/3D/honeybee_3d.png
+words/u1f41e.png,https://github.com/microsoft/fluentui-emoji/blob/1ffb34c752ecf5d402f04cfb4b392c77f57c54bc/assets/Lady%20beetle/3D/lady_beetle_3d.png
+words/u1f41f.png,https://github.com/microsoft/fluentui-emoji/blob/1ffb34c752ecf5d402f04cfb4b392c77f57c54bc/assets/Fish/3D/fish_3d.png
+words/u1f420.png,https://github.com/microsoft/fluentui-emoji/blob/1ffb34c752ecf5d402f04cfb4b392c77f57c54bc/assets/Tropical%20fish/3D/tropical_fish_3d.png
+words/u1f421.png,https://github.com/microsoft/fluentui-emoji/blob/1ffb34c752ecf5d402f04cfb4b392c77f57c54bc/assets/Blowfish/3D/blowfish_3d.png
+words/u1f422.png,https://github.com/microsoft/fluentui-emoji/blob/1ffb34c752ecf5d402f04cfb4b392c77f57c54bc/assets/Turtle/3D/turtle_3d.png
+words/u1f423.png,https://github.com/microsoft/fluentui-emoji/blob/1ffb34c752ecf5d402f04cfb4b392c77f57c54bc/assets/Hatching%20chick/3D/hatching_chick_3d.png
+words/u1f425.png,https://github.com/microsoft/fluentui-emoji/blob/1ffb34c752ecf5d402f04cfb4b392c77f57c54bc/assets/Front-facing%20baby%20chick/3D/front-facing_baby_chick_3d.png
+words/u1f426.png,https://github.com/microsoft/fluentui-emoji/blob/1ffb34c752ecf5d402f04cfb4b392c77f57c54bc/assets/Bird/3D/bird_3d.png
+words/u1f427.png,https://github.com/microsoft/fluentui-emoji/blob/1ffb34c752ecf5d402f04cfb4b392c77f57c54bc/assets/Penguin/3D/penguin_3d.png
+words/u1f428.png,https://github.com/microsoft/fluentui-emoji/blob/1ffb34c752ecf5d402f04cfb4b392c77f57c54bc/assets/Koala/3D/koala_3d.png
+words/u1f429.png,https://github.com/microsoft/fluentui-emoji/blob/1ffb34c752ecf5d402f04cfb4b392c77f57c54bc/assets/Poodle/3D/poodle_3d.png
+words/u1f42a.png,https://github.com/microsoft/fluentui-emoji/blob/1ffb34c752ecf5d402f04cfb4b392c77f57c54bc/assets/Camel/3D/camel_3d.png
+words/u1f42b.png,https://github.com/microsoft/fluentui-emoji/blob/1ffb34c752ecf5d402f04cfb4b392c77f57c54bc/assets/Two-hump%20camel/3D/two-hump_camel_3d.png
+words/u1f42c.png,https://github.com/microsoft/fluentui-emoji/blob/1ffb34c752ecf5d402f04cfb4b392c77f57c54bc/assets/Dolphin/3D/dolphin_3d.png
+words/u1f42e.png,https://github.com/microsoft/fluentui-emoji/blob/1ffb34c752ecf5d402f04cfb4b392c77f57c54bc/assets/Cow%20face/3D/cow_face_3d.png
+words/u1f433.png,https://github.com/microsoft/fluentui-emoji/blob/1ffb34c752ecf5d402f04cfb4b392c77f57c54bc/assets/Spouting%20whale/3D/spouting_whale_3d.png
+words/u1f434.png,https://github.com/microsoft/fluentui-emoji/blob/1ffb34c752ecf5d402f04cfb4b392c77f57c54bc/assets/Horse%20face/3D/horse_face_3d.png
+words/u1f438.png,https://github.com/microsoft/fluentui-emoji/blob/1ffb34c752ecf5d402f04cfb4b392c77f57c54bc/assets/Frog/3D/frog_3d.png
+words/u1f439.png,https://github.com/microsoft/fluentui-emoji/blob/1ffb34c752ecf5d402f04cfb4b392c77f57c54bc/assets/Hamster/3D/hamster_3d.png
+words/u1f43a.png,https://github.com/microsoft/fluentui-emoji/blob/1ffb34c752ecf5d402f04cfb4b392c77f57c54bc/assets/Wolf/3D/wolf_3d.png
+words/u1f43b.png,https://github.com/microsoft/fluentui-emoji/blob/1ffb34c752ecf5d402f04cfb4b392c77f57c54bc/assets/Bear/3D/bear_3d.png
+words/u1f43b_200d_2744.png,https://github.com/microsoft/fluentui-emoji/blob/1ffb34c752ecf5d402f04cfb4b392c77f57c54bc/assets/Polar%20bear/3D/polar_bear_3d.png
+words/u1f43c.png,https://github.com/microsoft/fluentui-emoji/blob/1ffb34c752ecf5d402f04cfb4b392c77f57c54bc/assets/Panda/3D/panda_3d.png
+words/u1f43d.png,https://github.com/microsoft/fluentui-emoji/blob/1ffb34c752ecf5d402f04cfb4b392c77f57c54bc/assets/Pig%20nose/3D/pig_nose_3d.png
+words/u1f43e.png,https://github.com/microsoft/fluentui-emoji/blob/1ffb34c752ecf5d402f04cfb4b392c77f57c54bc/assets/Paw%20prints/3D/paw_prints_3d.png
+words/u1f43f.png,https://github.com/microsoft/fluentui-emoji/blob/1ffb34c752ecf5d402f04cfb4b392c77f57c54bc/assets/Chipmunk/3D/chipmunk_3d.png
+words/u1f440.png,https://github.com/microsoft/fluentui-emoji/blob/1ffb34c752ecf5d402f04cfb4b392c77f57c54bc/assets/Eyes/3D/eyes_3d.png
+words/u1f441.png,https://github.com/microsoft/fluentui-emoji/blob/1ffb34c752ecf5d402f04cfb4b392c77f57c54bc/assets/Eye/3D/eye_3d.png
+words/u1f442.png,https://github.com/microsoft/fluentui-emoji/blob/1ffb34c752ecf5d402f04cfb4b392c77f57c54bc/assets/Ear/Medium-Light/3D/ear_3d_medium-light.png
+words/u1f443.png,https://github.com/microsoft/fluentui-emoji/blob/1ffb34c752ecf5d402f04cfb4b392c77f57c54bc/assets/Nose/Medium-Light/3D/nose_3d_medium-light.png
+words/u1f444.png,https://github.com/microsoft/fluentui-emoji/blob/1ffb34c752ecf5d402f04cfb4b392c77f57c54bc/assets/Mouth/3D/mouth_3d.png
+words/u1f445.png,https://github.com/microsoft/fluentui-emoji/blob/1ffb34c752ecf5d402f04cfb4b392c77f57c54bc/assets/Tongue/3D/tongue_3d.png
+words/u1f44a.png,https://github.com/microsoft/fluentui-emoji/blob/1ffb34c752ecf5d402f04cfb4b392c77f57c54bc/assets/Oncoming%20fist/Medium-Light/3D/oncoming_fist_3d_medium-light.png
+words/u1f44b.png,https://github.com/microsoft/fluentui-emoji/blob/1ffb34c752ecf5d402f04cfb4b392c77f57c54bc/assets/Waving%20hand/Medium-Light/3D/waving_hand_3d_medium-light.png
+words/u1f44c.png,https://github.com/microsoft/fluentui-emoji/blob/1ffb34c752ecf5d402f04cfb4b392c77f57c54bc/assets/Ok%20hand/Medium-Light/3D/ok_hand_3d_medium-light.png
+words/u1f44d.png,https://github.com/microsoft/fluentui-emoji/blob/1ffb34c752ecf5d402f04cfb4b392c77f57c54bc/assets/Thumbs%20up/Medium-Light/3D/thumbs_up_3d_medium-light.png
+words/u1f44f.png,https://github.com/microsoft/fluentui-emoji/blob/1ffb34c752ecf5d402f04cfb4b392c77f57c54bc/assets/Clapping%20hands/Medium-Light/3D/clapping_hands_3d_medium-light.png
+words/u1f450.png,https://github.com/microsoft/fluentui-emoji/blob/1ffb34c752ecf5d402f04cfb4b392c77f57c54bc/assets/Open%20hands/Medium-Light/3D/open_hands_3d_medium-light.png
+words/u1f451.png,https://github.com/microsoft/fluentui-emoji/blob/1ffb34c752ecf5d402f04cfb4b392c77f57c54bc/assets/Crown/3D/crown_3d.png
+words/u1f452.png,https://github.com/microsoft/fluentui-emoji/blob/1ffb34c752ecf5d402f04cfb4b392c77f57c54bc/assets/Womans%20hat/3D/womans_hat_3d.png
+words/u1f453.png,https://github.com/microsoft/fluentui-emoji/blob/1ffb34c752ecf5d402f04cfb4b392c77f57c54bc/assets/Glasses/3D/glasses_3d.png
+words/u1f454.png,https://github.com/microsoft/fluentui-emoji/blob/1ffb34c752ecf5d402f04cfb4b392c77f57c54bc/assets/Necktie/3D/necktie_3d.png
+words/u1f455.png,https://github.com/microsoft/fluentui-emoji/blob/1ffb34c752ecf5d402f04cfb4b392c77f57c54bc/assets/T-shirt/3D/t-shirt_3d.png
+words/u1f456.png,https://github.com/microsoft/fluentui-emoji/blob/1ffb34c752ecf5d402f04cfb4b392c77f57c54bc/assets/Jeans/3D/jeans_3d.png
+words/u1f457.png,https://github.com/microsoft/fluentui-emoji/blob/1ffb34c752ecf5d402f04cfb4b392c77f57c54bc/assets/Dress/3D/dress_3d.png
+words/u1f45a.png,https://github.com/microsoft/fluentui-emoji/blob/1ffb34c752ecf5d402f04cfb4b392c77f57c54bc/assets/Womans%20clothes/3D/womans_clothes_3d.png
+words/u1f45b.png,https://github.com/microsoft/fluentui-emoji/blob/1ffb34c752ecf5d402f04cfb4b392c77f57c54bc/assets/Purse/3D/purse_3d.png
+words/u1f45c.png,https://github.com/microsoft/fluentui-emoji/blob/1ffb34c752ecf5d402f04cfb4b392c77f57c54bc/assets/Handbag/3D/handbag_3d.png
+words/u1f45e.png,https://github.com/microsoft/fluentui-emoji/blob/1ffb34c752ecf5d402f04cfb4b392c77f57c54bc/assets/Mans%20shoe/3D/mans_shoe_3d.png
+words/u1f45f.png,https://github.com/microsoft/fluentui-emoji/blob/1ffb34c752ecf5d402f04cfb4b392c77f57c54bc/assets/Running%20shoe/3D/running_shoe_3d.png
+words/u1f461.png,https://github.com/microsoft/fluentui-emoji/blob/1ffb34c752ecf5d402f04cfb4b392c77f57c54bc/assets/Womans%20sandal/3D/womans_sandal_3d.png
+words/u1f462.png,https://github.com/microsoft/fluentui-emoji/blob/1ffb34c752ecf5d402f04cfb4b392c77f57c54bc/assets/Womans%20boot/3D/womans_boot_3d.png
+words/u1f463.png,https://github.com/microsoft/fluentui-emoji/blob/1ffb34c752ecf5d402f04cfb4b392c77f57c54bc/assets/Footprints/3D/footprints_3d.png
+words/u1f464.png,https://github.com/microsoft/fluentui-emoji/blob/1ffb34c752ecf5d402f04cfb4b392c77f57c54bc/assets/Bust%20in%20silhouette/3D/bust_in_silhouette_3d.png
+words/u1f465.png,https://github.com/microsoft/fluentui-emoji/blob/1ffb34c752ecf5d402f04cfb4b392c77f57c54bc/assets/Busts%20in%20silhouette/3D/busts_in_silhouette_3d.png
+words/u1f466.png,https://github.com/microsoft/fluentui-emoji/blob/1ffb34c752ecf5d402f04cfb4b392c77f57c54bc/assets/Boy/Medium-Light/3D/boy_3d_medium-light.png
+words/u1f467.png,https://github.com/microsoft/fluentui-emoji/blob/1ffb34c752ecf5d402f04cfb4b392c77f57c54bc/assets/Girl/Medium-Light/3D/girl_3d_medium-light.png
+words/u1f468.png,https://github.com/microsoft/fluentui-emoji/blob/1ffb34c752ecf5d402f04cfb4b392c77f57c54bc/assets/Man/Medium-Light/3D/man_3d_medium-light.png
+words/u1f468_200d_1f37c.png,https://github.com/microsoft/fluentui-emoji/blob/1ffb34c752ecf5d402f04cfb4b392c77f57c54bc/assets/Man%20feeding%20baby/Medium-Light/3D/man_feeding_baby_3d_medium-light.png
+words/u1f468_200d_1f9b1.png,https://github.com/microsoft/fluentui-emoji/blob/1ffb34c752ecf5d402f04cfb4b392c77f57c54bc/assets/Man%20curly%20hair/Medium-Light/3D/man_curly_hair_3d_medium-light.png
+words/u1f468_200d_1f9b3.png,https://github.com/microsoft/fluentui-emoji/blob/1ffb34c752ecf5d402f04cfb4b392c77f57c54bc/assets/Man%20white%20hair/Medium-Light/3D/man_white_hair_3d_medium-light.png
+words/u1f469.png,https://github.com/microsoft/fluentui-emoji/blob/1ffb34c752ecf5d402f04cfb4b392c77f57c54bc/assets/Woman/Medium-Light/3D/woman_3d_medium-light.png
+words/u1f469_200d_1f37c.png,https://github.com/microsoft/fluentui-emoji/blob/1ffb34c752ecf5d402f04cfb4b392c77f57c54bc/assets/Woman%20feeding%20baby/Medium-Light/3D/woman_feeding_baby_3d_medium-light.png
+words/u1f469_200d_1f3eb.png,https://github.com/microsoft/fluentui-emoji/blob/1ffb34c752ecf5d402f04cfb4b392c77f57c54bc/assets/Woman%20teacher/Medium-Light/3D/woman_teacher_3d_medium-light.png
+words/u1f46e.png,https://github.com/microsoft/fluentui-emoji/blob/1ffb34c752ecf5d402f04cfb4b392c77f57c54bc/assets/Police%20officer/Medium-Light/3D/police_officer_3d_medium-light.png
+words/u1f474.png,https://github.com/microsoft/fluentui-emoji/blob/1ffb34c752ecf5d402f04cfb4b392c77f57c54bc/assets/Old%20man/Medium-Light/3D/old_man_3d_medium-light.png
+words/u1f475.png,https://github.com/microsoft/fluentui-emoji/blob/1ffb34c752ecf5d402f04cfb4b392c77f57c54bc/assets/Old%20woman/Medium-Light/3D/old_woman_3d_medium-light.png
+words/u1f476.png,https://github.com/microsoft/fluentui-emoji/blob/1ffb34c752ecf5d402f04cfb4b392c77f57c54bc/assets/Baby/Medium-Light/3D/baby_3d_medium-light.png
+words/u1f477.png,https://github.com/microsoft/fluentui-emoji/blob/1ffb34c752ecf5d402f04cfb4b392c77f57c54bc/assets/Construction%20worker/Medium-Light/3D/construction_worker_3d_medium-light.png
+words/u1f478.png,https://github.com/microsoft/fluentui-emoji/blob/1ffb34c752ecf5d402f04cfb4b392c77f57c54bc/assets/Princess/Medium-Light/3D/princess_3d_medium-light.png
+words/u1f483.png,https://github.com/microsoft/fluentui-emoji/blob/1ffb34c752ecf5d402f04cfb4b392c77f57c54bc/assets/Woman%20dancing/Medium-Light/3D/woman_dancing_3d_medium-light.png
+words/u1f48a.png,https://github.com/microsoft/fluentui-emoji/blob/1ffb34c752ecf5d402f04cfb4b392c77f57c54bc/assets/Pill/3D/pill_3d.png
+words/u1f48c.png,https://github.com/microsoft/fluentui-emoji/blob/1ffb34c752ecf5d402f04cfb4b392c77f57c54bc/assets/Love%20letter/3D/love_letter_3d.png
+words/u1f48d.png,https://github.com/microsoft/fluentui-emoji/blob/1ffb34c752ecf5d402f04cfb4b392c77f57c54bc/assets/Ring/3D/ring_3d.png
+words/u1f48e.png,https://github.com/microsoft/fluentui-emoji/blob/1ffb34c752ecf5d402f04cfb4b392c77f57c54bc/assets/Gem%20stone/3D/gem_stone_3d.png
+words/u1f490.png,https://github.com/microsoft/fluentui-emoji/blob/1ffb34c752ecf5d402f04cfb4b392c77f57c54bc/assets/Bouquet/3D/bouquet_3d.png
+words/u1f494.png,https://github.com/microsoft/fluentui-emoji/blob/1ffb34c752ecf5d402f04cfb4b392c77f57c54bc/assets/Broken%20heart/3D/broken_heart_3d.png
+words/u1f4a1.png,https://github.com/microsoft/fluentui-emoji/blob/1ffb34c752ecf5d402f04cfb4b392c77f57c54bc/assets/Light%20bulb/3D/light_bulb_3d.png
+words/u1f4a4.png,https://github.com/microsoft/fluentui-emoji/blob/1ffb34c752ecf5d402f04cfb4b392c77f57c54bc/assets/Zzz/3D/zzz_3d.png
+words/u1f4a7.png,https://github.com/microsoft/fluentui-emoji/blob/1ffb34c752ecf5d402f04cfb4b392c77f57c54bc/assets/Droplet/3D/droplet_3d.png
+words/u1f4aa.png,https://github.com/microsoft/fluentui-emoji/blob/1ffb34c752ecf5d402f04cfb4b392c77f57c54bc/assets/Flexed%20biceps/Medium-Light/3D/flexed_biceps_3d_medium-light.png
+words/u1f4ac.png,https://github.com/microsoft/fluentui-emoji/blob/1ffb34c752ecf5d402f04cfb4b392c77f57c54bc/assets/Speech%20balloon/3D/speech_balloon_3d.png
+words/u1f4af.png,https://github.com/microsoft/fluentui-emoji/blob/1ffb34c752ecf5d402f04cfb4b392c77f57c54bc/assets/Hundred%20points/3D/hundred_points_3d.png
+words/u1f4b0.png,https://github.com/microsoft/fluentui-emoji/blob/1ffb34c752ecf5d402f04cfb4b392c77f57c54bc/assets/Money%20bag/3D/money_bag_3d.png
+words/u1f4ba.png,https://github.com/microsoft/fluentui-emoji/blob/1ffb34c752ecf5d402f04cfb4b392c77f57c54bc/assets/Seat/3D/seat_3d.png
+words/u1f4bb.png,https://github.com/microsoft/fluentui-emoji/blob/1ffb34c752ecf5d402f04cfb4b392c77f57c54bc/assets/Laptop/3D/laptop_3d.png
+words/u1f4bd.png,https://github.com/microsoft/fluentui-emoji/blob/1ffb34c752ecf5d402f04cfb4b392c77f57c54bc/assets/Computer%20disk/3D/computer_disk_3d.png
+words/u1f4be.png,https://github.com/microsoft/fluentui-emoji/blob/1ffb34c752ecf5d402f04cfb4b392c77f57c54bc/assets/Floppy%20disk/3D/floppy_disk_3d.png
+words/u1f4bf.png,https://github.com/microsoft/fluentui-emoji/blob/1ffb34c752ecf5d402f04cfb4b392c77f57c54bc/assets/Optical%20disk/3D/optical_disk_3d.png
+words/u1f4c1.png,https://github.com/microsoft/fluentui-emoji/blob/1ffb34c752ecf5d402f04cfb4b392c77f57c54bc/assets/File%20folder/3D/file_folder_3d.png
+words/u1f4c2.png,https://github.com/microsoft/fluentui-emoji/blob/1ffb34c752ecf5d402f04cfb4b392c77f57c54bc/assets/Open%20file%20folder/3D/open_file_folder_3d.png
+words/u1f4c3.png,https://github.com/microsoft/fluentui-emoji/blob/1ffb34c752ecf5d402f04cfb4b392c77f57c54bc/assets/Page%20with%20curl/3D/page_with_curl_3d.png
+words/u1f4c4.png,https://github.com/microsoft/fluentui-emoji/blob/1ffb34c752ecf5d402f04cfb4b392c77f57c54bc/assets/Page%20facing%20up/3D/page_facing_up_3d.png
+words/u1f4c5.png,https://github.com/microsoft/fluentui-emoji/blob/1ffb34c752ecf5d402f04cfb4b392c77f57c54bc/assets/Calendar/3D/calendar_3d.png
+words/u1f4c6.png,https://github.com/microsoft/fluentui-emoji/blob/1ffb34c752ecf5d402f04cfb4b392c77f57c54bc/assets/Tear-off%20calendar/3D/tear-off_calendar_3d.png
+words/u1f4cb.png,https://github.com/microsoft/fluentui-emoji/blob/1ffb34c752ecf5d402f04cfb4b392c77f57c54bc/assets/Clipboard/3D/clipboard_3d.png
+words/u1f4cc.png,https://github.com/microsoft/fluentui-emoji/blob/1ffb34c752ecf5d402f04cfb4b392c77f57c54bc/assets/Pushpin/3D/pushpin_3d.png
+words/u1f4cd.png,https://github.com/microsoft/fluentui-emoji/blob/1ffb34c752ecf5d402f04cfb4b392c77f57c54bc/assets/Round%20pushpin/3D/round_pushpin_3d.png
+words/u1f4ce.png,https://github.com/microsoft/fluentui-emoji/blob/1ffb34c752ecf5d402f04cfb4b392c77f57c54bc/assets/Paperclip/3D/paperclip_3d.png
+words/u1f4cf.png,https://github.com/microsoft/fluentui-emoji/blob/1ffb34c752ecf5d402f04cfb4b392c77f57c54bc/assets/Straight%20ruler/3D/straight_ruler_3d.png
+words/u1f4d0.png,https://github.com/microsoft/fluentui-emoji/blob/1ffb34c752ecf5d402f04cfb4b392c77f57c54bc/assets/Triangular%20ruler/3D/triangular_ruler_3d.png
+words/u1f4d3.png,https://github.com/microsoft/fluentui-emoji/blob/1ffb34c752ecf5d402f04cfb4b392c77f57c54bc/assets/Notebook/3D/notebook_3d.png
+words/u1f4d4.png,https://github.com/microsoft/fluentui-emoji/blob/1ffb34c752ecf5d402f04cfb4b392c77f57c54bc/assets/Notebook%20with%20decorative%20cover/3D/notebook_with_decorative_cover_3d.png
+words/u1f4d5.png,https://github.com/microsoft/fluentui-emoji/blob/1ffb34c752ecf5d402f04cfb4b392c77f57c54bc/assets/Closed%20book/3D/closed_book_3d.png
+words/u1f4d6.png,https://github.com/microsoft/fluentui-emoji/blob/1ffb34c752ecf5d402f04cfb4b392c77f57c54bc/assets/Open%20book/3D/open_book_3d.png
+words/u1f4d8.png,https://github.com/microsoft/fluentui-emoji/blob/1ffb34c752ecf5d402f04cfb4b392c77f57c54bc/assets/Blue%20book/3D/blue_book_3d.png
+words/u1f4da.png,https://github.com/microsoft/fluentui-emoji/blob/1ffb34c752ecf5d402f04cfb4b392c77f57c54bc/assets/Books/3D/books_3d.png
+words/u1f4dd.png,https://github.com/microsoft/fluentui-emoji/blob/1ffb34c752ecf5d402f04cfb4b392c77f57c54bc/assets/Memo/3D/memo_3d.png
+words/u1f4e0.png,https://github.com/microsoft/fluentui-emoji/blob/1ffb34c752ecf5d402f04cfb4b392c77f57c54bc/assets/Fax%20machine/3D/fax_machine_3d.png
+words/u1f4e1.png,https://github.com/microsoft/fluentui-emoji/blob/1ffb34c752ecf5d402f04cfb4b392c77f57c54bc/assets/Satellite%20antenna/3D/satellite_antenna_3d.png
+words/u1f4e6.png,https://github.com/microsoft/fluentui-emoji/blob/1ffb34c752ecf5d402f04cfb4b392c77f57c54bc/assets/Package/3D/package_3d.png
+words/u1f4ec.png,https://github.com/microsoft/fluentui-emoji/blob/1ffb34c752ecf5d402f04cfb4b392c77f57c54bc/assets/Open%20mailbox%20with%20raised%20flag/3D/open_mailbox_with_raised_flag_3d.png
+words/u1f4ee.png,https://github.com/microsoft/fluentui-emoji/blob/1ffb34c752ecf5d402f04cfb4b392c77f57c54bc/assets/Postbox/3D/postbox_3d.png
+words/u1f4f0.png,https://github.com/microsoft/fluentui-emoji/blob/1ffb34c752ecf5d402f04cfb4b392c77f57c54bc/assets/Newspaper/3D/newspaper_3d.png
+words/u1f4f1.png,https://github.com/microsoft/fluentui-emoji/blob/1ffb34c752ecf5d402f04cfb4b392c77f57c54bc/assets/Mobile%20phone/3D/mobile_phone_3d.png
+words/u1f4f7.png,https://github.com/microsoft/fluentui-emoji/blob/1ffb34c752ecf5d402f04cfb4b392c77f57c54bc/assets/Camera/3D/camera_3d.png
+words/u1f4f8.png,https://github.com/microsoft/fluentui-emoji/blob/1ffb34c752ecf5d402f04cfb4b392c77f57c54bc/assets/Camera%20with%20flash/3D/camera_with_flash_3d.png
+words/u1f4f9.png,https://github.com/microsoft/fluentui-emoji/blob/1ffb34c752ecf5d402f04cfb4b392c77f57c54bc/assets/Video%20camera/3D/video_camera_3d.png
+words/u1f4fa.png,https://github.com/microsoft/fluentui-emoji/blob/1ffb34c752ecf5d402f04cfb4b392c77f57c54bc/assets/Television/3D/television_3d.png
+words/u1f4fb.png,https://github.com/microsoft/fluentui-emoji/blob/1ffb34c752ecf5d402f04cfb4b392c77f57c54bc/assets/Radio/3D/radio_3d.png
+words/u1f4fc.png,https://github.com/microsoft/fluentui-emoji/blob/1ffb34c752ecf5d402f04cfb4b392c77f57c54bc/assets/Videocassette/3D/videocassette_3d.png
+words/u1f4fd.png,https://github.com/microsoft/fluentui-emoji/blob/1ffb34c752ecf5d402f04cfb4b392c77f57c54bc/assets/Film%20projector/3D/film_projector_3d.png
+words/u1f50b.png,https://github.com/microsoft/fluentui-emoji/blob/1ffb34c752ecf5d402f04cfb4b392c77f57c54bc/assets/Battery/3D/battery_3d.png
+words/u1f50c.png,https://github.com/microsoft/fluentui-emoji/blob/1ffb34c752ecf5d402f04cfb4b392c77f57c54bc/assets/Electric%20plug/3D/electric_plug_3d.png
+words/u1f50d.png,https://github.com/microsoft/fluentui-emoji/blob/1ffb34c752ecf5d402f04cfb4b392c77f57c54bc/assets/Magnifying%20glass%20tilted%20left/3D/magnifying_glass_tilted_left_3d.png
+words/u1f511.png,https://github.com/microsoft/fluentui-emoji/blob/1ffb34c752ecf5d402f04cfb4b392c77f57c54bc/assets/Key/3D/key_3d.png
+words/u1f512.png,https://github.com/microsoft/fluentui-emoji/blob/1ffb34c752ecf5d402f04cfb4b392c77f57c54bc/assets/Locked/3D/locked_3d.png
+words/u1f513.png,https://github.com/microsoft/fluentui-emoji/blob/1ffb34c752ecf5d402f04cfb4b392c77f57c54bc/assets/Unlocked/3D/unlocked_3d.png
+words/u1f514.png,https://github.com/microsoft/fluentui-emoji/blob/1ffb34c752ecf5d402f04cfb4b392c77f57c54bc/assets/Bell/3D/bell_3d.png
+words/u1f516.png,https://github.com/microsoft/fluentui-emoji/blob/1ffb34c752ecf5d402f04cfb4b392c77f57c54bc/assets/Bookmark/3D/bookmark_3d.png
+words/u1f525.png,https://github.com/microsoft/fluentui-emoji/blob/1ffb34c752ecf5d402f04cfb4b392c77f57c54bc/assets/Fire/3D/fire_3d.png
+words/u1f526.png,https://github.com/microsoft/fluentui-emoji/blob/1ffb34c752ecf5d402f04cfb4b392c77f57c54bc/assets/Flashlight/3D/flashlight_3d.png
+words/u1f527.png,https://github.com/microsoft/fluentui-emoji/blob/1ffb34c752ecf5d402f04cfb4b392c77f57c54bc/assets/Wrench/3D/wrench_3d.png
+words/u1f528.png,https://github.com/microsoft/fluentui-emoji/blob/1ffb34c752ecf5d402f04cfb4b392c77f57c54bc/assets/Hammer/3D/hammer_3d.png
+words/u1f529.png,https://github.com/microsoft/fluentui-emoji/blob/1ffb34c752ecf5d402f04cfb4b392c77f57c54bc/assets/Nut%20and%20bolt/3D/nut_and_bolt_3d.png
+words/u1f52c.png,https://github.com/microsoft/fluentui-emoji/blob/1ffb34c752ecf5d402f04cfb4b392c77f57c54bc/assets/Microscope/3D/microscope_3d.png
+words/u1f52d.png,https://github.com/microsoft/fluentui-emoji/blob/1ffb34c752ecf5d402f04cfb4b392c77f57c54bc/assets/Telescope/3D/telescope_3d.png
+words/u1f534.png,https://github.com/microsoft/fluentui-emoji/blob/1ffb34c752ecf5d402f04cfb4b392c77f57c54bc/assets/Red%20circle/3D/red_circle_3d.png
+words/u1f535.png,https://github.com/microsoft/fluentui-emoji/blob/1ffb34c752ecf5d402f04cfb4b392c77f57c54bc/assets/Blue%20circle/3D/blue_circle_3d.png
+words/u1f536.png,https://github.com/microsoft/fluentui-emoji/blob/1ffb34c752ecf5d402f04cfb4b392c77f57c54bc/assets/Large%20orange%20diamond/3D/large_orange_diamond_3d.png
+words/u1f53a.png,https://github.com/microsoft/fluentui-emoji/blob/1ffb34c752ecf5d402f04cfb4b392c77f57c54bc/assets/Red%20triangle/3D/red_triangle_3d.png
+words/u1f54a.png,https://github.com/microsoft/fluentui-emoji/blob/1ffb34c752ecf5d402f04cfb4b392c77f57c54bc/assets/Dove/3D/dove_3d.png
+words/u1f550.png,https://github.com/microsoft/fluentui-emoji/blob/1ffb34c752ecf5d402f04cfb4b392c77f57c54bc/assets/One%20oclock/3D/one_oclock_3d.png
+words/u1f551.png,https://github.com/microsoft/fluentui-emoji/blob/1ffb34c752ecf5d402f04cfb4b392c77f57c54bc/assets/Two%20oclock/3D/two_oclock_3d.png
+words/u1f552.png,https://github.com/microsoft/fluentui-emoji/blob/1ffb34c752ecf5d402f04cfb4b392c77f57c54bc/assets/Three%20oclock/3D/three_oclock_3d.png
+words/u1f553.png,https://github.com/microsoft/fluentui-emoji/blob/1ffb34c752ecf5d402f04cfb4b392c77f57c54bc/assets/Four%20oclock/3D/four_oclock_3d.png
+words/u1f554.png,https://github.com/microsoft/fluentui-emoji/blob/1ffb34c752ecf5d402f04cfb4b392c77f57c54bc/assets/Five%20oclock/3D/five_oclock_3d.png
+words/u1f555.png,https://github.com/microsoft/fluentui-emoji/blob/1ffb34c752ecf5d402f04cfb4b392c77f57c54bc/assets/Six%20oclock/3D/six_oclock_3d.png
+words/u1f556.png,https://github.com/microsoft/fluentui-emoji/blob/1ffb34c752ecf5d402f04cfb4b392c77f57c54bc/assets/Seven%20oclock/3D/seven_oclock_3d.png
+words/u1f557.png,https://github.com/microsoft/fluentui-emoji/blob/1ffb34c752ecf5d402f04cfb4b392c77f57c54bc/assets/Eight%20oclock/3D/eight_oclock_3d.png
+words/u1f558.png,https://github.com/microsoft/fluentui-emoji/blob/1ffb34c752ecf5d402f04cfb4b392c77f57c54bc/assets/Nine%20oclock/3D/nine_oclock_3d.png
+words/u1f559.png,https://github.com/microsoft/fluentui-emoji/blob/1ffb34c752ecf5d402f04cfb4b392c77f57c54bc/assets/Ten%20oclock/3D/ten_oclock_3d.png
+words/u1f55a.png,https://github.com/microsoft/fluentui-emoji/blob/1ffb34c752ecf5d402f04cfb4b392c77f57c54bc/assets/Eleven%20oclock/3D/eleven_oclock_3d.png
+words/u1f55b.png,https://github.com/microsoft/fluentui-emoji/blob/1ffb34c752ecf5d402f04cfb4b392c77f57c54bc/assets/Twelve%20oclock/3D/twelve_oclock_3d.png
+words/u1f55e.png,https://github.com/microsoft/fluentui-emoji/blob/1ffb34c752ecf5d402f04cfb4b392c77f57c54bc/assets/Three-thirty/3D/three-thirty_3d.png
+words/u1f567.png,https://github.com/microsoft/fluentui-emoji/blob/1ffb34c752ecf5d402f04cfb4b392c77f57c54bc/assets/Twelve-thirty/3D/twelve-thirty_3d.png
+words/u1f56f.png,https://github.com/microsoft/fluentui-emoji/blob/1ffb34c752ecf5d402f04cfb4b392c77f57c54bc/assets/Candle/3D/candle_3d.png
+words/u1f570.png,https://github.com/microsoft/fluentui-emoji/blob/1ffb34c752ecf5d402f04cfb4b392c77f57c54bc/assets/Mantelpiece%20clock/3D/mantelpiece_clock_3d.png
+words/u1f575.png,https://github.com/microsoft/fluentui-emoji/blob/1ffb34c752ecf5d402f04cfb4b392c77f57c54bc/assets/Detective/Medium-Light/3D/detective_3d_medium-light.png
+words/u1f576.png,https://github.com/microsoft/fluentui-emoji/blob/1ffb34c752ecf5d402f04cfb4b392c77f57c54bc/assets/Sunglasses/3D/sunglasses_3d.png
+words/u1f577.png,https://github.com/microsoft/fluentui-emoji/blob/1ffb34c752ecf5d402f04cfb4b392c77f57c54bc/assets/Spider/3D/spider_3d.png
+words/u1f578.png,https://github.com/microsoft/fluentui-emoji/blob/1ffb34c752ecf5d402f04cfb4b392c77f57c54bc/assets/Spider%20web/3D/spider_web_3d.png
+words/u1f579.png,https://github.com/microsoft/fluentui-emoji/blob/1ffb34c752ecf5d402f04cfb4b392c77f57c54bc/assets/Joystick/3D/joystick_3d.png
+words/u1f587.png,https://github.com/microsoft/fluentui-emoji/blob/1ffb34c752ecf5d402f04cfb4b392c77f57c54bc/assets/Linked%20paperclips/3D/linked_paperclips_3d.png
+words/u1f58a.png,https://github.com/microsoft/fluentui-emoji/blob/1ffb34c752ecf5d402f04cfb4b392c77f57c54bc/assets/Pen/3D/pen_3d.png
+words/u1f58b.png,https://github.com/microsoft/fluentui-emoji/blob/1ffb34c752ecf5d402f04cfb4b392c77f57c54bc/assets/Fountain%20pen/3D/fountain_pen_3d.png
+words/u1f58c.png,https://github.com/microsoft/fluentui-emoji/blob/1ffb34c752ecf5d402f04cfb4b392c77f57c54bc/assets/Paintbrush/3D/paintbrush_3d.png
+words/u1f58d.png,https://github.com/microsoft/fluentui-emoji/blob/1ffb34c752ecf5d402f04cfb4b392c77f57c54bc/assets/Crayon/3D/crayon_3d.png
+words/u1f590.png,https://github.com/microsoft/fluentui-emoji/blob/1ffb34c752ecf5d402f04cfb4b392c77f57c54bc/assets/Hand%20with%20fingers%20splayed/Medium-Light/3D/hand_with_fingers_splayed_3d_medium-light.png
+words/u1f5a5.png,https://github.com/microsoft/fluentui-emoji/blob/1ffb34c752ecf5d402f04cfb4b392c77f57c54bc/assets/Desktop%20computer/3D/desktop_computer_3d.png
+words/u1f5a8.png,https://github.com/microsoft/fluentui-emoji/blob/1ffb34c752ecf5d402f04cfb4b392c77f57c54bc/assets/Printer/3D/printer_3d.png
+words/u1f5b1.png,https://github.com/microsoft/fluentui-emoji/blob/1ffb34c752ecf5d402f04cfb4b392c77f57c54bc/assets/Computer%20mouse/3D/computer_mouse_3d.png
+words/u1f5bc.png,https://github.com/microsoft/fluentui-emoji/blob/1ffb34c752ecf5d402f04cfb4b392c77f57c54bc/assets/Framed%20picture/3D/framed_picture_3d.png
+words/u1f5d1.png,https://github.com/microsoft/fluentui-emoji/blob/1ffb34c752ecf5d402f04cfb4b392c77f57c54bc/assets/Wastebasket/3D/wastebasket_3d.png
+words/u1f5d3.png,https://github.com/microsoft/fluentui-emoji/blob/1ffb34c752ecf5d402f04cfb4b392c77f57c54bc/assets/Spiral%20calendar/3D/spiral_calendar_3d.png
+words/u1f5de.png,https://github.com/microsoft/fluentui-emoji/blob/1ffb34c752ecf5d402f04cfb4b392c77f57c54bc/assets/Rolled-up%20newspaper/3D/rolled-up_newspaper_3d.png
+words/u1f5e3.png,https://github.com/microsoft/fluentui-emoji/blob/1ffb34c752ecf5d402f04cfb4b392c77f57c54bc/assets/Speaking%20head/3D/speaking_head_3d.png
+words/u1f5fa.png,https://github.com/microsoft/fluentui-emoji/blob/1ffb34c752ecf5d402f04cfb4b392c77f57c54bc/assets/World%20map/3D/world_map_3d.png
+words/u1f5fc.png,https://github.com/microsoft/fluentui-emoji/blob/1ffb34c752ecf5d402f04cfb4b392c77f57c54bc/assets/Tokyo%20tower/3D/tokyo_tower_3d.png
+words/u1f600.png,https://github.com/microsoft/fluentui-emoji/blob/1ffb34c752ecf5d402f04cfb4b392c77f57c54bc/assets/Grinning%20face/3D/grinning_face_3d.png
+words/u1f604.png,https://github.com/microsoft/fluentui-emoji/blob/1ffb34c752ecf5d402f04cfb4b392c77f57c54bc/assets/Grinning%20face%20with%20smiling%20eyes/3D/grinning_face_with_smiling_eyes_3d.png
+words/u1f60a.png,https://github.com/microsoft/fluentui-emoji/blob/1ffb34c752ecf5d402f04cfb4b392c77f57c54bc/assets/Smiling%20face%20with%20smiling%20eyes/3D/smiling_face_with_smiling_eyes_3d.png
+words/u1f60b.png,https://github.com/microsoft/fluentui-emoji/blob/1ffb34c752ecf5d402f04cfb4b392c77f57c54bc/assets/Face%20savoring%20food/3D/face_savoring_food_3d.png
+words/u1f60e.png,https://github.com/microsoft/fluentui-emoji/blob/1ffb34c752ecf5d402f04cfb4b392c77f57c54bc/assets/Smiling%20face%20with%20sunglasses/3D/smiling_face_with_sunglasses_3d.png
+words/u1f61e.png,https://github.com/microsoft/fluentui-emoji/blob/1ffb34c752ecf5d402f04cfb4b392c77f57c54bc/assets/Disappointed%20face/3D/disappointed_face_3d.png
+words/u1f620.png,https://github.com/microsoft/fluentui-emoji/blob/1ffb34c752ecf5d402f04cfb4b392c77f57c54bc/assets/Angry%20face/3D/angry_face_3d.png
+words/u1f622.png,https://github.com/microsoft/fluentui-emoji/blob/1ffb34c752ecf5d402f04cfb4b392c77f57c54bc/assets/Crying%20face/3D/crying_face_3d.png
+words/u1f625.png,https://github.com/microsoft/fluentui-emoji/blob/1ffb34c752ecf5d402f04cfb4b392c77f57c54bc/assets/Sad%20but%20relieved%20face/3D/sad_but_relieved_face_3d.png
+words/u1f628.png,https://github.com/microsoft/fluentui-emoji/blob/1ffb34c752ecf5d402f04cfb4b392c77f57c54bc/assets/Fearful%20face/3D/fearful_face_3d.png
+words/u1f62d.png,https://github.com/microsoft/fluentui-emoji/blob/1ffb34c752ecf5d402f04cfb4b392c77f57c54bc/assets/Loudly%20crying%20face/3D/loudly_crying_face_3d.png
+words/u1f630.png,https://github.com/microsoft/fluentui-emoji/blob/1ffb34c752ecf5d402f04cfb4b392c77f57c54bc/assets/Anxious%20face%20with%20sweat/3D/anxious_face_with_sweat_3d.png
+words/u1f632.png,https://github.com/microsoft/fluentui-emoji/blob/1ffb34c752ecf5d402f04cfb4b392c77f57c54bc/assets/Astonished%20face/3D/astonished_face_3d.png
+words/u1f633.png,https://github.com/microsoft/fluentui-emoji/blob/1ffb34c752ecf5d402f04cfb4b392c77f57c54bc/assets/Flushed%20face/3D/flushed_face_3d.png
+words/u1f634.png,https://github.com/microsoft/fluentui-emoji/blob/1ffb34c752ecf5d402f04cfb4b392c77f57c54bc/assets/Sleeping%20face/3D/sleeping_face_3d.png
+words/u1f637.png,https://github.com/microsoft/fluentui-emoji/blob/1ffb34c752ecf5d402f04cfb4b392c77f57c54bc/assets/Face%20with%20medical%20mask/3D/face_with_medical_mask_3d.png
+words/u1f645.png,https://github.com/microsoft/fluentui-emoji/blob/1ffb34c752ecf5d402f04cfb4b392c77f57c54bc/assets/Person%20gesturing%20no/Medium-Light/3D/person_gesturing_no_3d_medium-light.png
+words/u1f646.png,https://github.com/microsoft/fluentui-emoji/blob/1ffb34c752ecf5d402f04cfb4b392c77f57c54bc/assets/Person%20gesturing%20ok/Medium-Light/3D/person_gesturing_ok_3d_medium-light.png
+words/u1f647.png,https://github.com/microsoft/fluentui-emoji/blob/1ffb34c752ecf5d402f04cfb4b392c77f57c54bc/assets/Person%20bowing/Medium-Light/3D/person_bowing_3d_medium-light.png
+words/u1f64b.png,https://github.com/microsoft/fluentui-emoji/blob/1ffb34c752ecf5d402f04cfb4b392c77f57c54bc/assets/Person%20raising%20hand/Medium-Light/3D/person_raising_hand_3d_medium-light.png
+words/u1f64c.png,https://github.com/microsoft/fluentui-emoji/blob/1ffb34c752ecf5d402f04cfb4b392c77f57c54bc/assets/Raising%20hands/Medium-Light/3D/raising_hands_3d_medium-light.png
+words/u1f680.png,https://github.com/microsoft/fluentui-emoji/blob/1ffb34c752ecf5d402f04cfb4b392c77f57c54bc/assets/Rocket/3D/rocket_3d.png
+words/u1f681.png,https://github.com/microsoft/fluentui-emoji/blob/1ffb34c752ecf5d402f04cfb4b392c77f57c54bc/assets/Helicopter/3D/helicopter_3d.png
+words/u1f682.png,https://github.com/microsoft/fluentui-emoji/blob/1ffb34c752ecf5d402f04cfb4b392c77f57c54bc/assets/Locomotive/3D/locomotive_3d.png
+words/u1f683.png,https://github.com/microsoft/fluentui-emoji/blob/1ffb34c752ecf5d402f04cfb4b392c77f57c54bc/assets/Railway%20car/3D/railway_car_3d.png
+words/u1f684.png,https://github.com/microsoft/fluentui-emoji/blob/1ffb34c752ecf5d402f04cfb4b392c77f57c54bc/assets/High-speed%20train/3D/high-speed_train_3d.png
+words/u1f685.png,https://github.com/microsoft/fluentui-emoji/blob/1ffb34c752ecf5d402f04cfb4b392c77f57c54bc/assets/Bullet%20train/3D/bullet_train_3d.png
+words/u1f687.png,https://github.com/microsoft/fluentui-emoji/blob/1ffb34c752ecf5d402f04cfb4b392c77f57c54bc/assets/Metro/3D/metro_3d.png
+words/u1f689.png,https://github.com/microsoft/fluentui-emoji/blob/1ffb34c752ecf5d402f04cfb4b392c77f57c54bc/assets/Station/3D/station_3d.png
+words/u1f68a.png,https://github.com/microsoft/fluentui-emoji/blob/1ffb34c752ecf5d402f04cfb4b392c77f57c54bc/assets/Tram/3D/tram_3d.png
+words/u1f68c.png,https://github.com/microsoft/fluentui-emoji/blob/1ffb34c752ecf5d402f04cfb4b392c77f57c54bc/assets/Bus/3D/bus_3d.png
+words/u1f68f.png,https://github.com/microsoft/fluentui-emoji/blob/1ffb34c752ecf5d402f04cfb4b392c77f57c54bc/assets/Bus%20stop/3D/bus_stop_3d.png
+words/u1f691.png,https://github.com/microsoft/fluentui-emoji/blob/1ffb34c752ecf5d402f04cfb4b392c77f57c54bc/assets/Ambulance/3D/ambulance_3d.png
+words/u1f692.png,https://github.com/microsoft/fluentui-emoji/blob/1ffb34c752ecf5d402f04cfb4b392c77f57c54bc/assets/Fire%20engine/3D/fire_engine_3d.png
+words/u1f693.png,https://github.com/microsoft/fluentui-emoji/blob/1ffb34c752ecf5d402f04cfb4b392c77f57c54bc/assets/Police%20car/3D/police_car_3d.png
+words/u1f695.png,https://github.com/microsoft/fluentui-emoji/blob/1ffb34c752ecf5d402f04cfb4b392c77f57c54bc/assets/Taxi/3D/taxi_3d.png
+words/u1f697.png,https://github.com/microsoft/fluentui-emoji/blob/1ffb34c752ecf5d402f04cfb4b392c77f57c54bc/assets/Automobile/3D/automobile_3d.png
+words/u1f699.png,https://github.com/microsoft/fluentui-emoji/blob/1ffb34c752ecf5d402f04cfb4b392c77f57c54bc/assets/Sport%20utility%20vehicle/3D/sport_utility_vehicle_3d.png
+words/u1f69a.png,https://github.com/microsoft/fluentui-emoji/blob/1ffb34c752ecf5d402f04cfb4b392c77f57c54bc/assets/Delivery%20truck/3D/delivery_truck_3d.png
+words/u1f69b.png,https://github.com/microsoft/fluentui-emoji/blob/1ffb34c752ecf5d402f04cfb4b392c77f57c54bc/assets/Articulated%20lorry/3D/articulated_lorry_3d.png
+words/u1f69c.png,https://github.com/microsoft/fluentui-emoji/blob/1ffb34c752ecf5d402f04cfb4b392c77f57c54bc/assets/Tractor/3D/tractor_3d.png
+words/u1f69d.png,https://github.com/microsoft/fluentui-emoji/blob/1ffb34c752ecf5d402f04cfb4b392c77f57c54bc/assets/Monorail/3D/monorail_3d.png
+words/u1f6a0.png,https://github.com/microsoft/fluentui-emoji/blob/1ffb34c752ecf5d402f04cfb4b392c77f57c54bc/assets/Mountain%20cableway/3D/mountain_cableway_3d.png
+words/u1f6a2.png,https://github.com/microsoft/fluentui-emoji/blob/1ffb34c752ecf5d402f04cfb4b392c77f57c54bc/assets/Ship/3D/ship_3d.png
+words/u1f6a3.png,https://github.com/microsoft/fluentui-emoji/blob/1ffb34c752ecf5d402f04cfb4b392c77f57c54bc/assets/Person%20rowing%20boat/Medium-Light/3D/person_rowing_boat_3d_medium-light.png
+words/u1f6a4.png,https://github.com/microsoft/fluentui-emoji/blob/1ffb34c752ecf5d402f04cfb4b392c77f57c54bc/assets/Speedboat/3D/speedboat_3d.png
+words/u1f6a6.png,https://github.com/microsoft/fluentui-emoji/blob/1ffb34c752ecf5d402f04cfb4b392c77f57c54bc/assets/Vertical%20traffic%20light/3D/vertical_traffic_light_3d.png
+words/u1f6a7.png,https://github.com/microsoft/fluentui-emoji/blob/1ffb34c752ecf5d402f04cfb4b392c77f57c54bc/assets/Construction/3D/construction_3d.png
+words/u1f6a8.png,https://github.com/microsoft/fluentui-emoji/blob/1ffb34c752ecf5d402f04cfb4b392c77f57c54bc/assets/Police%20car%20light/3D/police_car_light_3d.png
+words/u1f6a9.png,https://github.com/microsoft/fluentui-emoji/blob/1ffb34c752ecf5d402f04cfb4b392c77f57c54bc/assets/Triangular%20flag/3D/triangular_flag_3d.png
+words/u1f6aa.png,https://github.com/microsoft/fluentui-emoji/blob/1ffb34c752ecf5d402f04cfb4b392c77f57c54bc/assets/Door/3D/door_3d.png
+words/u1f6ab.png,https://github.com/microsoft/fluentui-emoji/blob/1ffb34c752ecf5d402f04cfb4b392c77f57c54bc/assets/Prohibited/3D/prohibited_3d.png
+words/u1f6b2.png,https://github.com/microsoft/fluentui-emoji/blob/1ffb34c752ecf5d402f04cfb4b392c77f57c54bc/assets/Bicycle/3D/bicycle_3d.png
+words/u1f6b4.png,https://github.com/microsoft/fluentui-emoji/blob/1ffb34c752ecf5d402f04cfb4b392c77f57c54bc/assets/Person%20biking/Medium-Light/3D/person_biking_3d_medium-light.png
+words/u1f6b5.png,https://github.com/microsoft/fluentui-emoji/blob/1ffb34c752ecf5d402f04cfb4b392c77f57c54bc/assets/Person%20mountain%20biking/Medium-Light/3D/person_mountain_biking_3d_medium-light.png
+words/u1f6b6.png,https://github.com/microsoft/fluentui-emoji/blob/1ffb34c752ecf5d402f04cfb4b392c77f57c54bc/assets/Person%20walking/Medium-Light/3D/person_walking_3d_medium-light.png
+words/u1f6b8.png,https://github.com/microsoft/fluentui-emoji/blob/1ffb34c752ecf5d402f04cfb4b392c77f57c54bc/assets/Children%20crossing/3D/children_crossing_3d.png
+words/u1f6bd.png,https://github.com/microsoft/fluentui-emoji/blob/1ffb34c752ecf5d402f04cfb4b392c77f57c54bc/assets/Toilet/3D/toilet_3d.png
+words/u1f6bf.png,https://github.com/microsoft/fluentui-emoji/blob/1ffb34c752ecf5d402f04cfb4b392c77f57c54bc/assets/Shower/3D/shower_3d.png
+words/u1f6c0.png,https://github.com/microsoft/fluentui-emoji/blob/1ffb34c752ecf5d402f04cfb4b392c77f57c54bc/assets/Person%20taking%20bath/Medium-Light/3D/person_taking_bath_3d_medium-light.png
+words/u1f6c1.png,https://github.com/microsoft/fluentui-emoji/blob/1ffb34c752ecf5d402f04cfb4b392c77f57c54bc/assets/Bathtub/3D/bathtub_3d.png
+words/u1f6cb.png,https://github.com/microsoft/fluentui-emoji/blob/1ffb34c752ecf5d402f04cfb4b392c77f57c54bc/assets/Couch%20and%20lamp/3D/couch_and_lamp_3d.png
+words/u1f6cc.png,https://github.com/microsoft/fluentui-emoji/blob/1ffb34c752ecf5d402f04cfb4b392c77f57c54bc/assets/Person%20in%20bed/Medium-Light/3D/person_in_bed_3d_medium-light.png
+words/u1f6cd.png,https://github.com/microsoft/fluentui-emoji/blob/1ffb34c752ecf5d402f04cfb4b392c77f57c54bc/assets/Shopping%20bags/3D/shopping_bags_3d.png
+words/u1f6cf.png,https://github.com/microsoft/fluentui-emoji/blob/1ffb34c752ecf5d402f04cfb4b392c77f57c54bc/assets/Bed/3D/bed_3d.png
+words/u1f6d2.png,https://github.com/microsoft/fluentui-emoji/blob/1ffb34c752ecf5d402f04cfb4b392c77f57c54bc/assets/Shopping%20cart/3D/shopping_cart_3d.png
+words/u1f6d6.png,https://github.com/microsoft/fluentui-emoji/blob/1ffb34c752ecf5d402f04cfb4b392c77f57c54bc/assets/Hut/3D/hut_3d.png
+words/u1f6d7.png,https://github.com/microsoft/fluentui-emoji/blob/1ffb34c752ecf5d402f04cfb4b392c77f57c54bc/assets/Elevator/3D/elevator_3d.png
+words/u1f6dd.png,https://github.com/microsoft/fluentui-emoji/blob/1ffb34c752ecf5d402f04cfb4b392c77f57c54bc/assets/Playground%20slide/3D/playground_slide_3d.png
+words/u1f6de.png,https://github.com/microsoft/fluentui-emoji/blob/1ffb34c752ecf5d402f04cfb4b392c77f57c54bc/assets/Wheel/3D/wheel_3d.png
+words/u1f6df.png,https://github.com/microsoft/fluentui-emoji/blob/1ffb34c752ecf5d402f04cfb4b392c77f57c54bc/assets/Ring%20buoy/3D/ring_buoy_3d.png
+words/u1f6e2.png,https://github.com/microsoft/fluentui-emoji/blob/1ffb34c752ecf5d402f04cfb4b392c77f57c54bc/assets/Oil%20drum/3D/oil_drum_3d.png
+words/u1f6e3.png,https://github.com/microsoft/fluentui-emoji/blob/1ffb34c752ecf5d402f04cfb4b392c77f57c54bc/assets/Motorway/3D/motorway_3d.png
+words/u1f6e4.png,https://github.com/microsoft/fluentui-emoji/blob/1ffb34c752ecf5d402f04cfb4b392c77f57c54bc/assets/Railway%20track/3D/railway_track_3d.png
+words/u1f6e5.png,https://github.com/microsoft/fluentui-emoji/blob/1ffb34c752ecf5d402f04cfb4b392c77f57c54bc/assets/Motor%20boat/3D/motor_boat_3d.png
+words/u1f6e9.png,https://github.com/microsoft/fluentui-emoji/blob/1ffb34c752ecf5d402f04cfb4b392c77f57c54bc/assets/Small%20airplane/3D/small_airplane_3d.png
+words/u1f6eb.png,https://github.com/microsoft/fluentui-emoji/blob/1ffb34c752ecf5d402f04cfb4b392c77f57c54bc/assets/Airplane%20departure/3D/airplane_departure_3d.png
+words/u1f6ec.png,https://github.com/microsoft/fluentui-emoji/blob/1ffb34c752ecf5d402f04cfb4b392c77f57c54bc/assets/Airplane%20arrival/3D/airplane_arrival_3d.png
+words/u1f6f0.png,https://github.com/microsoft/fluentui-emoji/blob/1ffb34c752ecf5d402f04cfb4b392c77f57c54bc/assets/Satellite/3D/satellite_3d.png
+words/u1f6f3.png,https://github.com/microsoft/fluentui-emoji/blob/1ffb34c752ecf5d402f04cfb4b392c77f57c54bc/assets/Passenger%20ship/3D/passenger_ship_3d.png
+words/u1f6f4.png,https://github.com/microsoft/fluentui-emoji/blob/1ffb34c752ecf5d402f04cfb4b392c77f57c54bc/assets/Kick%20scooter/3D/kick_scooter_3d.png
+words/u1f6f5.png,https://github.com/microsoft/fluentui-emoji/blob/1ffb34c752ecf5d402f04cfb4b392c77f57c54bc/assets/Motor%20scooter/3D/motor_scooter_3d.png
+words/u1f6f6.png,https://github.com/microsoft/fluentui-emoji/blob/1ffb34c752ecf5d402f04cfb4b392c77f57c54bc/assets/Canoe/3D/canoe_3d.png
+words/u1f6f7.png,https://github.com/microsoft/fluentui-emoji/blob/1ffb34c752ecf5d402f04cfb4b392c77f57c54bc/assets/Sled/3D/sled_3d.png
+words/u1f6f8.png,https://github.com/microsoft/fluentui-emoji/blob/1ffb34c752ecf5d402f04cfb4b392c77f57c54bc/assets/Flying%20saucer/3D/flying_saucer_3d.png
+words/u1f6f9.png,https://github.com/microsoft/fluentui-emoji/blob/1ffb34c752ecf5d402f04cfb4b392c77f57c54bc/assets/Skateboard/3D/skateboard_3d.png
+words/u1f6fb.png,https://github.com/microsoft/fluentui-emoji/blob/1ffb34c752ecf5d402f04cfb4b392c77f57c54bc/assets/Pickup%20truck/3D/pickup_truck_3d.png
+words/u1f6fc.png,https://github.com/microsoft/fluentui-emoji/blob/1ffb34c752ecf5d402f04cfb4b392c77f57c54bc/assets/Roller%20skate/3D/roller_skate_3d.png
+words/u1f7e0.png,https://github.com/microsoft/fluentui-emoji/blob/1ffb34c752ecf5d402f04cfb4b392c77f57c54bc/assets/Orange%20circle/3D/orange_circle_3d.png
+words/u1f7e1.png,https://github.com/microsoft/fluentui-emoji/blob/1ffb34c752ecf5d402f04cfb4b392c77f57c54bc/assets/Yellow%20circle/3D/yellow_circle_3d.png
+words/u1f7e2.png,https://github.com/microsoft/fluentui-emoji/blob/1ffb34c752ecf5d402f04cfb4b392c77f57c54bc/assets/Green%20circle/3D/green_circle_3d.png
+words/u1f7e3.png,https://github.com/microsoft/fluentui-emoji/blob/1ffb34c752ecf5d402f04cfb4b392c77f57c54bc/assets/Purple%20circle/3D/purple_circle_3d.png
+words/u1f7e4.png,https://github.com/microsoft/fluentui-emoji/blob/1ffb34c752ecf5d402f04cfb4b392c77f57c54bc/assets/Brown%20circle/3D/brown_circle_3d.png
+words/u1f7e7.png,https://github.com/microsoft/fluentui-emoji/blob/1ffb34c752ecf5d402f04cfb4b392c77f57c54bc/assets/Orange%20square/3D/orange_square_3d.png
+words/u1f7e9.png,https://github.com/microsoft/fluentui-emoji/blob/1ffb34c752ecf5d402f04cfb4b392c77f57c54bc/assets/Green%20square/3D/green_square_3d.png
+words/u1f7f0.png,https://github.com/microsoft/fluentui-emoji/blob/1ffb34c752ecf5d402f04cfb4b392c77f57c54bc/assets/Heavy%20equals%20sign/3D/heavy_equals_sign_3d.png
+words/u1f912.png,https://github.com/microsoft/fluentui-emoji/blob/1ffb34c752ecf5d402f04cfb4b392c77f57c54bc/assets/Face%20with%20thermometer/3D/face_with_thermometer_3d.png
+words/u1f914.png,https://github.com/microsoft/fluentui-emoji/blob/1ffb34c752ecf5d402f04cfb4b392c77f57c54bc/assets/Thinking%20face/3D/thinking_face_3d.png
+words/u1f916.png,https://github.com/microsoft/fluentui-emoji/blob/1ffb34c752ecf5d402f04cfb4b392c77f57c54bc/assets/Robot/3D/robot_3d.png
+words/u1f917.png,https://github.com/microsoft/fluentui-emoji/blob/1ffb34c752ecf5d402f04cfb4b392c77f57c54bc/assets/Hugging%20face/3D/hugging_face_3d.png
+words/u1f91d.png,https://github.com/microsoft/fluentui-emoji/blob/1ffb34c752ecf5d402f04cfb4b392c77f57c54bc/assets/Handshake/3D/handshake_3d.png
+words/u1f923.png,https://github.com/microsoft/fluentui-emoji/blob/1ffb34c752ecf5d402f04cfb4b392c77f57c54bc/assets/Rolling%20on%20the%20floor%20laughing/3D/rolling_on_the_floor_laughing_3d.png
+words/u1f927.png,https://github.com/microsoft/fluentui-emoji/blob/1ffb34c752ecf5d402f04cfb4b392c77f57c54bc/assets/Sneezing%20face/3D/sneezing_face_3d.png
+words/u1f929.png,https://github.com/microsoft/fluentui-emoji/blob/1ffb34c752ecf5d402f04cfb4b392c77f57c54bc/assets/Star-struck/3D/star-struck_3d.png
+words/u1f92b.png,https://github.com/microsoft/fluentui-emoji/blob/1ffb34c752ecf5d402f04cfb4b392c77f57c54bc/assets/Shushing%20face/3D/shushing_face_3d.png
+words/u1f933.png,https://github.com/microsoft/fluentui-emoji/blob/1ffb34c752ecf5d402f04cfb4b392c77f57c54bc/assets/Selfie/Medium-Light/3D/selfie_3d_medium-light.png
+words/u1f934.png,https://github.com/microsoft/fluentui-emoji/blob/1ffb34c752ecf5d402f04cfb4b392c77f57c54bc/assets/Prince/Medium-Light/3D/prince_3d_medium-light.png
+words/u1f937.png,https://github.com/microsoft/fluentui-emoji/blob/1ffb34c752ecf5d402f04cfb4b392c77f57c54bc/assets/Person%20shrugging/Medium-Light/3D/person_shrugging_3d_medium-light.png
+words/u1f938.png,https://github.com/microsoft/fluentui-emoji/blob/1ffb34c752ecf5d402f04cfb4b392c77f57c54bc/assets/Person%20cartwheeling/Medium-Light/3D/person_cartwheeling_3d_medium-light.png
+words/u1f939.png,https://github.com/microsoft/fluentui-emoji/blob/1ffb34c752ecf5d402f04cfb4b392c77f57c54bc/assets/Person%20juggling/Medium-Light/3D/person_juggling_3d_medium-light.png
+words/u1f93d.png,https://github.com/microsoft/fluentui-emoji/blob/1ffb34c752ecf5d402f04cfb4b392c77f57c54bc/assets/Person%20playing%20water%20polo/Medium-Light/3D/person_playing_water_polo_3d_medium-light.png
+words/u1f940.png,https://github.com/microsoft/fluentui-emoji/blob/1ffb34c752ecf5d402f04cfb4b392c77f57c54bc/assets/Wilted%20flower/3D/wilted_flower_3d.png
+words/u1f941.png,https://github.com/microsoft/fluentui-emoji/blob/1ffb34c752ecf5d402f04cfb4b392c77f57c54bc/assets/Drum/3D/drum_3d.png
+words/u1f944.png,https://github.com/microsoft/fluentui-emoji/blob/1ffb34c752ecf5d402f04cfb4b392c77f57c54bc/assets/Spoon/3D/spoon_3d.png
+words/u1f945.png,https://github.com/microsoft/fluentui-emoji/blob/1ffb34c752ecf5d402f04cfb4b392c77f57c54bc/assets/Goal%20net/3D/goal_net_3d.png
+words/u1f947.png,https://github.com/microsoft/fluentui-emoji/blob/1ffb34c752ecf5d402f04cfb4b392c77f57c54bc/assets/1st%20place%20medal/3D/1st_place_medal_3d.png
+words/u1f948.png,https://github.com/microsoft/fluentui-emoji/blob/1ffb34c752ecf5d402f04cfb4b392c77f57c54bc/assets/2nd%20place%20medal/3D/2nd_place_medal_3d.png
+words/u1f949.png,https://github.com/microsoft/fluentui-emoji/blob/1ffb34c752ecf5d402f04cfb4b392c77f57c54bc/assets/3rd%20place%20medal/3D/3rd_place_medal_3d.png
+words/u1f94c.png,https://github.com/microsoft/fluentui-emoji/blob/1ffb34c752ecf5d402f04cfb4b392c77f57c54bc/assets/Curling%20stone/3D/curling_stone_3d.png
+words/u1f94f.png,https://github.com/microsoft/fluentui-emoji/blob/1ffb34c752ecf5d402f04cfb4b392c77f57c54bc/assets/Flying%20disc/3D/flying_disc_3d.png
+words/u1f950.png,https://github.com/microsoft/fluentui-emoji/blob/1ffb34c752ecf5d402f04cfb4b392c77f57c54bc/assets/Croissant/3D/croissant_3d.png
+words/u1f951.png,https://github.com/microsoft/fluentui-emoji/blob/1ffb34c752ecf5d402f04cfb4b392c77f57c54bc/assets/Avocado/3D/avocado_3d.png
+words/u1f952.png,https://github.com/microsoft/fluentui-emoji/blob/1ffb34c752ecf5d402f04cfb4b392c77f57c54bc/assets/Cucumber/3D/cucumber_3d.png
+words/u1f953.png,https://github.com/microsoft/fluentui-emoji/blob/1ffb34c752ecf5d402f04cfb4b392c77f57c54bc/assets/Bacon/3D/bacon_3d.png
+words/u1f954.png,https://github.com/microsoft/fluentui-emoji/blob/1ffb34c752ecf5d402f04cfb4b392c77f57c54bc/assets/Potato/3D/potato_3d.png
+words/u1f955.png,https://github.com/microsoft/fluentui-emoji/blob/1ffb34c752ecf5d402f04cfb4b392c77f57c54bc/assets/Carrot/3D/carrot_3d.png
+words/u1f956.png,https://github.com/microsoft/fluentui-emoji/blob/1ffb34c752ecf5d402f04cfb4b392c77f57c54bc/assets/Baguette%20bread/3D/baguette_bread_3d.png
+words/u1f957.png,https://github.com/microsoft/fluentui-emoji/blob/1ffb34c752ecf5d402f04cfb4b392c77f57c54bc/assets/Green%20salad/3D/green_salad_3d.png
+words/u1f958.png,https://github.com/microsoft/fluentui-emoji/blob/1ffb34c752ecf5d402f04cfb4b392c77f57c54bc/assets/Shallow%20pan%20of%20food/3D/shallow_pan_of_food_3d.png
+words/u1f95a.png,https://github.com/microsoft/fluentui-emoji/blob/1ffb34c752ecf5d402f04cfb4b392c77f57c54bc/assets/Egg/3D/egg_3d.png
+words/u1f95b.png,https://github.com/microsoft/fluentui-emoji/blob/1ffb34c752ecf5d402f04cfb4b392c77f57c54bc/assets/Glass%20of%20milk/3D/glass_of_milk_3d.png
+words/u1f95c.png,https://github.com/microsoft/fluentui-emoji/blob/1ffb34c752ecf5d402f04cfb4b392c77f57c54bc/assets/Peanuts/3D/peanuts_3d.png
+words/u1f95d.png,https://github.com/microsoft/fluentui-emoji/blob/1ffb34c752ecf5d402f04cfb4b392c77f57c54bc/assets/Kiwi%20fruit/3D/kiwi_fruit_3d.png
+words/u1f95e.png,https://github.com/microsoft/fluentui-emoji/blob/1ffb34c752ecf5d402f04cfb4b392c77f57c54bc/assets/Pancakes/3D/pancakes_3d.png
+words/u1f95f.png,https://github.com/microsoft/fluentui-emoji/blob/1ffb34c752ecf5d402f04cfb4b392c77f57c54bc/assets/Dumpling/3D/dumpling_3d.png
+words/u1f962.png,https://github.com/microsoft/fluentui-emoji/blob/1ffb34c752ecf5d402f04cfb4b392c77f57c54bc/assets/Chopsticks/3D/chopsticks_3d.png
+words/u1f963.png,https://github.com/microsoft/fluentui-emoji/blob/1ffb34c752ecf5d402f04cfb4b392c77f57c54bc/assets/Bowl%20with%20spoon/3D/bowl_with_spoon_3d.png
+words/u1f964.png,https://github.com/microsoft/fluentui-emoji/blob/1ffb34c752ecf5d402f04cfb4b392c77f57c54bc/assets/Cup%20with%20straw/3D/cup_with_straw_3d.png
+words/u1f965.png,https://github.com/microsoft/fluentui-emoji/blob/1ffb34c752ecf5d402f04cfb4b392c77f57c54bc/assets/Coconut/3D/coconut_3d.png
+words/u1f966.png,https://github.com/microsoft/fluentui-emoji/blob/1ffb34c752ecf5d402f04cfb4b392c77f57c54bc/assets/Broccoli/3D/broccoli_3d.png
+words/u1f969.png,https://github.com/microsoft/fluentui-emoji/blob/1ffb34c752ecf5d402f04cfb4b392c77f57c54bc/assets/Cut%20of%20meat/3D/cut_of_meat_3d.png
+words/u1f96a.png,https://github.com/microsoft/fluentui-emoji/blob/1ffb34c752ecf5d402f04cfb4b392c77f57c54bc/assets/Sandwich/3D/sandwich_3d.png
+words/u1f96b.png,https://github.com/microsoft/fluentui-emoji/blob/1ffb34c752ecf5d402f04cfb4b392c77f57c54bc/assets/Canned%20food/3D/canned_food_3d.png
+words/u1f96c.png,https://github.com/microsoft/fluentui-emoji/blob/1ffb34c752ecf5d402f04cfb4b392c77f57c54bc/assets/Leafy%20green/3D/leafy_green_3d.png
+words/u1f96d.png,https://github.com/microsoft/fluentui-emoji/blob/1ffb34c752ecf5d402f04cfb4b392c77f57c54bc/assets/Mango/3D/mango_3d.png
+words/u1f96e.png,https://github.com/microsoft/fluentui-emoji/blob/1ffb34c752ecf5d402f04cfb4b392c77f57c54bc/assets/Moon%20cake/3D/moon_cake_3d.png
+words/u1f970.png,https://github.com/microsoft/fluentui-emoji/blob/1ffb34c752ecf5d402f04cfb4b392c77f57c54bc/assets/Smiling%20face%20with%20hearts/3D/smiling_face_with_hearts_3d.png
+words/u1f971.png,https://github.com/microsoft/fluentui-emoji/blob/1ffb34c752ecf5d402f04cfb4b392c77f57c54bc/assets/Yawning%20face/3D/yawning_face_3d.png
+words/u1f973.png,https://github.com/microsoft/fluentui-emoji/blob/1ffb34c752ecf5d402f04cfb4b392c77f57c54bc/assets/Partying%20face/3D/partying_face_3d.png
+words/u1f975.png,https://github.com/microsoft/fluentui-emoji/blob/1ffb34c752ecf5d402f04cfb4b392c77f57c54bc/assets/Hot%20face/3D/hot_face_3d.png
+words/u1f976.png,https://github.com/microsoft/fluentui-emoji/blob/1ffb34c752ecf5d402f04cfb4b392c77f57c54bc/assets/Cold%20face/3D/cold_face_3d.png
+words/u1f97d.png,https://github.com/microsoft/fluentui-emoji/blob/1ffb34c752ecf5d402f04cfb4b392c77f57c54bc/assets/Goggles/3D/goggles_3d.png
+words/u1f97e.png,https://github.com/microsoft/fluentui-emoji/blob/1ffb34c752ecf5d402f04cfb4b392c77f57c54bc/assets/Hiking%20boot/3D/hiking_boot_3d.png
+words/u1f97f.png,https://github.com/microsoft/fluentui-emoji/blob/1ffb34c752ecf5d402f04cfb4b392c77f57c54bc/assets/Flat%20shoe/3D/flat_shoe_3d.png
+words/u1f980.png,https://github.com/microsoft/fluentui-emoji/blob/1ffb34c752ecf5d402f04cfb4b392c77f57c54bc/assets/Crab/3D/crab_3d.png
+words/u1f981.png,https://github.com/microsoft/fluentui-emoji/blob/1ffb34c752ecf5d402f04cfb4b392c77f57c54bc/assets/Lion/3D/lion_3d.png
+words/u1f983.png,https://github.com/microsoft/fluentui-emoji/blob/1ffb34c752ecf5d402f04cfb4b392c77f57c54bc/assets/Turkey/3D/turkey_3d.png
+words/u1f984.png,https://github.com/microsoft/fluentui-emoji/blob/1ffb34c752ecf5d402f04cfb4b392c77f57c54bc/assets/Unicorn/3D/unicorn_3d.png
+words/u1f985.png,https://github.com/microsoft/fluentui-emoji/blob/1ffb34c752ecf5d402f04cfb4b392c77f57c54bc/assets/Eagle/3D/eagle_3d.png
+words/u1f986.png,https://github.com/microsoft/fluentui-emoji/blob/1ffb34c752ecf5d402f04cfb4b392c77f57c54bc/assets/Duck/3D/duck_3d.png
+words/u1f987.png,https://github.com/microsoft/fluentui-emoji/blob/1ffb34c752ecf5d402f04cfb4b392c77f57c54bc/assets/Bat/3D/bat_3d.png
+words/u1f988.png,https://github.com/microsoft/fluentui-emoji/blob/1ffb34c752ecf5d402f04cfb4b392c77f57c54bc/assets/Shark/3D/shark_3d.png
+words/u1f989.png,https://github.com/microsoft/fluentui-emoji/blob/1ffb34c752ecf5d402f04cfb4b392c77f57c54bc/assets/Owl/3D/owl_3d.png
+words/u1f98a.png,https://github.com/microsoft/fluentui-emoji/blob/1ffb34c752ecf5d402f04cfb4b392c77f57c54bc/assets/Fox/3D/fox_3d.png
+words/u1f98b.png,https://github.com/microsoft/fluentui-emoji/blob/1ffb34c752ecf5d402f04cfb4b392c77f57c54bc/assets/Butterfly/3D/butterfly_3d.png
+words/u1f98c.png,https://github.com/microsoft/fluentui-emoji/blob/1ffb34c752ecf5d402f04cfb4b392c77f57c54bc/assets/Deer/3D/deer_3d.png
+words/u1f98d.png,https://github.com/microsoft/fluentui-emoji/blob/1ffb34c752ecf5d402f04cfb4b392c77f57c54bc/assets/Gorilla/3D/gorilla_3d.png
+words/u1f98e.png,https://github.com/microsoft/fluentui-emoji/blob/1ffb34c752ecf5d402f04cfb4b392c77f57c54bc/assets/Lizard/3D/lizard_3d.png
+words/u1f98f.png,https://github.com/microsoft/fluentui-emoji/blob/1ffb34c752ecf5d402f04cfb4b392c77f57c54bc/assets/Rhinoceros/3D/rhinoceros_3d.png
+words/u1f990.png,https://github.com/microsoft/fluentui-emoji/blob/1ffb34c752ecf5d402f04cfb4b392c77f57c54bc/assets/Shrimp/3D/shrimp_3d.png
+words/u1f991.png,https://github.com/microsoft/fluentui-emoji/blob/1ffb34c752ecf5d402f04cfb4b392c77f57c54bc/assets/Squid/3D/squid_3d.png
+words/u1f992.png,https://github.com/microsoft/fluentui-emoji/blob/1ffb34c752ecf5d402f04cfb4b392c77f57c54bc/assets/Giraffe/3D/giraffe_3d.png
+words/u1f993.png,https://github.com/microsoft/fluentui-emoji/blob/1ffb34c752ecf5d402f04cfb4b392c77f57c54bc/assets/Zebra/3D/zebra_3d.png
+words/u1f994.png,https://github.com/microsoft/fluentui-emoji/blob/1ffb34c752ecf5d402f04cfb4b392c77f57c54bc/assets/Hedgehog/3D/hedgehog_3d.png
+words/u1f995.png,https://github.com/microsoft/fluentui-emoji/blob/1ffb34c752ecf5d402f04cfb4b392c77f57c54bc/assets/Sauropod/3D/sauropod_3d.png
+words/u1f996.png,https://github.com/microsoft/fluentui-emoji/blob/1ffb34c752ecf5d402f04cfb4b392c77f57c54bc/assets/T-rex/3D/t-rex_3d.png
+words/u1f997.png,https://github.com/microsoft/fluentui-emoji/blob/1ffb34c752ecf5d402f04cfb4b392c77f57c54bc/assets/Cricket/3D/cricket_3d.png
+words/u1f998.png,https://github.com/microsoft/fluentui-emoji/blob/1ffb34c752ecf5d402f04cfb4b392c77f57c54bc/assets/Kangaroo/3D/kangaroo_3d.png
+words/u1f999.png,https://github.com/microsoft/fluentui-emoji/blob/1ffb34c752ecf5d402f04cfb4b392c77f57c54bc/assets/Llama/3D/llama_3d.png
+words/u1f99a.png,https://github.com/microsoft/fluentui-emoji/blob/1ffb34c752ecf5d402f04cfb4b392c77f57c54bc/assets/Peacock/3D/peacock_3d.png
+words/u1f99b.png,https://github.com/microsoft/fluentui-emoji/blob/1ffb34c752ecf5d402f04cfb4b392c77f57c54bc/assets/Hippopotamus/3D/hippopotamus_3d.png
+words/u1f99c.png,https://github.com/microsoft/fluentui-emoji/blob/1ffb34c752ecf5d402f04cfb4b392c77f57c54bc/assets/Parrot/3D/parrot_3d.png
+words/u1f99d.png,https://github.com/microsoft/fluentui-emoji/blob/1ffb34c752ecf5d402f04cfb4b392c77f57c54bc/assets/Raccoon/3D/raccoon_3d.png
+words/u1f99e.png,https://github.com/microsoft/fluentui-emoji/blob/1ffb34c752ecf5d402f04cfb4b392c77f57c54bc/assets/Lobster/3D/lobster_3d.png
+words/u1f99f.png,https://github.com/microsoft/fluentui-emoji/blob/1ffb34c752ecf5d402f04cfb4b392c77f57c54bc/assets/Mosquito/3D/mosquito_3d.png
+words/u1f9a0.png,https://github.com/microsoft/fluentui-emoji/blob/1ffb34c752ecf5d402f04cfb4b392c77f57c54bc/assets/Microbe/3D/microbe_3d.png
+words/u1f9a2.png,https://github.com/microsoft/fluentui-emoji/blob/1ffb34c752ecf5d402f04cfb4b392c77f57c54bc/assets/Swan/3D/swan_3d.png
+words/u1f9a3.png,https://github.com/microsoft/fluentui-emoji/blob/1ffb34c752ecf5d402f04cfb4b392c77f57c54bc/assets/Mammoth/3D/mammoth_3d.png
+words/u1f9a5.png,https://github.com/microsoft/fluentui-emoji/blob/1ffb34c752ecf5d402f04cfb4b392c77f57c54bc/assets/Sloth/3D/sloth_3d.png
+words/u1f9a6.png,https://github.com/microsoft/fluentui-emoji/blob/1ffb34c752ecf5d402f04cfb4b392c77f57c54bc/assets/Otter/3D/otter_3d.png
+words/u1f9a7.png,https://github.com/microsoft/fluentui-emoji/blob/1ffb34c752ecf5d402f04cfb4b392c77f57c54bc/assets/Orangutan/3D/orangutan_3d.png
+words/u1f9a8.png,https://github.com/microsoft/fluentui-emoji/blob/1ffb34c752ecf5d402f04cfb4b392c77f57c54bc/assets/Skunk/3D/skunk_3d.png
+words/u1f9a9.png,https://github.com/microsoft/fluentui-emoji/blob/1ffb34c752ecf5d402f04cfb4b392c77f57c54bc/assets/Flamingo/3D/flamingo_3d.png
+words/u1f9aa.png,https://github.com/microsoft/fluentui-emoji/blob/1ffb34c752ecf5d402f04cfb4b392c77f57c54bc/assets/Oyster/3D/oyster_3d.png
+words/u1f9ab.png,https://github.com/microsoft/fluentui-emoji/blob/1ffb34c752ecf5d402f04cfb4b392c77f57c54bc/assets/Beaver/3D/beaver_3d.png
+words/u1f9ac.png,https://github.com/microsoft/fluentui-emoji/blob/1ffb34c752ecf5d402f04cfb4b392c77f57c54bc/assets/Bison/3D/bison_3d.png
+words/u1f9ad.png,https://github.com/microsoft/fluentui-emoji/blob/1ffb34c752ecf5d402f04cfb4b392c77f57c54bc/assets/Seal/3D/seal_3d.png
+words/u1f9ae.png,https://github.com/microsoft/fluentui-emoji/blob/1ffb34c752ecf5d402f04cfb4b392c77f57c54bc/assets/Guide%20dog/3D/guide_dog_3d.png
+words/u1f9b4.png,https://github.com/microsoft/fluentui-emoji/blob/1ffb34c752ecf5d402f04cfb4b392c77f57c54bc/assets/Bone/3D/bone_3d.png
+words/u1f9b5.png,https://github.com/microsoft/fluentui-emoji/blob/1ffb34c752ecf5d402f04cfb4b392c77f57c54bc/assets/Leg/Medium-Light/3D/leg_3d_medium-light.png
+words/u1f9b6.png,https://github.com/microsoft/fluentui-emoji/blob/1ffb34c752ecf5d402f04cfb4b392c77f57c54bc/assets/Foot/Medium-Light/3D/foot_3d_medium-light.png
+words/u1f9b7.png,https://github.com/microsoft/fluentui-emoji/blob/1ffb34c752ecf5d402f04cfb4b392c77f57c54bc/assets/Tooth/3D/tooth_3d.png
+words/u1f9bd.png,https://github.com/microsoft/fluentui-emoji/blob/1ffb34c752ecf5d402f04cfb4b392c77f57c54bc/assets/Manual%20wheelchair/3D/manual_wheelchair_3d.png
+words/u1f9be.png,https://github.com/microsoft/fluentui-emoji/blob/1ffb34c752ecf5d402f04cfb4b392c77f57c54bc/assets/Mechanical%20arm/3D/mechanical_arm_3d.png
+words/u1f9bf.png,https://github.com/microsoft/fluentui-emoji/blob/1ffb34c752ecf5d402f04cfb4b392c77f57c54bc/assets/Mechanical%20leg/3D/mechanical_leg_3d.png
+words/u1f9c0.png,https://github.com/microsoft/fluentui-emoji/blob/1ffb34c752ecf5d402f04cfb4b392c77f57c54bc/assets/Cheese%20wedge/3D/cheese_wedge_3d.png
+words/u1f9c1.png,https://github.com/microsoft/fluentui-emoji/blob/1ffb34c752ecf5d402f04cfb4b392c77f57c54bc/assets/Cupcake/3D/cupcake_3d.png
+words/u1f9c2.png,https://github.com/microsoft/fluentui-emoji/blob/1ffb34c752ecf5d402f04cfb4b392c77f57c54bc/assets/Salt/3D/salt_3d.png
+words/u1f9c3.png,https://github.com/microsoft/fluentui-emoji/blob/1ffb34c752ecf5d402f04cfb4b392c77f57c54bc/assets/Beverage%20box/3D/beverage_box_3d.png
+words/u1f9c4.png,https://github.com/microsoft/fluentui-emoji/blob/1ffb34c752ecf5d402f04cfb4b392c77f57c54bc/assets/Garlic/3D/garlic_3d.png
+words/u1f9c5.png,https://github.com/microsoft/fluentui-emoji/blob/1ffb34c752ecf5d402f04cfb4b392c77f57c54bc/assets/Onion/3D/onion_3d.png
+words/u1f9c8.png,https://github.com/microsoft/fluentui-emoji/blob/1ffb34c752ecf5d402f04cfb4b392c77f57c54bc/assets/Butter/3D/butter_3d.png
+words/u1f9ca.png,https://github.com/microsoft/fluentui-emoji/blob/1ffb34c752ecf5d402f04cfb4b392c77f57c54bc/assets/Ice/3D/ice_3d.png
+words/u1f9cb.png,https://github.com/microsoft/fluentui-emoji/blob/1ffb34c752ecf5d402f04cfb4b392c77f57c54bc/assets/Bubble%20tea/3D/bubble_tea_3d.png
+words/u1f9cd.png,https://github.com/microsoft/fluentui-emoji/blob/1ffb34c752ecf5d402f04cfb4b392c77f57c54bc/assets/Person%20standing/Medium-Light/3D/person_standing_3d_medium-light.png
+words/u1f9d1.png,https://github.com/microsoft/fluentui-emoji/blob/1ffb34c752ecf5d402f04cfb4b392c77f57c54bc/assets/Person/Medium-Light/3D/person_3d_medium-light.png
+words/u1f9d1_200d_1f33e.png,https://github.com/microsoft/fluentui-emoji/blob/1ffb34c752ecf5d402f04cfb4b392c77f57c54bc/assets/Farmer/Medium-Light/3D/farmer_3d_medium-light.png
+words/u1f9d1_200d_1f373.png,https://github.com/microsoft/fluentui-emoji/blob/1ffb34c752ecf5d402f04cfb4b392c77f57c54bc/assets/Cook/Medium-Light/3D/cook_3d_medium-light.png
+words/u1f9d1_200d_1f393.png,https://github.com/microsoft/fluentui-emoji/blob/1ffb34c752ecf5d402f04cfb4b392c77f57c54bc/assets/Student/Medium-Light/3D/student_3d_medium-light.png
+words/u1f9d1_200d_1f3a4.png,https://github.com/microsoft/fluentui-emoji/blob/1ffb34c752ecf5d402f04cfb4b392c77f57c54bc/assets/Singer/Medium-Light/3D/singer_3d_medium-light.png
+words/u1f9d1_200d_1f3a8.png,https://github.com/microsoft/fluentui-emoji/blob/1ffb34c752ecf5d402f04cfb4b392c77f57c54bc/assets/Artist/Medium-Light/3D/artist_3d_medium-light.png
+words/u1f9d1_200d_1f3ed.png,https://github.com/microsoft/fluentui-emoji/blob/1ffb34c752ecf5d402f04cfb4b392c77f57c54bc/assets/Factory%20worker/Medium-Light/3D/factory_worker_3d_medium-light.png
+words/u1f9d1_200d_1f4bb.png,https://github.com/microsoft/fluentui-emoji/blob/1ffb34c752ecf5d402f04cfb4b392c77f57c54bc/assets/Technologist/Medium-Light/3D/technologist_3d_medium-light.png
+words/u1f9d1_200d_1f527.png,https://github.com/microsoft/fluentui-emoji/blob/1ffb34c752ecf5d402f04cfb4b392c77f57c54bc/assets/Mechanic/Medium-Light/3D/mechanic_3d_medium-light.png
+words/u1f9d1_200d_1f52c.png,https://github.com/microsoft/fluentui-emoji/blob/1ffb34c752ecf5d402f04cfb4b392c77f57c54bc/assets/Scientist/Medium-Light/3D/scientist_3d_medium-light.png
+words/u1f9d1_200d_1f680.png,https://github.com/microsoft/fluentui-emoji/blob/1ffb34c752ecf5d402f04cfb4b392c77f57c54bc/assets/Astronaut/Medium-Light/3D/astronaut_3d_medium-light.png
+words/u1f9d1_200d_1f692.png,https://github.com/microsoft/fluentui-emoji/blob/1ffb34c752ecf5d402f04cfb4b392c77f57c54bc/assets/Firefighter/Medium-Light/3D/firefighter_3d_medium-light.png
+words/u1f9d1_200d_2695.png,https://github.com/microsoft/fluentui-emoji/blob/1ffb34c752ecf5d402f04cfb4b392c77f57c54bc/assets/Health%20worker/Medium-Light/3D/health_worker_3d_medium-light.png
+words/u1f9d1_200d_2696.png,https://github.com/microsoft/fluentui-emoji/blob/1ffb34c752ecf5d402f04cfb4b392c77f57c54bc/assets/Judge/Medium-Light/3D/judge_3d_medium-light.png
+words/u1f9d1_200d_2708.png,https://github.com/microsoft/fluentui-emoji/blob/1ffb34c752ecf5d402f04cfb4b392c77f57c54bc/assets/Pilot/Medium-Light/3D/pilot_3d_medium-light.png
+words/u1f9d2.png,https://github.com/microsoft/fluentui-emoji/blob/1ffb34c752ecf5d402f04cfb4b392c77f57c54bc/assets/Child/Medium-Light/3D/child_3d_medium-light.png
+words/u1f9d3.png,https://github.com/microsoft/fluentui-emoji/blob/1ffb34c752ecf5d402f04cfb4b392c77f57c54bc/assets/Older%20person/Medium-Light/3D/older_person_3d_medium-light.png
+words/u1f9d4.png,https://github.com/microsoft/fluentui-emoji/blob/1ffb34c752ecf5d402f04cfb4b392c77f57c54bc/assets/Person%20beard/Medium-Light/3D/person_beard_3d_medium-light.png
+words/u1f9d7.png,https://github.com/microsoft/fluentui-emoji/blob/1ffb34c752ecf5d402f04cfb4b392c77f57c54bc/assets/Person%20climbing/Medium-Light/3D/person_climbing_3d_medium-light.png
+words/u1f9d8.png,https://github.com/microsoft/fluentui-emoji/blob/1ffb34c752ecf5d402f04cfb4b392c77f57c54bc/assets/Person%20in%20lotus%20position/Medium-Light/3D/person_in_lotus_position_3d_medium-light.png
+words/u1f9d9.png,https://github.com/microsoft/fluentui-emoji/blob/1ffb34c752ecf5d402f04cfb4b392c77f57c54bc/assets/Person%20mage/Medium-Light/3D/person_mage_3d_medium-light.png
+words/u1f9da.png,https://github.com/microsoft/fluentui-emoji/blob/1ffb34c752ecf5d402f04cfb4b392c77f57c54bc/assets/Person%20fairy/Medium-Light/3D/person_fairy_3d_medium-light.png
+words/u1f9e0.png,https://github.com/microsoft/fluentui-emoji/blob/1ffb34c752ecf5d402f04cfb4b392c77f57c54bc/assets/Brain/3D/brain_3d.png
+words/u1f9e2.png,https://github.com/microsoft/fluentui-emoji/blob/1ffb34c752ecf5d402f04cfb4b392c77f57c54bc/assets/Billed%20cap/3D/billed_cap_3d.png
+words/u1f9e3.png,https://github.com/microsoft/fluentui-emoji/blob/1ffb34c752ecf5d402f04cfb4b392c77f57c54bc/assets/Scarf/3D/scarf_3d.png
+words/u1f9e4.png,https://github.com/microsoft/fluentui-emoji/blob/1ffb34c752ecf5d402f04cfb4b392c77f57c54bc/assets/Gloves/3D/gloves_3d.png
+words/u1f9e5.png,https://github.com/microsoft/fluentui-emoji/blob/1ffb34c752ecf5d402f04cfb4b392c77f57c54bc/assets/Coat/3D/coat_3d.png
+words/u1f9e6.png,https://github.com/microsoft/fluentui-emoji/blob/1ffb34c752ecf5d402f04cfb4b392c77f57c54bc/assets/Socks/3D/socks_3d.png
+words/u1f9e7.png,https://github.com/microsoft/fluentui-emoji/blob/1ffb34c752ecf5d402f04cfb4b392c77f57c54bc/assets/Red%20envelope/3D/red_envelope_3d.png
+words/u1f9e9.png,https://github.com/microsoft/fluentui-emoji/blob/1ffb34c752ecf5d402f04cfb4b392c77f57c54bc/assets/Puzzle%20piece/3D/puzzle_piece_3d.png
+words/u1f9ea.png,https://github.com/microsoft/fluentui-emoji/blob/1ffb34c752ecf5d402f04cfb4b392c77f57c54bc/assets/Test%20tube/3D/test_tube_3d.png
+words/u1f9ec.png,https://github.com/microsoft/fluentui-emoji/blob/1ffb34c752ecf5d402f04cfb4b392c77f57c54bc/assets/Dna/3D/dna_3d.png
+words/u1f9ed.png,https://github.com/microsoft/fluentui-emoji/blob/1ffb34c752ecf5d402f04cfb4b392c77f57c54bc/assets/Compass/3D/compass_3d.png
+words/u1f9ee.png,https://github.com/microsoft/fluentui-emoji/blob/1ffb34c752ecf5d402f04cfb4b392c77f57c54bc/assets/Abacus/3D/abacus_3d.png
+words/u1f9ef.png,https://github.com/microsoft/fluentui-emoji/blob/1ffb34c752ecf5d402f04cfb4b392c77f57c54bc/assets/Fire%20extinguisher/3D/fire_extinguisher_3d.png
+words/u1f9f0.png,https://github.com/microsoft/fluentui-emoji/blob/1ffb34c752ecf5d402f04cfb4b392c77f57c54bc/assets/Toolbox/3D/toolbox_3d.png
+words/u1f9f1.png,https://github.com/microsoft/fluentui-emoji/blob/1ffb34c752ecf5d402f04cfb4b392c77f57c54bc/assets/Brick/3D/brick_3d.png
+words/u1f9f2.png,https://github.com/microsoft/fluentui-emoji/blob/1ffb34c752ecf5d402f04cfb4b392c77f57c54bc/assets/Magnet/3D/magnet_3d.png
+words/u1f9f3.png,https://github.com/microsoft/fluentui-emoji/blob/1ffb34c752ecf5d402f04cfb4b392c77f57c54bc/assets/Luggage/3D/luggage_3d.png
+words/u1f9f4.png,https://github.com/microsoft/fluentui-emoji/blob/1ffb34c752ecf5d402f04cfb4b392c77f57c54bc/assets/Lotion%20bottle/3D/lotion_bottle_3d.png
+words/u1f9f5.png,https://github.com/microsoft/fluentui-emoji/blob/1ffb34c752ecf5d402f04cfb4b392c77f57c54bc/assets/Thread/3D/thread_3d.png
+words/u1f9f6.png,https://github.com/microsoft/fluentui-emoji/blob/1ffb34c752ecf5d402f04cfb4b392c77f57c54bc/assets/Yarn/3D/yarn_3d.png
+words/u1f9f7.png,https://github.com/microsoft/fluentui-emoji/blob/1ffb34c752ecf5d402f04cfb4b392c77f57c54bc/assets/Safety%20pin/3D/safety_pin_3d.png
+words/u1f9f8.png,https://github.com/microsoft/fluentui-emoji/blob/1ffb34c752ecf5d402f04cfb4b392c77f57c54bc/assets/Teddy%20bear/3D/teddy_bear_3d.png
+words/u1f9f9.png,https://github.com/microsoft/fluentui-emoji/blob/1ffb34c752ecf5d402f04cfb4b392c77f57c54bc/assets/Broom/3D/broom_3d.png
+words/u1f9fa.png,https://github.com/microsoft/fluentui-emoji/blob/1ffb34c752ecf5d402f04cfb4b392c77f57c54bc/assets/Basket/3D/basket_3d.png
+words/u1f9fb.png,https://github.com/microsoft/fluentui-emoji/blob/1ffb34c752ecf5d402f04cfb4b392c77f57c54bc/assets/Roll%20of%20paper/3D/roll_of_paper_3d.png
+words/u1f9fc.png,https://github.com/microsoft/fluentui-emoji/blob/1ffb34c752ecf5d402f04cfb4b392c77f57c54bc/assets/Soap/3D/soap_3d.png
+words/u1f9fd.png,https://github.com/microsoft/fluentui-emoji/blob/1ffb34c752ecf5d402f04cfb4b392c77f57c54bc/assets/Sponge/3D/sponge_3d.png
+words/u1fa73.png,https://github.com/microsoft/fluentui-emoji/blob/1ffb34c752ecf5d402f04cfb4b392c77f57c54bc/assets/Shorts/3D/shorts_3d.png
+words/u1fa74.png,https://github.com/microsoft/fluentui-emoji/blob/1ffb34c752ecf5d402f04cfb4b392c77f57c54bc/assets/Thong%20sandal/3D/thong_sandal_3d.png
+words/u1fa78.png,https://github.com/microsoft/fluentui-emoji/blob/1ffb34c752ecf5d402f04cfb4b392c77f57c54bc/assets/Drop%20of%20blood/3D/drop_of_blood_3d.png
+words/u1fa79.png,https://github.com/microsoft/fluentui-emoji/blob/1ffb34c752ecf5d402f04cfb4b392c77f57c54bc/assets/Adhesive%20bandage/3D/adhesive_bandage_3d.png
+words/u1fa7a.png,https://github.com/microsoft/fluentui-emoji/blob/1ffb34c752ecf5d402f04cfb4b392c77f57c54bc/assets/Stethoscope/3D/stethoscope_3d.png
+words/u1fa80.png,https://github.com/microsoft/fluentui-emoji/blob/1ffb34c752ecf5d402f04cfb4b392c77f57c54bc/assets/Yo-yo/3D/yo-yo_3d.png
+words/u1fa81.png,https://github.com/microsoft/fluentui-emoji/blob/1ffb34c752ecf5d402f04cfb4b392c77f57c54bc/assets/Kite/3D/kite_3d.png
+words/u1fa82.png,https://github.com/microsoft/fluentui-emoji/blob/1ffb34c752ecf5d402f04cfb4b392c77f57c54bc/assets/Parachute/3D/parachute_3d.png
+words/u1fa84.png,https://github.com/microsoft/fluentui-emoji/blob/1ffb34c752ecf5d402f04cfb4b392c77f57c54bc/assets/Magic%20wand/3D/magic_wand_3d.png
+words/u1fa86.png,https://github.com/microsoft/fluentui-emoji/blob/1ffb34c752ecf5d402f04cfb4b392c77f57c54bc/assets/Nesting%20dolls/3D/nesting_dolls_3d.png
+words/u1fa88.png,https://github.com/microsoft/fluentui-emoji/blob/1ffb34c752ecf5d402f04cfb4b392c77f57c54bc/assets/Flute/3D/flute_3d.png
+words/u1fa90.png,https://github.com/microsoft/fluentui-emoji/blob/1ffb34c752ecf5d402f04cfb4b392c77f57c54bc/assets/Ringed%20planet/3D/ringed_planet_3d.png
+words/u1fa91.png,https://github.com/microsoft/fluentui-emoji/blob/1ffb34c752ecf5d402f04cfb4b392c77f57c54bc/assets/Chair/3D/chair_3d.png
+words/u1fa97.png,https://github.com/microsoft/fluentui-emoji/blob/1ffb34c752ecf5d402f04cfb4b392c77f57c54bc/assets/Accordion/3D/accordion_3d.png
+words/u1fa99.png,https://github.com/microsoft/fluentui-emoji/blob/1ffb34c752ecf5d402f04cfb4b392c77f57c54bc/assets/Coin/3D/coin_3d.png
+words/u1fa9a.png,https://github.com/microsoft/fluentui-emoji/blob/1ffb34c752ecf5d402f04cfb4b392c77f57c54bc/assets/Carpentry%20saw/3D/carpentry_saw_3d.png
+words/u1fa9b.png,https://github.com/microsoft/fluentui-emoji/blob/1ffb34c752ecf5d402f04cfb4b392c77f57c54bc/assets/Screwdriver/3D/screwdriver_3d.png
+words/u1fa9c.png,https://github.com/microsoft/fluentui-emoji/blob/1ffb34c752ecf5d402f04cfb4b392c77f57c54bc/assets/Ladder/3D/ladder_3d.png
+words/u1fa9d.png,https://github.com/microsoft/fluentui-emoji/blob/1ffb34c752ecf5d402f04cfb4b392c77f57c54bc/assets/Hook/3D/hook_3d.png
+words/u1fa9e.png,https://github.com/microsoft/fluentui-emoji/blob/1ffb34c752ecf5d402f04cfb4b392c77f57c54bc/assets/Mirror/3D/mirror_3d.png
+words/u1fa9f.png,https://github.com/microsoft/fluentui-emoji/blob/1ffb34c752ecf5d402f04cfb4b392c77f57c54bc/assets/Window/3D/window_3d.png
+words/u1faa1.png,https://github.com/microsoft/fluentui-emoji/blob/1ffb34c752ecf5d402f04cfb4b392c77f57c54bc/assets/Sewing%20needle/3D/sewing_needle_3d.png
+words/u1faa2.png,https://github.com/microsoft/fluentui-emoji/blob/1ffb34c752ecf5d402f04cfb4b392c77f57c54bc/assets/Knot/3D/knot_3d.png
+words/u1faa3.png,https://github.com/microsoft/fluentui-emoji/blob/1ffb34c752ecf5d402f04cfb4b392c77f57c54bc/assets/Bucket/3D/bucket_3d.png
+words/u1faa5.png,https://github.com/microsoft/fluentui-emoji/blob/1ffb34c752ecf5d402f04cfb4b392c77f57c54bc/assets/Toothbrush/3D/toothbrush_3d.png
+words/u1faa8.png,https://github.com/microsoft/fluentui-emoji/blob/1ffb34c752ecf5d402f04cfb4b392c77f57c54bc/assets/Rock/3D/rock_3d.png
+words/u1faab.png,https://github.com/microsoft/fluentui-emoji/blob/1ffb34c752ecf5d402f04cfb4b392c77f57c54bc/assets/Low%20battery/3D/low_battery_3d.png
+words/u1faad.png,https://github.com/microsoft/fluentui-emoji/blob/1ffb34c752ecf5d402f04cfb4b392c77f57c54bc/assets/Folding%20hand%20fan/3D/folding_hand_fan_3d.png
+words/u1faae.png,https://github.com/microsoft/fluentui-emoji/blob/1ffb34c752ecf5d402f04cfb4b392c77f57c54bc/assets/Hair%20pick/3D/hair_pick_3d.png
+words/u1fab0.png,https://github.com/microsoft/fluentui-emoji/blob/1ffb34c752ecf5d402f04cfb4b392c77f57c54bc/assets/Fly/3D/fly_3d.png
+words/u1fab1.png,https://github.com/microsoft/fluentui-emoji/blob/1ffb34c752ecf5d402f04cfb4b392c77f57c54bc/assets/Worm/3D/worm_3d.png
+words/u1fab2.png,https://github.com/microsoft/fluentui-emoji/blob/1ffb34c752ecf5d402f04cfb4b392c77f57c54bc/assets/Beetle/3D/beetle_3d.png
+words/u1fab4.png,https://github.com/microsoft/fluentui-emoji/blob/1ffb34c752ecf5d402f04cfb4b392c77f57c54bc/assets/Potted%20plant/3D/potted_plant_3d.png
+words/u1fab5.png,https://github.com/microsoft/fluentui-emoji/blob/1ffb34c752ecf5d402f04cfb4b392c77f57c54bc/assets/Wood/3D/wood_3d.png
+words/u1fab6.png,https://github.com/microsoft/fluentui-emoji/blob/1ffb34c752ecf5d402f04cfb4b392c77f57c54bc/assets/Feather/3D/feather_3d.png
+words/u1fab7.png,https://github.com/microsoft/fluentui-emoji/blob/1ffb34c752ecf5d402f04cfb4b392c77f57c54bc/assets/Lotus/3D/lotus_3d.png
+words/u1fab8.png,https://github.com/microsoft/fluentui-emoji/blob/1ffb34c752ecf5d402f04cfb4b392c77f57c54bc/assets/Coral/3D/coral_3d.png
+words/u1fab9.png,https://github.com/microsoft/fluentui-emoji/blob/1ffb34c752ecf5d402f04cfb4b392c77f57c54bc/assets/Empty%20nest/3D/empty_nest_3d.png
+words/u1faba.png,https://github.com/microsoft/fluentui-emoji/blob/1ffb34c752ecf5d402f04cfb4b392c77f57c54bc/assets/Nest%20with%20eggs/3D/nest_with_eggs_3d.png
+words/u1fabb.png,https://github.com/microsoft/fluentui-emoji/blob/1ffb34c752ecf5d402f04cfb4b392c77f57c54bc/assets/Hyacinth/3D/hyacinth_3d.png
+words/u1fabc.png,https://github.com/microsoft/fluentui-emoji/blob/1ffb34c752ecf5d402f04cfb4b392c77f57c54bc/assets/Jellyfish/3D/jellyfish_3d.png
+words/u1fabd.png,https://github.com/microsoft/fluentui-emoji/blob/1ffb34c752ecf5d402f04cfb4b392c77f57c54bc/assets/Wing/3D/wing_3d.png
+words/u1fabf.png,https://github.com/microsoft/fluentui-emoji/blob/1ffb34c752ecf5d402f04cfb4b392c77f57c54bc/assets/Goose/3D/goose_3d.png
+words/u1fac0.png,https://github.com/microsoft/fluentui-emoji/blob/1ffb34c752ecf5d402f04cfb4b392c77f57c54bc/assets/Anatomical%20heart/3D/anatomical_heart_3d.png
+words/u1fac1.png,https://github.com/microsoft/fluentui-emoji/blob/1ffb34c752ecf5d402f04cfb4b392c77f57c54bc/assets/Lungs/3D/lungs_3d.png
+words/u1fac2.png,https://github.com/microsoft/fluentui-emoji/blob/1ffb34c752ecf5d402f04cfb4b392c77f57c54bc/assets/People%20hugging/3D/people_hugging_3d.png
+words/u1face.png,https://github.com/microsoft/fluentui-emoji/blob/1ffb34c752ecf5d402f04cfb4b392c77f57c54bc/assets/Moose/3D/moose_3d.png
+words/u1facf.png,https://github.com/microsoft/fluentui-emoji/blob/1ffb34c752ecf5d402f04cfb4b392c77f57c54bc/assets/Donkey/3D/donkey_3d.png
+words/u1fad0.png,https://github.com/microsoft/fluentui-emoji/blob/1ffb34c752ecf5d402f04cfb4b392c77f57c54bc/assets/Blueberries/3D/blueberries_3d.png
+words/u1fad1.png,https://github.com/microsoft/fluentui-emoji/blob/1ffb34c752ecf5d402f04cfb4b392c77f57c54bc/assets/Bell%20pepper/3D/bell_pepper_3d.png
+words/u1fad2.png,https://github.com/microsoft/fluentui-emoji/blob/1ffb34c752ecf5d402f04cfb4b392c77f57c54bc/assets/Olive/3D/olive_3d.png
+words/u1fad6.png,https://github.com/microsoft/fluentui-emoji/blob/1ffb34c752ecf5d402f04cfb4b392c77f57c54bc/assets/Teapot/3D/teapot_3d.png
+words/u1fad8.png,https://github.com/microsoft/fluentui-emoji/blob/1ffb34c752ecf5d402f04cfb4b392c77f57c54bc/assets/Beans/3D/beans_3d.png
+words/u1fad9.png,https://github.com/microsoft/fluentui-emoji/blob/1ffb34c752ecf5d402f04cfb4b392c77f57c54bc/assets/Jar/3D/jar_3d.png
+words/u1fada.png,https://github.com/microsoft/fluentui-emoji/blob/1ffb34c752ecf5d402f04cfb4b392c77f57c54bc/assets/Ginger%20root/3D/ginger_root_3d.png
+words/u1fadb.png,https://github.com/microsoft/fluentui-emoji/blob/1ffb34c752ecf5d402f04cfb4b392c77f57c54bc/assets/Pea%20pod/3D/pea_pod_3d.png
+words/u1fae7.png,https://github.com/microsoft/fluentui-emoji/blob/1ffb34c752ecf5d402f04cfb4b392c77f57c54bc/assets/Bubbles/3D/bubbles_3d.png
+words/u1faf6.png,https://github.com/microsoft/fluentui-emoji/blob/1ffb34c752ecf5d402f04cfb4b392c77f57c54bc/assets/Heart%20hands/Medium-Light/3D/heart_hands_3d_medium-light.png
+words/u2194.png,https://github.com/microsoft/fluentui-emoji/blob/1ffb34c752ecf5d402f04cfb4b392c77f57c54bc/assets/Left-right%20arrow/3D/left-right_arrow_3d.png
+words/u2195.png,https://github.com/microsoft/fluentui-emoji/blob/1ffb34c752ecf5d402f04cfb4b392c77f57c54bc/assets/Up-down%20arrow/3D/up-down_arrow_3d.png
+words/u231a.png,https://github.com/microsoft/fluentui-emoji/blob/1ffb34c752ecf5d402f04cfb4b392c77f57c54bc/assets/Watch/3D/watch_3d.png
+words/u231b.png,https://github.com/microsoft/fluentui-emoji/blob/1ffb34c752ecf5d402f04cfb4b392c77f57c54bc/assets/Hourglass%20done/3D/hourglass_done_3d.png
+words/u2328.png,https://github.com/microsoft/fluentui-emoji/blob/1ffb34c752ecf5d402f04cfb4b392c77f57c54bc/assets/Keyboard/3D/keyboard_3d.png
+words/u23e9.png,https://github.com/microsoft/fluentui-emoji/blob/1ffb34c752ecf5d402f04cfb4b392c77f57c54bc/assets/Fast-forward%20button/3D/fast-forward_button_3d.png
+words/u23ea.png,https://github.com/microsoft/fluentui-emoji/blob/1ffb34c752ecf5d402f04cfb4b392c77f57c54bc/assets/Fast%20reverse%20button/3D/fast_reverse_button_3d.png
+words/u23f0.png,https://github.com/microsoft/fluentui-emoji/blob/1ffb34c752ecf5d402f04cfb4b392c77f57c54bc/assets/Alarm%20clock/3D/alarm_clock_3d.png
+words/u23f1.png,https://github.com/microsoft/fluentui-emoji/blob/1ffb34c752ecf5d402f04cfb4b392c77f57c54bc/assets/Stopwatch/3D/stopwatch_3d.png
+words/u23f8.png,https://github.com/microsoft/fluentui-emoji/blob/1ffb34c752ecf5d402f04cfb4b392c77f57c54bc/assets/Pause%20button/3D/pause_button_3d.png
+words/u25b6.png,https://github.com/microsoft/fluentui-emoji/blob/1ffb34c752ecf5d402f04cfb4b392c77f57c54bc/assets/Play%20button/3D/play_button_3d.png
+words/u2600.png,https://github.com/microsoft/fluentui-emoji/blob/1ffb34c752ecf5d402f04cfb4b392c77f57c54bc/assets/Sun/3D/sun_3d.png
+words/u2601.png,https://github.com/microsoft/fluentui-emoji/blob/1ffb34c752ecf5d402f04cfb4b392c77f57c54bc/assets/Cloud/3D/cloud_3d.png
+words/u2603.png,https://github.com/microsoft/fluentui-emoji/blob/1ffb34c752ecf5d402f04cfb4b392c77f57c54bc/assets/Snowman/3D/snowman_3d.png
+words/u2604.png,https://github.com/microsoft/fluentui-emoji/blob/1ffb34c752ecf5d402f04cfb4b392c77f57c54bc/assets/Comet/3D/comet_3d.png
+words/u260e.png,https://github.com/microsoft/fluentui-emoji/blob/1ffb34c752ecf5d402f04cfb4b392c77f57c54bc/assets/Telephone/3D/telephone_3d.png
+words/u2614.png,https://github.com/microsoft/fluentui-emoji/blob/1ffb34c752ecf5d402f04cfb4b392c77f57c54bc/assets/Umbrella%20with%20rain%20drops/3D/umbrella_with_rain_drops_3d.png
+words/u2615.png,https://github.com/microsoft/fluentui-emoji/blob/1ffb34c752ecf5d402f04cfb4b392c77f57c54bc/assets/Hot%20beverage/3D/hot_beverage_3d.png
+words/u2618.png,https://github.com/microsoft/fluentui-emoji/blob/1ffb34c752ecf5d402f04cfb4b392c77f57c54bc/assets/Shamrock/3D/shamrock_3d.png
+words/u265f.png,https://github.com/microsoft/fluentui-emoji/blob/1ffb34c752ecf5d402f04cfb4b392c77f57c54bc/assets/Chess%20pawn/3D/chess_pawn_3d.png
+words/u2668.png,https://github.com/microsoft/fluentui-emoji/blob/1ffb34c752ecf5d402f04cfb4b392c77f57c54bc/assets/Hot%20springs/3D/hot_springs_3d.png
+words/u267b.png,https://github.com/microsoft/fluentui-emoji/blob/1ffb34c752ecf5d402f04cfb4b392c77f57c54bc/assets/Recycling%20symbol/3D/recycling_symbol_3d.png
+words/u2693.png,https://github.com/microsoft/fluentui-emoji/blob/1ffb34c752ecf5d402f04cfb4b392c77f57c54bc/assets/Anchor/3D/anchor_3d.png
+words/u2696.png,https://github.com/microsoft/fluentui-emoji/blob/1ffb34c752ecf5d402f04cfb4b392c77f57c54bc/assets/Balance%20scale/3D/balance_scale_3d.png
+words/u2699.png,https://github.com/microsoft/fluentui-emoji/blob/1ffb34c752ecf5d402f04cfb4b392c77f57c54bc/assets/Gear/3D/gear_3d.png
+words/u26a0.png,https://github.com/microsoft/fluentui-emoji/blob/1ffb34c752ecf5d402f04cfb4b392c77f57c54bc/assets/Warning/3D/warning_3d.png
+words/u26a1.png,https://github.com/microsoft/fluentui-emoji/blob/1ffb34c752ecf5d402f04cfb4b392c77f57c54bc/assets/High%20voltage/3D/high_voltage_3d.png
+words/u26aa.png,https://github.com/microsoft/fluentui-emoji/blob/1ffb34c752ecf5d402f04cfb4b392c77f57c54bc/assets/White%20circle/3D/white_circle_3d.png
+words/u26ab.png,https://github.com/microsoft/fluentui-emoji/blob/1ffb34c752ecf5d402f04cfb4b392c77f57c54bc/assets/Black%20circle/3D/black_circle_3d.png
+words/u26bd.png,https://github.com/microsoft/fluentui-emoji/blob/1ffb34c752ecf5d402f04cfb4b392c77f57c54bc/assets/Soccer%20ball/3D/soccer_ball_3d.png
+words/u26be.png,https://github.com/microsoft/fluentui-emoji/blob/1ffb34c752ecf5d402f04cfb4b392c77f57c54bc/assets/Baseball/3D/baseball_3d.png
+words/u26c4.png,https://github.com/microsoft/fluentui-emoji/blob/1ffb34c752ecf5d402f04cfb4b392c77f57c54bc/assets/Snowman%20without%20snow/3D/snowman_without_snow_3d.png
+words/u26c8.png,https://github.com/microsoft/fluentui-emoji/blob/1ffb34c752ecf5d402f04cfb4b392c77f57c54bc/assets/Cloud%20with%20lightning%20and%20rain/3D/cloud_with_lightning_and_rain_3d.png
+words/u26d3.png,https://github.com/microsoft/fluentui-emoji/blob/1ffb34c752ecf5d402f04cfb4b392c77f57c54bc/assets/Chains/3D/chains_3d.png
+words/u26f0.png,https://github.com/microsoft/fluentui-emoji/blob/1ffb34c752ecf5d402f04cfb4b392c77f57c54bc/assets/Mountain/3D/mountain_3d.png
+words/u26f1.png,https://github.com/microsoft/fluentui-emoji/blob/1ffb34c752ecf5d402f04cfb4b392c77f57c54bc/assets/Umbrella%20on%20ground/3D/umbrella_on_ground_3d.png
+words/u26f2.png,https://github.com/microsoft/fluentui-emoji/blob/1ffb34c752ecf5d402f04cfb4b392c77f57c54bc/assets/Fountain/3D/fountain_3d.png
+words/u26f4.png,https://github.com/microsoft/fluentui-emoji/blob/1ffb34c752ecf5d402f04cfb4b392c77f57c54bc/assets/Ferry/3D/ferry_3d.png
+words/u26f5.png,https://github.com/microsoft/fluentui-emoji/blob/1ffb34c752ecf5d402f04cfb4b392c77f57c54bc/assets/Sailboat/3D/sailboat_3d.png
+words/u26f7.png,https://github.com/microsoft/fluentui-emoji/blob/1ffb34c752ecf5d402f04cfb4b392c77f57c54bc/assets/Skier/3D/skier_3d.png
+words/u26f8.png,https://github.com/microsoft/fluentui-emoji/blob/1ffb34c752ecf5d402f04cfb4b392c77f57c54bc/assets/Ice%20skate/3D/ice_skate_3d.png
+words/u26f9.png,https://github.com/microsoft/fluentui-emoji/blob/1ffb34c752ecf5d402f04cfb4b392c77f57c54bc/assets/Person%20bouncing%20ball/Medium-Light/3D/person_bouncing_ball_3d_medium-light.png
+words/u26fa.png,https://github.com/microsoft/fluentui-emoji/blob/1ffb34c752ecf5d402f04cfb4b392c77f57c54bc/assets/Tent/3D/tent_3d.png
+words/u26fd.png,https://github.com/microsoft/fluentui-emoji/blob/1ffb34c752ecf5d402f04cfb4b392c77f57c54bc/assets/Fuel%20pump/3D/fuel_pump_3d.png
+words/u2702.png,https://github.com/microsoft/fluentui-emoji/blob/1ffb34c752ecf5d402f04cfb4b392c77f57c54bc/assets/Scissors/3D/scissors_3d.png
+words/u2705.png,https://github.com/microsoft/fluentui-emoji/blob/1ffb34c752ecf5d402f04cfb4b392c77f57c54bc/assets/Check%20mark%20button/3D/check_mark_button_3d.png
+words/u2708.png,https://github.com/microsoft/fluentui-emoji/blob/1ffb34c752ecf5d402f04cfb4b392c77f57c54bc/assets/Airplane/3D/airplane_3d.png
+words/u2709.png,https://github.com/microsoft/fluentui-emoji/blob/1ffb34c752ecf5d402f04cfb4b392c77f57c54bc/assets/Envelope/3D/envelope_3d.png
+words/u270a.png,https://github.com/microsoft/fluentui-emoji/blob/1ffb34c752ecf5d402f04cfb4b392c77f57c54bc/assets/Raised%20fist/Medium-Light/3D/raised_fist_3d_medium-light.png
+words/u270b.png,https://github.com/microsoft/fluentui-emoji/blob/1ffb34c752ecf5d402f04cfb4b392c77f57c54bc/assets/Raised%20hand/Medium-Light/3D/raised_hand_3d_medium-light.png
+words/u270d.png,https://github.com/microsoft/fluentui-emoji/blob/1ffb34c752ecf5d402f04cfb4b392c77f57c54bc/assets/Writing%20hand/Medium-Light/3D/writing_hand_3d_medium-light.png
+words/u270f.png,https://github.com/microsoft/fluentui-emoji/blob/1ffb34c752ecf5d402f04cfb4b392c77f57c54bc/assets/Pencil/3D/pencil_3d.png
+words/u2716.png,https://github.com/microsoft/fluentui-emoji/blob/1ffb34c752ecf5d402f04cfb4b392c77f57c54bc/assets/Multiply/3D/multiply_3d.png
+words/u2744.png,https://github.com/microsoft/fluentui-emoji/blob/1ffb34c752ecf5d402f04cfb4b392c77f57c54bc/assets/Snowflake/3D/snowflake_3d.png
+words/u274c.png,https://github.com/microsoft/fluentui-emoji/blob/1ffb34c752ecf5d402f04cfb4b392c77f57c54bc/assets/Cross%20mark/3D/cross_mark_3d.png
+words/u2753.png,https://github.com/microsoft/fluentui-emoji/blob/1ffb34c752ecf5d402f04cfb4b392c77f57c54bc/assets/Red%20question%20mark/3D/red_question_mark_3d.png
+words/u2757.png,https://github.com/microsoft/fluentui-emoji/blob/1ffb34c752ecf5d402f04cfb4b392c77f57c54bc/assets/Red%20exclamation%20mark/3D/red_exclamation_mark_3d.png
+words/u2764.png,https://github.com/microsoft/fluentui-emoji/blob/1ffb34c752ecf5d402f04cfb4b392c77f57c54bc/assets/Red%20heart/3D/red_heart_3d.png
+words/u2795.png,https://github.com/microsoft/fluentui-emoji/blob/1ffb34c752ecf5d402f04cfb4b392c77f57c54bc/assets/Plus/3D/plus_3d.png
+words/u2796.png,https://github.com/microsoft/fluentui-emoji/blob/1ffb34c752ecf5d402f04cfb4b392c77f57c54bc/assets/Minus/3D/minus_3d.png
+words/u2797.png,https://github.com/microsoft/fluentui-emoji/blob/1ffb34c752ecf5d402f04cfb4b392c77f57c54bc/assets/Divide/3D/divide_3d.png
+words/u27a1.png,https://github.com/microsoft/fluentui-emoji/blob/1ffb34c752ecf5d402f04cfb4b392c77f57c54bc/assets/Right%20arrow/3D/right_arrow_3d.png
+words/u2b05.png,https://github.com/microsoft/fluentui-emoji/blob/1ffb34c752ecf5d402f04cfb4b392c77f57c54bc/assets/Left%20arrow/3D/left_arrow_3d.png
+words/u2b06.png,https://github.com/microsoft/fluentui-emoji/blob/1ffb34c752ecf5d402f04cfb4b392c77f57c54bc/assets/Up%20arrow/3D/up_arrow_3d.png
+words/u2b07.png,https://github.com/microsoft/fluentui-emoji/blob/1ffb34c752ecf5d402f04cfb4b392c77f57c54bc/assets/Down%20arrow/3D/down_arrow_3d.png
+words/u2b50.png,https://github.com/microsoft/fluentui-emoji/blob/1ffb34c752ecf5d402f04cfb4b392c77f57c54bc/assets/Star/3D/star_3d.png
+words/u2b55.png,https://github.com/microsoft/fluentui-emoji/blob/1ffb34c752ecf5d402f04cfb4b392c77f57c54bc/assets/Hollow%20red%20circle/3D/hollow_red_circle_3d.png

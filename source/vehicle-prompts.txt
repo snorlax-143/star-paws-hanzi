@@ -1,0 +1,35 @@
+Use case: scientific-educational
+Asset type: High resolution children's illustrated construction vehicle identification plate, landscape 3:2 aspect ratio, transparent PNG.
+Primary request: a SINGLE neatly aligned sprite sheet of exactly SIX different complete isolated construction machines. STRICT 3 columns by 2 rows of equal square cells, no visible grid, no labels. Top row centered at 16.67%, 50%, 83.33% horizontally and 25% vertically. Bottom row same x positions at y=75%. Keep the entire silhouette of each vehicle inside the centered 82% of its own cell with transparent air between all cells; absolutely no overlapping, cropping, or flying pieces.
+Style: delightful finely detailed three-quarter-view toy model illustration like premium 3D picture dictionary art, rounded bevels, slightly chunky proportions with clear mechanically correct parts, golden yellow construction paint with small amber accents, dark charcoal rubber tires, cool turquoise blue glass, dark gray metal undercarriages, crisp clean edging, soft overhead studio highlights and occlusion on the models. Friendly but no cartoon eyes or faces. All vehicles facing towards lower LEFT. Isolated on true transparent alpha. No scenery, cast shadows on the floor, ground, text, brand, people, letters, borders or watermarks.
+Subjects in exact reading order:
+1. Top left: tracked yellow hydraulic excavator, articulated boom folded with digging bucket touching ground in front.
+2. Top middle: tracked bulldozer with broad silver gently curved dozer blade directly on front, NO scoop.
+3. Top right: front-end wheel loader with four giant rubber tires and big scooping bucket slightly raised.
+4. Bottom left: chunky off-highway quarry dump truck, large open yellow tipping bed raised at an angle.
+5. Bottom middle: single-drum road roller with one huge smooth steel cylinder across the front, two black tires at rear.
+6. Bottom right: road cement mixer truck with a very recognizable inclined large white and orange striped rotating concrete mixing drum.
+
+Use case: scientific-educational
+Asset type: High resolution children's illustrated construction vehicle identification plate, landscape 3:2 aspect ratio, transparent PNG.
+Primary request: a SINGLE neatly aligned sprite sheet of exactly SIX different complete isolated construction machines. STRICT 3 columns by 2 rows of equal square cells, no visible grid, no labels. Top row centered at 16.67%, 50%, 83.33% horizontally and 25% vertically. Bottom row same x positions at y=75%. Keep the entire silhouette of each vehicle inside the centered 82% of its own cell with transparent air between all cells; absolutely no overlapping, cropping, or flying pieces.
+Style: delightful finely detailed three-quarter-view toy model illustration like premium 3D picture dictionary art, rounded bevels, slightly chunky proportions with clear mechanically correct parts, golden yellow construction paint with small amber accents, dark charcoal rubber tires, cool turquoise blue glass, dark gray metal undercarriages, crisp clean edging, soft overhead studio highlights and occlusion on the models. Friendly but no cartoon eyes or faces. All vehicles facing towards lower LEFT. Isolated on true transparent alpha. No scenery, cast shadows on the floor, ground, text, brand, people, letters, borders or watermarks.
+Subjects in exact reading order:
+1. Top left: yellow truck-mounted telescopic mobile crane with short raised diagonal boom and suspended black hook.
+2. Top middle: small four wheel warehouse forklift with upright dark double mast in front and exactly two long straight lowered parallel lifting forks.
+3. Top right: yellow truck with a white horizontal cylindrical water tank and short sprinkler bar at back. No stripes on tank.
+4. Bottom left: cherry picker utility bucket truck with articulated raised arm ending in a small empty white work basket in air.
+5. Bottom middle: motor grader, six rubber wheels, characteristic very long narrow frame and diagonal steel grading blade in the middle between front and rear wheels.
+6. Bottom right: tracked compact asphalt paver with wide open black hopper in front for asphalt, yellow canopy above operators seat, low screed trailing behind.
+
+Use case: scientific-educational
+Asset type: High resolution children's illustrated construction vehicle identification plate, landscape 3:2 aspect ratio, transparent PNG.
+Primary request: a SINGLE neatly aligned sprite sheet of exactly SIX different complete isolated construction machines. STRICT 3 columns by 2 rows of equal square cells, no visible grid, no labels. Top row centered at 16.67%, 50%, 83.33% horizontally and 25% vertically. Bottom row same x positions at y=75%. Keep the entire silhouette of each vehicle inside the centered 82% of its own cell with transparent air between all cells; absolutely no overlapping, cropping, or flying pieces.
+Style: delightful finely detailed three-quarter-view toy model illustration like premium 3D picture dictionary art, rounded bevels, slightly chunky proportions with clear mechanically correct parts, golden yellow construction paint with small amber accents, dark charcoal rubber tires, cool turquoise blue glass, dark gray metal undercarriages, crisp clean edging, soft overhead studio highlights and occlusion on the models. Friendly but no cartoon eyes or faces. All vehicles facing towards lower LEFT. Isolated on true transparent alpha. No scenery, cast shadows on the floor, ground, text, brand, people, letters, borders or watermarks.
+Subjects in exact reading order:
+1. Top left: yellow backhoe loader with large rubber back wheels, smaller front tires, front loading bucket AND articulated digging arm curled up at rear.
+2. Top middle: tracked yellow pile drilling rig with upright drill mast and prominent vertical steel corkscrew auger extending down towards ground.
+3. Top right: compact yellow skid steer loader with protective black mesh cab, 4 small chunky tires and front bucket on short twin side arms.
+4. Bottom left: yellow street sweeper truck with clearly visible pair of round blue bristle rotary brushes below the front.
+5. Bottom middle: yellow tracked crawler crane with triangular black latticed truss boom, dangling hook and wide caterpillar tracks.
+6. Bottom right: yellow industrial scissor lift on small wheels, partially raised silver crisscross X-shaped supports and a wide empty top work platform with safety railings.

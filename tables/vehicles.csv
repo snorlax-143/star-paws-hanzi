@@ -1,0 +1,19 @@
+﻿代号,名称,拼音,动作,动作拼音,特征,用途,图片
+excavator,挖掘机,wā jué jī,挖土,wā tǔ,长臂的前端有一个能弯回来的铲斗。,它把泥土挖起来，装进旁边的车里。,vehicles/excavator.png
+bulldozer,推土机,tuī tǔ jī,推土,tuī tǔ,宽宽的推土板贴近地面，两侧是履带。,它把土堆往前推，把地面推平。,vehicles/bulldozer.png
+loader,装载机,zhuāng zài jī,装料,zhuāng liào,大轮子前面有一个开口朝上的大铲斗。,它把碎石铲起来，举高后装车。,vehicles/loader.png
+dump_truck,自卸车,zì xiè chē,卸料,xiè liào,车后的大车斗能抬起一头。,车斗一抬，石子就滑了下来。,vehicles/dump_truck.png
+road_roller,压路机,yā lù jī,压实,yā shí,车头有一个又宽又圆的大滚筒。,滚筒在路上滚过，把路面压实。,vehicles/road_roller.png
+mixer,混凝土搅拌车,hùn níng tǔ jiǎo bàn chē,搅拌,jiǎo bàn,车上斜放着一个有彩色条纹的大罐子。,大罐子一路转动，里面装着混凝土。,vehicles/mixer.png
+mobile_crane,汽车起重机,qì chē qǐ zhòng jī,吊起,diào qǐ,长长的伸缩臂下垂着吊钩。,它把沉重的材料吊到高处。,vehicles/mobile_crane.png
+forklift,叉车,chā chē,叉起,chā qǐ,车头有两根向前伸的长货叉。,它把成箱的货物连同托盘一起举起来。,vehicles/forklift.png
+sprinkler,洒水车,sǎ shuǐ chē,洒水,sǎ shuǐ,圆圆的水罐下方装着一排喷头。,它把水洒在路上，灰尘就不容易飞起来。,vehicles/sprinkler.png
+bucket_truck,高空作业车,gāo kōng zuò yè chē,举高,jǔ gāo,弯折的长臂末端有一个小工作斗。,它把维修人员送到路灯旁。,vehicles/bucket_truck.png
+grader,平地机,píng dì jī,刮平,guā píng,长车身的中间装着一块斜斜的刮刀。,它刮去高处的土，把路基整平。,vehicles/grader.png
+paver,摊铺机,tān pū jī,铺路,pū lù,前面的大料斗张着口，后面有长长的平板。,它把路面材料均匀地铺开。,vehicles/paver.png
+backhoe,挖掘装载机,wā jué zhuāng zài jī,挖和装,wā hé zhuāng,车头有大铲斗，车尾还有一条挖掘臂。,它前面能装土，后面能挖沟。,vehicles/backhoe.png
+drill,旋挖钻机,xuán wā zuàn jī,钻孔,zuān kǒng,高高的桅杆旁边有一根螺旋钻杆。,它能在地面钻出很深的孔。,vehicles/drill.png
+skid_steer,滑移装载机,huá yí zhuāng zài jī,转弯,zhuǎn wān,短小的车身前面装着铲斗，驾驶室有护网。,它能在狭窄的场地里灵活转向。,vehicles/skid_steer.png
+sweeper,扫路车,sǎo lù chē,清扫,qīng sǎo,车头下面有两把圆刷子。,刷子转起来，把路上的灰尘扫到一起。,vehicles/sweeper.png
+crawler_crane,履带起重机,lǚ dài qǐ zhòng jī,起吊,qǐ diào,三角格子组成长吊臂，底下是两条履带。,它用吊钩提起很重的构件。,vehicles/crawler_crane.png
+scissor_lift,剪叉式升降平台,jiǎn chā shì shēng jiàng píng tái,升降,shēng jiàng,平台下面有交叉成剪刀形的支架。,支架伸展开，工作平台就升高了。,vehicles/scissor_lift.png
