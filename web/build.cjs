@@ -3,6 +3,7 @@ const path = require('node:path')
 const sharp = require('sharp')
 const esbuild = require('esbuild')
 const {gzipSync} = require('node:zlib')
+const {execFileSync}=require('node:child_process')
 process.chdir(__dirname)
 const read = file => fs.readFileSync(file,'utf8')
 const data = name => JSON.parse(read('../game/data/'+name+'.json'))
@@ -10,6 +11,9 @@ const cards = data('cards'), missions = data('missions'), trucks = data('trucks'
 const {characters,notice,source} = data('handwriting')
 const sites = 'dist/'
 fs.mkdirSync(sites,{recursive:true})
+fs.mkdirSync(sites+'sound',{recursive:true})
+fs.mkdirSync('../game-tests',{recursive:true})
+fs.mkdirSync('../game-build',{recursive:true})
 const out = (name,value) => fs.writeFileSync(sites+name,value)
 const art = {}, urls = {}, images = []
 function image(src) {
@@ -18,7 +22,7 @@ function image(src) {
 }
 async function asset(name,pipe,quality=55) {
   const file = name+'.webp'
-  const bytes = await pipe.webp({quality,alphaQuality:46,effort:6}).toBuffer()
+  const bytes = await pipe.webp({quality,alphaQuality:80,effort:5}).toBuffer()
   out(file,bytes)
   art[name]='data:image/webp;base64,'+bytes.toString('base64')
   urls[name]=file
@@ -28,20 +32,20 @@ async function mapInBatches(items,fn) {
 }
 async function artwork() {
   const back = 'orbit arena mine skypark workshop meadow racing'.split(' ')
-  const names = fs.readdirSync('../game/art').filter(x=>x.endsWith('.png')).map(x=>x.slice(0,-4)).filter(x=>!['guard','hurt','snack','strike'].includes(x))
+  const names = fs.readdirSync('../game/art').filter(x=>x.endsWith('.png')).map(x=>x.slice(0,-4))
   await mapInBatches(names, name=>{
     const bg=back.includes(name)
-    const size=bg?1024:name==='logo'?470:name.startsWith('isle')?230:/^(hero|foe|pet|ship)/.test(name)?208:120
-    return asset(name,sharp('../game/art/'+name+'.png').resize(size,size,{fit:'inside'}),bg?36:name==='logo'?76:56)
+    const size=bg?1600:name==='logo'?640:name.startsWith('isle')?320:/^(hero|foe|pet|punch|strike|hurt|guard|imp)/.test(name)?492:270
+    return asset(name,sharp('../game/art/'+name+'.png').resize(size,size,{fit:'inside',withoutEnlargement:true}),bg?68:name==='logo'?89:81)
   })
-  await mapInBatches(trucks, v=>asset(v.id,sharp('../game/data/'+v.image).resize(270,210,{fit:'inside'})))
-  const size=90
+  await mapInBatches(trucks, v=>asset(v.id,sharp('../game/data/'+v.image).resize(460,362,{fit:'inside'}),79))
+  const size=172
   for(let i=0;i<images.length;i+=64){
     const layers=await Promise.all(images.slice(i,i+64).map(async(src,k)=>({
       input:await sharp('../game/data/'+src).resize(size-4,size-4,{fit:'contain',background:'#0000'}).png().toBuffer(),
       left:k%8*size+2,top:Math.floor(k/8)*size+2
     })))
-    await asset('w'+(i/64),sharp({create:{width:size*8,height:size*8,channels:3,background:'#fff'}}).composite(layers),45)
+    await asset('w'+(i/64),sharp({create:{width:size*8,height:size*8,channels:4,background:'#0000'}}).composite(layers),70)
   }
 }
 async function build() {
@@ -60,7 +64,7 @@ async function build() {
     return [h,p,w,wp,s,image(pic),n,lines[i].slice(1),d.target_index]
   })
   for(const m of missions) if(m.art.endsWith('.png'))m.art=image(m.art)
-  const fleet=trucks.map(({id,name,feature,sentence})=>({id,name,feature,sentence}))
+  const fleet=trucks.map(({id,name,feature,sentence,image})=>({id,name,feature,sentence,image}))
   const db=JSON.stringify([lessons,missions,fleet])
   const strokes=Buffer.concat([Buffer.from('Star Paws, 2026-12-16: rescaled and quantized 1100 Hanzi Writer medians to uint8. Arphic Public License, see credits.txt.\n'),Buffer.from(bytes)])
   out('pen.bin',strokes)
@@ -76,20 +80,29 @@ async function build() {
     }
   }else await artwork()
   if(process.argv.includes('--art'))return
+  const {index,files}=require('./pack-audio.cjs')(out)
   const css = esbuild.transformSync(read('style.css'),{loader:'css',minify:true}).code
-  const js = esbuild.buildSync({absWorkingDir:__dirname,entryPoints:['main.js'],bundle:true,charset:'utf8',minify:true,target:'es2020',write:false}).outputFiles[0].text
+  const classes=execFileSync(process.env.PYTHON||'python',['compile.py'],{encoding:'utf8'})
+  const engine=read('engine.js').replace('// GDSCRIPT_CLASSES',()=>classes)
+  const output = await esbuild.build({absWorkingDir:__dirname,entryPoints:['main.js'],bundle:true,charset:'utf8',minify:true,target:'es2020',write:false,
+    define:{TEST_BUILD:String(process.argv.includes('--test'))},
+    plugins:[{name:'original-scenes',setup(builder){
+      builder.onLoad({filter:/[\\/]engine\.js$/},()=>({contents:engine,loader:'js',resolveDir:__dirname}))
+    }}]})
+  const js=output.outputFiles[0].text
   const template=read('shell.html').replace('{STYLE}',()=>css)
   for(const one of [false,true]) {
     const assets = Object.fromEntries(Object.entries(one?art:urls).sort(([a],[b])=>a<b?-1:a>b?1:0))
     const ink=one?strokes.toString('base64'):''
     const copy=one?'data:text/plain;charset=utf-8;base64,'+Buffer.from(credits).toString('base64'):'credits.txt'
-    const app='const DATA='+db+',ASSET='+JSON.stringify(assets)+',PEN="'+ink+'",COPY="'+copy+'";'+js
+    const app='const DATA='+db+',ASSET='+JSON.stringify(assets)+',PEN="'+ink+'",COPY="'+copy+'",RECORDINGS='+JSON.stringify(index)+',AUDIO='+JSON.stringify(one?files:null)+';'+js
     const html=template.replace('{CODE}',()=>app.replace(/<\/script/gi,'<\\/script'))
-    const file = one?'../game-build/StarPaws.html':'dist/index.html'
+    if(process.argv.includes('--test')&&one)continue
+    const file = process.argv.includes('--test')?'../game-tests/sim.html':one?'../game-build/StarPaws.html':'dist/index.html'
     fs.writeFileSync(file,html)
     console.log(file,Buffer.byteLength(html),'bytes / gzip',gzipSync(html,{level:9}).length)
   }
   console.log(images.length,'illustrations,',cards.length,'cards,',lines.length,'meanings,',strokes.length,'stroke bytes')
-  console.log('dist total',fs.readdirSync(sites).reduce((n,f)=>n+fs.statSync(sites+f).size,0))
+  console.log('site total',fs.readdirSync(sites,{recursive:true,withFileTypes:true}).filter(f=>f.isFile()).reduce((n,f)=>n+fs.statSync(path.join(f.parentPath,f.name)).size,0))
 }
 build().catch(e=>{console.error(e);process.exitCode=1})
