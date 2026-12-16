@@ -221,6 +221,6 @@ func paint():
 		g.text(i+1,p+Vector2(-100,-31),23,g.WHITE,30,2)
 		g.text(g.game_order[i].hanzi,p,104,g.INK,142,1)
 	g.button("game_guard",Vector2(1312,757),"护盾",254,112,Color("fa4e62") if ready else (Color("6582ae") if cooldown>0 else Color("2571db")),38,"shield")
-	g.text("空格",Vector2(1313,851),24,g.WHITE,200,0,5)
-	g.text("点对汉字发动连击      ·      对手冲过来时，按护盾反击",Vector2(663,868),24,g.WHITE,1003,0,5)
+	g.text("X" if g.pad.active else "空格",Vector2(1313,851),24,g.WHITE,200,0,5)
+	g.text(g.pad.caption() if g.pad.active else "点对汉字发动连击      ·      对手冲过来时，按护盾反击",Vector2(663,868),24,g.WHITE,1003,0,5)
 

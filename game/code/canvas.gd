@@ -188,7 +188,7 @@ func seg(a,b,c,width=3):
 func tap_area(id,p,w,h):
 	var rect=center_rect(p,w,h)
 	zones.append([rect,id])
-	return rect.has_point(cursor)
+	return rect.has_point(cursor) or hover==id and cursor.x<0
 
 func hit(p):
 	for k in range(zones.size()-1,-1,-1):

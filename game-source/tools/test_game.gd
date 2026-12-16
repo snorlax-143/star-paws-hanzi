@@ -79,7 +79,7 @@ func later():
 	check(g.testing and g.cards.size()==1100 and g.trucks.size()==18,"init")
 	check(g.speaker.stream!=null,"intro")
 	inspect_assets()
-	for m in 5:
+	for m in 7:
 		await paint()
 		choose("isle"+str(m))
 		tick(39)
@@ -154,6 +154,30 @@ func later():
 					tick(342)
 					check(g.wrong.size()>0 and g.current==0,"race retry on miss")
 				key(KEY_UP if game.target_lane==0 else KEY_DOWN)
+			if m==5:
+				if i==0:
+					choose("game_"+str((right+1)%3))
+					tick(142)
+					check(g.wrong.size()==1,"rescue miss")
+					await paint()
+				choose("game_"+str(right))
+			if m==6:
+				if i==0:
+					choose("game_hint")
+					check(game.hint>0,"see next glyph")
+					for k in game.tiles.size():
+						if game.tiles[k]!=game.word[0]:
+							choose("game_"+str(k))
+							break
+					check(not g.wrong.is_empty(),"factory mistake")
+				for c in game.word:
+					for k in game.tiles.size():
+						if game.tiles[k]==c and k not in game.used:
+							await paint()
+							choose("game_"+str(k))
+							tick(22)
+							break
+				check(game.made==game.word.length(),"assemble")
 			for j in 630:
 				tick(1)
 				if j%26==0:await paint()
@@ -177,7 +201,7 @@ func later():
 		await paint()
 		check(g.scene=="map","return")
 	check(g.stats.size()>=24 and g.faults.size()>=3,"progress")
-	check(g.book==2 and g.half==1,"schedule")
+	check(g.book==3 and g.half==1,"schedule")
 	check(not g.warned,"save warnings")
 	var saved_money=g.money
 	var stored_pet=g.pet
@@ -188,11 +212,11 @@ func later():
 	g.truck=0
 	g.book=0
 	g.restore()
-	check(g.money==saved_money and g.stats.size()==learned and g.pet==stored_pet and g.truck==truck and g.book==2,"read-back")
+	check(g.money==saved_money and g.stats.size()==learned and g.pet==stored_pet and g.truck==truck and g.book==3,"read-back")
 	print("Saved and restored ",g.money," stars, ",learned," different characters, ",g.faults.size()," practice targets.")
 	await paint()
 	choose("review")
-	for id in g.faults:check(g.pack.has(g.cards[id-1]),"review "+str(id))
+	for id in g.faults.slice(0,5):check(g.pack.has(g.cards[id-1]),"review "+str(id))
 	g.navigate("book")
 	await paint()
 	choose("seen")

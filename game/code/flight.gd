@@ -119,7 +119,8 @@ func tick(dt):
 	flash=maxf(0,flash-dt)
 	if g.next_delay>0:return
 	var dir=Vector2(float(Input.is_key_pressed(KEY_RIGHT) or Input.is_key_pressed(KEY_D))-float(Input.is_key_pressed(KEY_LEFT) or Input.is_key_pressed(KEY_A)),float(Input.is_key_pressed(KEY_DOWN) or Input.is_key_pressed(KEY_S))-float(Input.is_key_pressed(KEY_UP) or Input.is_key_pressed(KEY_W)))
-	if dir.length()>0 and locks<0:goal=(ship+dir.normalized()*dt*453).clamp(Vector2(105,211),Vector2(713,767))
+	if g.pad.active:dir=g.pad.steer()
+	if dir.length()>0 and locks<0:goal=(ship+dir.limit_length()*dt*520).clamp(Vector2(105,211),Vector2(713,767))
 	if locks>=0:
 		countdown-=dt
 		goal.y=lane_pos(locks).y

@@ -49,8 +49,24 @@ speech={
   'boss':'小心，大魔王来了！',
   'jet':'星舰出击！',
   'go':'出发！',
-  'race':'点上面飞，点下面落地！'
+  'race':'点上面飞，点下面落地！',
+  'jump':'跳起来，碰对泡泡，救出伙伴！',
+  'factory':'听一听，把字拼成词！',
+  'pad0':'左右选宝藏，按下面的键抓取！',
+  'pad1':'选一张图，再翻一个字！',
+  'pad2':'用方向键选字，按下面的键发射！',
+  'pad3':'左右选字，按下面的键出拳！',
+  'pad4':'向上飞，向下落！',
+  'pad5':'左右跑，按下面的键跳起来！',
+  'pad6':'左右选字，把字拼成词！',
+  'badge':'太棒了！你拿到一枚新勋章！',
+  'rescue':'谢谢你救我出来！',
+  'made':'装好啦！'
 }
+missions=json.loads((out/'missions.json').read_text('utf8'))
+for i,planet in enumerate(missions):
+    for j,stage in enumerate(planet['stages']):
+        speech[f'q{i}_{j}']=stage['story']
 same={'一':'衣','行':'型','长':'常','背':'杯','切':'切开','和':'河','校':'笑','钉':'丁','都':'嘟','着':'着急','谁':'谁','为':'位','系':'记','数':'鼠','朝':'招','得':'的','什':'神','乐':'乐意','只':'知','刨':'抱','重':'众','种':'众','调':'条','炸':'闸','脏':'心脏','转':'转弯','缝':'逢','扇':'善','降':'降落','觉':'叫','冠':'关','兴':'星','划':'华','弹':'谈','钻':'钻石','铺':'铺路','创':'窗','露':'路','载':'在','钥':'要','处':'处','没':'梅','还':'孩','干':'甘','单':'丹','夹':'家','圈':'圈','角':'脚','便':'变','量':'亮','几':'己','爪':'爪子'}
 for d in cards:
     h,w=d['hanzi'],d['word']
@@ -68,8 +84,9 @@ sp.Voice=next(v for v in sp.GetVoices()if 'Huihui' in v.GetDescription())
 sp.Rate=-1
 index={}
 packed={}
+(root/'game-tests').mkdir(exist_ok=True)
 tmp=(root/'game-tests/voice.wav').as_posix()
-with open(out/'speech.bank','wb')as dst:
+with open(out/'speech.bank.tmp','wb')as dst:
     for i,(key,line) in enumerate(speech.items()):
         if line not in packed:
             f=com.Dispatch('SAPI.SpFileStream')
@@ -92,6 +109,8 @@ with open(out/'speech.bank','wb')as dst:
             dst.write(b)
         index[key]=packed[line]
         if not i%200: print('Voice',i,line,flush=True)
+os.replace(out/'speech.bank.tmp',out/'speech.bank')
 dump(out/'speech.json',index)
+Path(tmp).unlink(missing_ok=True)
 print(len(index),'clips',len(packed),'unique',flush=True)
 

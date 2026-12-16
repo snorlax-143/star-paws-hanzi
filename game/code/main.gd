@@ -1,9 +1,11 @@
 extends "res://code/canvas.gd"
 
 const Menu=preload("res://code/menus.gd")
-const Games=[preload("res://code/mine.gd"),preload("res://code/pairs.gd"),preload("res://code/flight.gd"),preload("res://code/arena.gd"),preload("res://code/race.gd")]
-const TITLES=["挖宝工地","萌宠翻翻乐","星舰出击","机甲对决","飞车赛道"]
-const INTROS=["mine","pairs","fly","fight","race"]
+const Controller=preload("res://code/controller.gd")
+const Missions=preload("res://code/missions.gd")
+const Games=[preload("res://code/mine.gd"),preload("res://code/pairs.gd"),preload("res://code/flight.gd"),preload("res://code/arena.gd"),preload("res://code/race.gd"),preload("res://code/jump.gd"),preload("res://code/factory.gd")]
+const TITLES=["挖宝工地","萌宠翻翻乐","星舰出击","机甲对决","飞车赛道","弹跳救援","造词工厂"]
+const INTROS=["mine","pairs","fly","fight","race","jump","factory"]
 const PET_NAMES=["星豆","布丁","橘子","阿巧","棉花糖","小青龙"]
 const PET_NEED=[0,0,0,15,42,80]
 var save_file="user://journey.json"
@@ -19,7 +21,10 @@ var book=0
 var half=0
 var pet=0
 var truck=0
-var clears=[0,0,0,0,0]
+var clears=[0,0,0,0,0,0,0]
+var pad
+var travel
+var by_char={}
 var scene="map"
 var overlay=""
 var ui
@@ -52,7 +57,9 @@ func _ready():
 	if testing:seed(7329)
 	setup_canvas()
 	cards=read_data("cards")
-	for item in cards:item.rank=int(item.rank)
+	for item in cards:
+		item.rank=int(item.rank)
+		by_char[item.hanzi]=item
 	trucks=read_data("trucks")
 	for c in "车狗猫山水火星小大飞":
 		for d in cards:
@@ -60,7 +67,9 @@ func _ready():
 				first.append(d)
 				break
 	ui=Menu.new(self)
+	travel=Missions.new(self)
 	restore()
+	pad=Controller.new(self)
 	play_music()
 	if opts.voice:speak("start",.38)
 	if not testing:
@@ -82,15 +91,19 @@ func shutdown():
 func _notification(what):
 	if what==NOTIFICATION_WM_CLOSE_REQUEST and is_node_ready():shutdown()
 	if what==NOTIFICATION_APPLICATION_FOCUS_OUT and is_node_ready() and not testing:
+		pad.has_focus=false
+		pad.clear_motion()
 		if scene=="game" and overlay=="":pause_game()
 		if is_instance_valid(music):music.stream_paused=true
 	if what==NOTIFICATION_APPLICATION_FOCUS_IN and is_node_ready():
+		if pad:pad.has_focus=true
 		if is_instance_valid(music):music.stream_paused=false
 		focus_guard=.12
 
 func store_progress():
 	if testing and save_file.begins_with("user://"):return
 	var d={"stats":stats,"money":money,"pet":pet,"truck":truck,"book":book,"half":half,"faults":faults,"clears":clears,"opts":opts}
+	d["expedition"]=travel.save()
 	var temp=FileAccess.open(save_file+".tmp",FileAccess.WRITE)
 	if temp==null:
 		warned=true
@@ -122,6 +135,7 @@ func restore():
 		faults=d.faults.map(func(i):return int(i))
 		opts.merge(d.opts,true)
 		opts.level=clampi(opts.level,0,2)
+		travel.load_progress(d.get("expedition",{}))
 		return
 
 func vehicle_cost(i):
@@ -147,6 +161,8 @@ func schedule():
 	return course(book).slice(half*5,half*5+5)
 
 func navigate(page):
+	if page!="missions":travel.preview_next=false
+	travel.active=false
 	scene=page
 	overlay=""
 	silence()
@@ -159,12 +175,14 @@ func navigate(page):
 	play_music()
 	if page=="book":ui.open_book()
 	if page=="garage":ui.open_garage()
+	if page=="missions":travel.open()
 	if page=="map" and review and faults.is_empty():review=false
 
-func play(which,replay=false):
+func play(which,replay=false,quest=false):
 	if not replay:
-		pack=schedule()
-		if book!=0 or clears[which]>0:pack.shuffle()
+		travel.active=quest
+		pack=travel.deck() if quest else schedule()
+		if not quest and (book!=0 or clears[which]>0):pack.shuffle()
 		round_book=book
 	mode=which
 	scene="game"
@@ -186,15 +204,18 @@ func play(which,replay=false):
 	game=Games[which].new(self)
 	game.start()
 	next_prompt(true)
+	pad.context=""
 	play_music(mode>=2)
 	if opts.voice:
-		if mode!=1 and not cue:speak(card().rank,.18)
+		if pad.active and clears[mode]==0:speak("pad"+str(mode),.12,card().rank if mode!=1 else "")
+		elif mode!=1 and not cue:speak(card().rank,.18)
 		elif clears[mode]==0:
 			speak(INTROS[mode],.18,card().rank if mode!=1 else "")
 		elif mode!=1:speak(card().rank,.26)
 		else:speak("match",.24)
 
 func next_prompt(initial=false):
+	pad.context=""
 	answer_time=0.0
 	wrong=[]
 	next_delay=0.0
@@ -210,7 +231,7 @@ func choices():
 	var rest=[]
 	for d in pack:
 		if d.hanzi!=card().hanzi and d.pinyin!=card().pinyin:rest.append(d)
-	var pool=course(round_book)
+	var pool=first if travel.active else course(round_book)
 	for d in pool:
 		if not d in rest and d.hanzi!=card().hanzi and d.pinyin!=card().pinyin:rest.append(d)
 	if rest.size()<2:rest.append_array(first.filter(func(d):return d.hanzi!=card().hanzi and not d in rest))
@@ -272,7 +293,8 @@ func finish():
 			bonus_item+="新伙伴  "+PET_NAMES[i]
 			prize_tab=0
 			prize_index=i
-	if not review and pack.all(func(d):return d in schedule()):
+	if travel.active:travel.complete(earned+bonus)
+	elif not review and pack.all(func(d):return d in schedule()):
 		if half==1:
 			half=0
 			book=mini(LESSONS,book+1)
@@ -280,7 +302,7 @@ func finish():
 	if review and faults.is_empty():review=false
 	store_progress()
 	sound("finish",1,-7)
-	speak("win",.28)
+	speak("badge" if travel.active and travel.new_badge else "win",.28)
 	burst(Vector2(270,230),GOLD,58,1.55)
 	burst(Vector2(1310,240),MINT,58,1.55)
 
@@ -288,6 +310,11 @@ func pause_game():
 	overlay="pause"
 	zones.clear()
 	silence()
+
+func resume_game():
+	overlay=""
+	if opts.voice and mode!=1 and next_delay<=0:speak(card().rank,.12)
+	if mode==4:game.grace=maxf(game.grace,1.15)
 
 func _process(delta):
 	step(minf(delta,.05))
@@ -300,6 +327,7 @@ func step(dt):
 	focus_guard=maxf(0,focus_guard-dt)
 	audio_tick(dt)
 	tick_fx(dt)
+	pad.tick(dt)
 	if overlay!="":return
 	clock+=dt
 	if scene=="game":
@@ -321,14 +349,16 @@ func _draw():
 	elif scene=="map":ui.map()
 	elif scene=="book":ui.study()
 	elif scene=="garage":ui.garage()
+	elif scene=="missions":travel.paint()
 	if overlay!="":
 		zones.clear()
 		shade(.66)
 		ui.modal()
+	pad.paint()
 	draw_fx()
 	if warned:text("无法保存进度，请检查磁盘空间",Vector2(800,878),24,GOLD,800,0,4)
 	if fade>0:shade(fade*2.15)
-	var now=hit(cursor)
+	var now=pad.focus if pad.active else hit(cursor)
 	if now!=hover:
 		hover=now
 		Input.set_default_cursor_shape(Input.CURSOR_POINTING_HAND if now!="" else Input.CURSOR_ARROW)
@@ -339,19 +369,28 @@ func toggle_screen():
 
 func escape():
 	if overlay=="done":navigate("map")
+	elif overlay=="pause":resume_game()
+	elif overlay=="guide":overlay="settings"
 	elif overlay!="":
 		overlay="pause" if overlay=="settings" and scene=="game" else ""
 		zones.clear()
 	elif scene=="game":pause_game()
 	elif scene!="map":navigate("map")
 	else:overlay="exit"
+	zones.clear()
 
 func _input(event):
 	if closing:return
+	if event is InputEventJoypadButton or event is InputEventJoypadMotion:
+		pad.input(event)
+		return
 	if event is InputEventMouseMotion:
+		if pad.active and event.relative.length_squared()<4:return
+		pad.pointer()
 		cursor=event.position
 		if scene=="game" and mode==2 and overlay=="":game.mouse(cursor)
 	if event is InputEventMouseButton and event.pressed and focus_guard<=0:
+		pad.pointer()
 		cursor=event.position
 		if event.button_index==MOUSE_BUTTON_LEFT:activate(hit(cursor))
 		elif event.button_index==MOUSE_BUTTON_RIGHT:escape()
@@ -359,6 +398,7 @@ func _input(event):
 			if event.button_index==MOUSE_BUTTON_WHEEL_UP:ui.action("prev")
 			if event.button_index==MOUSE_BUTTON_WHEEL_DOWN:ui.action("next")
 	elif event is InputEventKey and event.pressed and not event.echo:
+		pad.pointer()
 		press(event.keycode)
 
 func press(k):
@@ -373,8 +413,10 @@ func press(k):
 			if overlay=="done":activate("more")
 			elif overlay=="pause":activate("continue")
 		return
-	if scene=="map" and k>=KEY_1 and k<=KEY_5:
+	if scene=="map" and k>=KEY_1 and k<=KEY_7:
 		play(k-KEY_1)
+	elif scene=="map" and k==KEY_8:navigate("missions")
+	elif scene=="missions":travel.key(k)
 	elif scene=="game":
 		if k==KEY_R and mode!=1:activate("listen")
 		elif k==KEY_P:pause_game()
@@ -389,8 +431,12 @@ func activate(id):
 	if id=="listen":
 		cue=true
 		speak(card().rank)
+		if mode==4:game.grace=maxf(game.grace,1.75)
 		return
 	sound("tap",randf_range(.94,1.06),-14)
+	if scene=="missions" and overlay=="" and id!="home":
+		travel.action(id)
+		return
 	ui.action(id)
 
 func paint_hint(p,width=384):

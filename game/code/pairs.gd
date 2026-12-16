@@ -123,7 +123,7 @@ func paint():
 	g.wallpaper("meadow")
 	var tt=g.clock
 	g.pill(Vector2(767,71),548,63,Color("075342db"),32,3,Color("affee7"))
-	g.text("先记一记，点牌就开始！" if show_time>0 else "上面翻图片，下面找汉字",Vector2(767,70),31,g.WHITE,502)
+	g.text("先记一记，翻牌就开始！" if show_time>0 else "上面翻图片，下面找汉字",Vector2(767,70),31,g.WHITE,502)
 	var q=Vector2(201,519)
 	var p=q+Vector2(0,sin(tt*3)*6-sin(joy*PI*1.8)*30)
 	g.ellipse(q+Vector2(0,143),262,39,Color("07734270"))
@@ -148,10 +148,10 @@ func paint():
 			continue
 		var active=g.tap_area("game_"+str(i),loc,202,273)
 		var amount=maxf(.025,abs(ages[i]-.5)*2)
-		if active or sel==i:loc.y-=6
+		if active or (not g.pad.active and sel==i):loc.y-=6
 		var front=ages[i]>.50
 		var tint=Color("1cbf9e") if i<5 else Color("4382ed")
-		var edge=Color("ffbc39") if active or sel==i or i in flipped else Color("fffce8")
+		var edge=Color("ffbc39") if active or (not g.pad.active and sel==i) or i in flipped else Color("fffce8")
 		g.pill(loc+Vector2(0,7),202*amount,268,Color("072b6180"),27)
 		g.pill(loc,202*amount,268,Color("fffdf7") if front else tint,27,6 if amount>.2 else 0,edge)
 		if amount<.49:continue

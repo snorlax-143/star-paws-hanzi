@@ -12,5 +12,6 @@ def page(reference=False,links=True):
   text=text.replace('@@'+k+'@@',v)
  return text
 if __name__=='__main__':
- for r in [False,True]:
-  Path('reference/index.html'if r else 'index.html').write_text(page(r),encoding='utf8')
+ Path('index.html').write_text(page(links=False),encoding='utf8')
+ if Path('reference/g1.json').exists() and Path('reference/walle.json').exists():
+  Path('reference/index.html').write_text(page(reference=True),encoding='utf8')

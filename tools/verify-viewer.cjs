@@ -2,7 +2,7 @@ const fs=require('node:fs'),path=require('node:path'),assert=require('node:asser
 process.chdir(path.resolve(__dirname,'..'));
 const {JSDOM}=require(require.resolve("jsdom",{paths:[path.resolve('.cache/qa'),__dirname]}));
 const separate=process.argv.includes('--extracted');
-for(const f of ['index.html','reference/index.html']){
+for(const f of ['index.html','reference/index.html'].filter(f=>fs.existsSync(f))){
  const file=separate?path.join('.cache','extracted',f):f;
  const base=path.dirname(file), errors=[];
  const dom=new JSDOM(fs.readFileSync(file,'utf8'),{url:pathToFileURL(path.resolve(file)).href,runScripts:'dangerously',beforeParse(win){
@@ -21,7 +21,7 @@ for(const f of ['index.html','reference/index.html']){
   assert.equal(one('.show img').src,one('.tile.selected img').src);
   assert.ok(!one('#detail').textContent.includes('undefined'));
  }
- if(separate)assert.equal(one('nav a'),null);
+ if(separate || !f.startsWith('ref'))assert.equal(one('nav a'),null);
  else assert.ok(fs.existsSync(path.join(base,one('nav a').getAttribute('href'))));
  for(const k of Object.keys(data).filter(k=>k!=='levels'&&k!=='jump')){
   tab(k);let n=0;

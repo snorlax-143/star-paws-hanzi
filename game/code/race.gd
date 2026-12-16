@@ -14,6 +14,7 @@ var target_lane=0
 var picks=[]
 var retry=0.0
 var jumps=0
+var grace=0.0
 const TILE=Color("295285")
 const GOLD=Color("ffc54c")
 const MINT=Color("5afbe2")
@@ -22,6 +23,8 @@ func _init(host):g=host
 func start():pass
 
 func question():
+	grace=0.0
+	if g.pad.active and g.current==0 and g.clears[g.mode]==0:grace=2.55
 	var letters=g.choices()
 	var bad=letters.filter(func(d):return d.hanzi!=g.card().hanzi)
 	target_lane=0 if g.current==0 else randi_range(0,1)
@@ -57,7 +60,8 @@ func tick(dt):
 	speed=470 if impact>0 else (268+g.current*21 if g.opts.level!=2 else 358)
 	scroll+=speed*dt*(.5 if g.opts.calm else 1)
 	if g.next_delay>0 or retry>0:return
-	if level_time>(1.7 if g.current==0 and g.clears[g.mode]==0 else .37):
+	if grace>0:grace-=dt
+	elif level_time>(1.7 if g.current==0 and g.clears[g.mode]==0 else .37):
 		x-=speed*dt
 	var idx=0 if sky else 1
 	for i in 3:
@@ -140,5 +144,5 @@ func paint():
 	g.art(g.trucks[g.truck].image,car,253,222,pitch,Color.WHITE,true)
 	g.art("pet"+str(g.pet),car+Vector2(-67,-96+sin(tt*8)*3),84,90,pitch)
 	g.ui.footnote("点上面起飞，点下面落地，接住正确的字！",800,842,683)
-	g.text("空格切换路线",Vector2(1370,843),26,g.SKY,237,0,4)
+	g.text("A 切换路线" if g.pad.active else "空格切换路线",Vector2(1370,843),26,g.SKY,237,0,4)
 

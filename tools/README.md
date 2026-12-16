@@ -10,17 +10,15 @@
 python -m pip install --target .cache/packages -r tools/requirements.txt
 $env:PYTHONPATH = ".cache/packages"
 python tools/build.py
-python tools/reference.py
 python tools/render.py
-python tools/check.py
-python tools/package.py
+python game-source/tools/prepare.py --voice
 ```
 
 - `source/basic-300.txt` 与 `source/common-3500.txt` 以行号对应笔画数。`primary.txt` 和 `conversation-order.txt` 控制前四十课。每项的首字为目标字，其余是完整主词。拓展字可在 `choices.txt` 覆盖主词。
 - `words.txt` 关联 Fluent 图标，资源表保存在 `fluent-map.json`。`scenes.txt` 一行对应一张原始图页，按行优先排列。共用图的词在 `word-links.txt` 指向另一词条。
 - `contexts.txt` 记录需结合语境的例句，`examples.txt` 记录其他例句。`tones.txt` 按每字一个音节修订读音，`vehicles.txt` 记录车辆特征和用途。
-- `g1-*.txt` 与 `walle-profiles.txt` 保留静态角色资料，对应的 `*-sources.json` 有本地路径和原始网址。发布识字素材用 `hanzi-materials.zip`，`reference-atlas.zip` 是分开的查阅包。
-- 如果增减条目，检查脚本里当前版本的数量、课次和分组断言也要随之更新。压缩包各自嵌入单独的图鉴，解压后没有跨包依赖。生成前先完成数据和图片校验。
+- 语音生成依赖本机 Windows 的 Microsoft Huihui 语音以及 pywin32、numpy 和 soundfile，详情见 [工程说明](../game-source/README.md)。
+- 如果增减条目，检查脚本里当前版本的数量、课次和分组断言也需要随之更新。角色参考图鉴由本地另行保存，游戏构建不需要它。
 
 ## 可选的图片和交互检查
 
