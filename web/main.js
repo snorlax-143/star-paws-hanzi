@@ -16,6 +16,11 @@ const actors=[
 class WebMenus extends Menus {
   map(){
     super.map()
+    const g=this.g
+    if(!g.pad.active&&!g.overlay&&!matchMedia('(pointer:coarse)').matches){
+      const title=g.pad.remembered==='missions'?'星球任务':g.TITLES[Number(g.pad.remembered.slice(4))]
+      g.text('回车进入「'+title+'」   ·   直接打拼音查字',vec(874,870),22,g.WHITE,720,0,5)
+    }
     this.g.button('lookup',vec(this.g.faults.length?562:647,65),'我想学',this.g.faults.length?149:214,62,this.TEAL,27,'book')
   }
   study(){
@@ -47,6 +52,9 @@ class Game extends Rules {
     super()
     this.ctx=board.getContext('2d',{alpha:false})
     this.audio=new AudioBank()
+    this.audio.unavailable=id=>{
+      if(this.scene==='game'&&this.pack.some(d=>String(d.rank)===String(id)))this.cue=true
+    }
     this.data={missions,trucks}
     this.trucks=trucks
     this.cards=cards.map(([hanzi,pinyin,word,word_pinyin,sentence,image,strokes,meaning,target_index],i)=>
@@ -120,11 +128,18 @@ class Game extends Rules {
     super.play(which,replay,quest)
     this.preparing=false
     const assets=[scenes[which],...actors[which],'pet'+this.pet,...this.pack.map(d=>d.image)]
+    if(this.audio.ctx&&this.opts.voice){
+      for(const d of this.pack)this.audio.clip(String(d.rank)).catch(()=>{})
+    }
     if([0,3,4].includes(which))assets.push(this.trucks[this.truck].image)
     if(which===1||which===5)assets.push(...this.PET_NAMES.map((_,i)=>'pet'+i))
     this.ready=this.preload(assets).catch(()=>this.teacher.notify('图片加载不完整，请检查网络后刷新'))
     if(!replay&&this.opts.teach)this.teacher.teach(this.pack,'round')
     else this.launch()
+  }
+  next_prompt(initial=false){
+    super.next_prompt(initial)
+    if(this.audio.ctx?.state!=='running')this.cue=true
   }
   async launch(){
     this.teacher.close()
@@ -134,12 +149,14 @@ class Game extends Rules {
     loading.hidden=true
     this.loading=false
     if(this.welcome&&this.overlay==='')this.audio.queue(this.welcome.queue,this.welcome.delay)
+    if(this.audio.ctx?.state!=='running')this.cue=true
     this.welcome=null
     this.pad.context=''
     this.draw()
   }
   step(dt){
-    if(this.loading||this.teacher.active)return
+    if(this.loading)return
+    if(this.teacher.active)return this.teacher.tick(dt)
     // A keyboard lookup has its own one-character practice. It reuses the
     // actual mining game but never advances a lesson or a mission.
     if(this.solo&&this.done.length===1&&!this.overlay&&this.next_delay<=dt){

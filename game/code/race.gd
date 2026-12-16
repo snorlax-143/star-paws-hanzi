@@ -115,6 +115,9 @@ func paint():
 		var active=up==sky
 		g.pill(p,123,89,Color("1686ae") if active else Color("26417fdc"),24,4,g.GOLD if active else Color.WHITE)
 		g.text("起飞" if up else "落地",p,30,g.WHITE,106)
+		if not g.pad.active:
+			g.circle(p+Vector2(-50,-38),18,g.NIGHT)
+			g.text(i+1,p+Vector2(-50,-38),23,g.WHITE,30,2)
 	if g.next_delay<=0 and retry<=0:
 		for i in 3:
 			var p=Vector2(x-732+189*i,635-332*int((i+g.current)%2==0))

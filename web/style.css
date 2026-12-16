@@ -31,8 +31,9 @@ footer{font-size:22px;color:#dcefff;text-shadow:0 2px 4px #051440}
 article{width:96%;margin:auto;background:linear-gradient(150deg,#fff,#e4f4ff);color:#123776;box-shadow:0 10px 0 #509ae5,0 21px 45px #00042e63;border:6px solid #b8e6ff;border-radius:46px;text-align:center;padding:34px}
 article h1{color:#184184;text-shadow:none}
 article button{color:white}
-.steps span{background:#122c6e;border:3px solid #699ce2;border-radius:50%;width:64px;height:64px;display:grid;place-content:center;font-size:35px}
-.steps .now{color:#663806;background:#ffe064;border-color:#fff5c0;scale:1.1}
+.steps{gap:19px}
+.steps button{background:#122c6e;border:3px solid #699ce2;border-radius:50%;width:70px;height:70px;padding:0;display:grid;place-content:center;font-size:38px;box-shadow:0 5px 0 #081849}
+.steps .now{color:#663806;background:#ffe064;border-color:#fff5c0;scale:1.1;text-shadow:none}
 .steps .done{background:#10bd9f;border-color:#a2ffee}
 .teach{display:flex;text-align:left;padding:34px 44px;gap:56px;align-items:center;margin:0}
 .teach aside{width:415px;text-align:center}
@@ -55,8 +56,12 @@ strong{color:#e95a20}
 .sentence{justify-content:flex-start;font-weight:600;gap:14px;line-height:1.5}
 .sentence img{width:98px;height:90px}
 .lessonNav{width:90%;justify-content:space-between;min-height:78px}
-.lessonNav b{text-shadow:0 3px 5px #02124c}
+.lessonNav b{text-shadow:0 3px 5px #02124c;text-align:center}
+.lessonNav small{display:block;font-size:21px;color:#c4eaff;margin-top:2px}
+.lessonNav .auto{font-size:26px}
 .lessonNav button{min-width:178px}
+.lessonNav [data-do=launch]{display:flex;gap:18px;align-items:center;justify-content:center;min-height:80px;min-width:268px;font-size:38px}
+.lessonNav kbd{border:2px solid #fff5c6;padding:4px 9px;font-family:inherit;font-size:21px;font-weight:700;line-height:1.15;border-radius:11px;background:#b43e0d85}
 .primary{min-width:236px;font-size:34px}
 #toast{pointer-events:none;position:absolute;bottom:17%;left:50%;translate:-50% 30px;background:#07215ef2;border:2px solid #9bd9ff;padding:16px 32px;box-shadow:0 6px 20px #0004;border-radius:40px;font-size:29px;opacity:0;z-index:45;transition:.16s}
 #toast.on{opacity:1;translate:-50% 0}
@@ -82,7 +87,8 @@ strong{color:#e95a20}
 .portrait .finder article,.portrait .centered article{width:100%}
 .portrait nav,.portrait header{flex-wrap:wrap;height:auto}
 .portrait .steps{order:4;width:100%}
-.portrait .lessonNav{font-size:24px}
+.portrait .lessonNav{font-size:24px;width:100%;gap:16px;justify-content:center}
+.portrait .lessonNav b{order:-1;width:100%}
 .portrait #app{padding:36px}
 .portrait .finder .search input{font-size:36px}
 @media(prefers-reduced-motion:reduce){*{transition:none!important}}

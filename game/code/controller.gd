@@ -15,6 +15,7 @@ var armed=true
 
 func _init(host):
 	g=host
+	remembered="isle"+str(g.last_game)
 	Input.joy_connection_changed.connect(connection)
 	var ids=Input.get_connected_joypads()
 	if not ids.is_empty() and not g.testing:connection(ids[0],true)
@@ -310,6 +311,7 @@ func press(b):
 		elif id.begins_with("quest") or (id.begins_with("leg") and not locked) or id=="resume":pick("launch")
 
 func caption():
+	if device==-2:return "方向键选择     回车确认     Esc 返回"
 	match g.overlay:
 		"pause","exit","settings","guide":return "方向键 选择       A 确认       B 返回"
 		"done":return "方向键 选择       A 确认或听字音       B 回地图"
@@ -353,4 +355,4 @@ func paint():
 	var tag=Vector2(edge.position.x+11,edge.position.y+5)
 	g.circle(tag,21,g.NIGHT)
 	g.circle(tag,17,Color("0a965f"))
-	g.text("A",tag,23,g.WHITE,27,2)
+	g.text("↵" if device==-2 else "A",tag,23,g.WHITE,27,2)

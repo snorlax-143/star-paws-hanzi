@@ -2,8 +2,8 @@
 const KEY='starpaws:journey:2'
 const number=(n,max=1e9)=>Math.max(0,Math.min(max,Math.floor(Number(n)||0)))
 function snapshot(g){
-  const {stats,money,pet,truck,book,half,faults,clears,opts,recent}=g
-  return {stats,money,pet,truck,book,half,faults,clears,opts,expedition:g.travel.save(),recent}
+  const {stats,money,pet,truck,book,half,last_game,faults,clears,opts,recent}=g
+  return {stats,money,pet,truck,book,half,last_game,faults,clears,opts,expedition:g.travel.save(),recent}
 }
 function migrate(g,old){
   const best={}
@@ -30,7 +30,8 @@ function apply(g,d){
   const recent=Array.from(new Set(d.recent||[])).filter(h=>g.by_char[h]).slice(0,40)
   const faults=Array.from(new Set(d.faults||[])).filter(i=>Number.isInteger(i)&&i>=1&&i<=g.cards.length)
   Object.assign(g,{opts,stats,recent,faults,money:number(d.money),pet:number(d.pet,5),truck:number(d.truck,17),
-    book:number(d.book,110),half:number(d.half,1),clears:Array.from({length:7},(_,i)=>number(d.clears?.[i]))})
+    book:number(d.book,110),half:number(d.half,1),last_game:number(d.last_game,6),clears:Array.from({length:7},(_,i)=>number(d.clears?.[i]))})
+  g.pad.remembered='isle'+g.last_game
   g.travel.load_progress(d.expedition||{})
 }
 function restore(g){

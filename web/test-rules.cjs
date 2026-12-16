@@ -34,7 +34,7 @@ module.exports=async function testRules(){
   }
   // Exercise the real Web Audio decoder and the bridge used by the desktop voice queue.
   g.audio.init()
-  for(const key of ['1','s1100','v17','q11_2','start','pad5','fx/pick','home.ogg','rush.ogg']){
+  for(const key of ['1','s1100','m1100','h22','v17','q11_2','start','pad5','fx/pick','home.ogg','rush.ogg']){
     const clip=await g.audio.clip(key)
     check(clip.duration>.07,'decode '+key)
   }
@@ -66,7 +66,7 @@ module.exports=async function testRules(){
   press(A)
   check(g.teacher.active==='lesson','teaching before game')
   tick(90);check(g.clock===0,'teaching freezes clock')
-  press(X);press(Y);press(RB);check(g.teacher.index===1,'teaching controls')
+  press(X);press(Y);press(RB);check(g.teacher.index===1&&!g.teacher.auto,'teaching controls')
   press(LB);press(START)
   await start()
   push(R,true);connected=false;poll();tick(10)

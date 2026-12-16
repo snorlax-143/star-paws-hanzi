@@ -27,21 +27,26 @@ function verify(){
     assert(!/getUserMedia|SpeechRecognition|mediaDevices|麦克风|语音点字|语音输入/.test(content))
     assert(!content.includes('window.sim='))
   }
-  // Confirm byte equality for every single reconstructed speech region.
-  const bank=fs.readFileSync('../game/data/speech.bank')
-  const original=require('../game/data/speech.json')
+  // Each released entry must point to the reviewed, independently
+  // decodable Opus clip. No synthesis service or OS voice is required.
+  const {clips}=require('./pack-audio.cjs').unpack()
+  const lines=require('../game-source/tools/narration.cjs')
+  assert.deepEqual(lines,require('../game-source/narration.json'))
   const records=JSON.parse(html.split('RECORDINGS=')[1].split(',AUDIO=')[0])
-  const common=read('sound/effects.bin').subarray(0,3321)
+  const embedded=JSON.parse(one.split(',AUDIO=')[1].split('};')[0]+'}')
   const files=new Map()
-  assert.equal(Object.keys(original).length,2287)
-  for(const [id,[pos,len]] of Object.entries(original)){
+  for(const s of [html,one])assert(!/speechSynthesis|SpeechSynthesisUtterance/.test(s))
+  for(let n=1;n<=1100;n++)for(const p of ['','s','m','h'])assert(lines[p+n])
+  for(const [id,text] of Object.entries(lines)){
     const [file,start,size]=records[id]
-    if(!files.has(file))files.set(file,read('sound/'+file))
+    if(!files.has(file)){
+      files.set(file,read('sound/'+file))
+      assert(files.get(file).equals(Buffer.from(embedded[file],'base64')),file)
+    }
     const chunk=files.get(file).subarray(start,start+size)
-    const data=Buffer.concat([chunk.subarray(0,125),common,chunk.subarray(125)])
-    assert(data.equals(bank.subarray(pos,pos+len)),id)
+    assert(chunk.equals(clips.get(text)),id)
   }
-  console.log('PASS 1100 keyboard lookups and 2287 identical audio clips')
+  console.log('PASS 1100 keyboard lookups and',Object.keys(lines).length,'qinqin cues in both releases')
 }
 
 async function run(){
@@ -58,7 +63,7 @@ async function run(){
       const u=route.request().url()
       if(isLocal&&u===offline)return route.continue()
       if(isLocal||!u.startsWith(web)){errors.push(u.slice(0,100));return route.abort()}
-      const file=u.slice(web.length)||'index.html'
+      const file=u.slice(web.length).split('?')[0]||'index.html'
       requests.push(file)
       const where=sim&&file==='index.html'?'../game-tests/sim.html':path.join('dist',file)
       return route.fulfill({path:path.resolve(where)})
@@ -76,6 +81,30 @@ async function run(){
     return {p,requests}
   }
   try{
+    const {p:rounds}=await open(true)
+    const count=await rounds.evaluate(require('./test-rounds.cjs'))
+    console.log('PASS automatic teaching, exit, replay, review and',count,'characters in rotation')
+    // Exercise the release audio loader, including its cache eviction and
+    // Chromium's actual Opus decoder, for each distinct recording once.
+    const lines=require('../game-source/tools/narration.cjs')
+    const voiceIds=Array.from(new Map(Object.entries(lines).map(([id,text])=>[text,id])).values())
+    const seconds=await rounds.evaluate(async ids=>{
+      const {audio}=sim.g
+      audio.init()
+      let total=0
+      for(let start=0;start<ids.length;start+=8){
+        await Promise.all(ids.slice(start,start+8).map(async id=>{
+          const buffer=await audio.clip(id)
+          if(buffer.duration<.3||buffer.duration>15||!buffer.getChannelData(0).some(x=>Math.abs(x)>.02)){
+            throw Error('Bad qinqin recording '+id)
+          }
+          total+=buffer.duration
+        }))
+      }
+      return Math.round(total)
+    },voiceIds)
+    console.log('PASS Web Audio decoded',voiceIds.length,'qinqin recordings,',seconds,'seconds')
+    await rounds.close()
     const {p}=await open(true)
     const report=await p.evaluate(require('./test-rules.cjs'))
     console.log('PASS desktop scenarios',report)
@@ -139,11 +168,22 @@ async function run(){
       await p.fill('#lookup','狗');await press('Enter')
       assert.equal(await p.locator('.paper span').textContent(),'狗')
       await press('Escape');await press('Escape')
+      await p.keyboard.type('da4')
+      assert.equal(await p.locator('#lookup').inputValue(),'da4')
+      await press('Enter')
+      assert.equal(await p.locator('.paper span').textContent(),'大')
+      await press('Escape');await press('Escape')
       await click(1364,65);await scene('book')
       await press('Escape');await scene('map')
-      await press('6');await p.waitForSelector('.lesson')
+      await press(isLocal?'Numpad6':'6');await p.waitForSelector('.lesson')
       assert.equal(await p.locator('.steps span').count(),5)
-      await p.click('[data-do=launch]');await scene('game')
+      assert.equal((await p.locator('.steps span').allTextContents()).join(''),'车狗猫山水')
+      await p.click('.steps button:nth-child(4)')
+      assert.equal(await p.locator('.paper span').textContent(),'山')
+      assert.equal(await p.locator('[data-do=auto]').textContent(),'继续领读')
+      if(isLocal)await press('Enter')
+      else await p.click('[data-do=launch]')
+      await scene('game')
       await press('Space');await press('Escape');await scene('pause')
       await click(800,506);await scene('settings')
       await click(567,181);await p.waitForSelector('[data-do=toggle]')
@@ -151,6 +191,10 @@ async function run(){
       assert.equal((await save()).opts.teach,false)
       await press('Escape');await press('Escape');await scene('pause')
       await click(805,606);await scene('map')
+      await p.reload();await scene('map')
+      assert.equal((await save()).half,1)
+      assert.equal((await save()).last_game,5)
+      assert.equal((await save()).money,2)
       await press('8');await scene('missions')
       await press('Enter');await scene('game')
       if(isLocal)assert.equal(requests.length,0)

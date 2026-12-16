@@ -29,6 +29,7 @@ var scene="map"
 var overlay=""
 var ui
 var mode=0
+var last_game=0
 var game
 var pack=[]
 var current=0
@@ -104,6 +105,7 @@ func store_progress():
 	if testing and save_file.begins_with("user://"):return
 	var d={"stats":stats,"money":money,"pet":pet,"truck":truck,"book":book,"half":half,"faults":faults,"clears":clears,"opts":opts}
 	d["expedition"]=travel.save()
+	d["last_game"]=last_game
 	var temp=FileAccess.open(save_file+".tmp",FileAccess.WRITE)
 	if temp==null:
 		warned=true
@@ -130,6 +132,8 @@ func restore():
 		truck=clampi(d.truck,0,17)
 		book=clampi(d.book,0,LESSONS)
 		half=clampi(d.half,0,1)
+		last_game=clampi(int(d.get("last_game",0)),0,Games.size()-1)
+		if pad:pad.remembered="isle"+str(last_game)
 		clears=d.clears.map(func(i):return int(i))
 		while clears.size()<Games.size():clears.append(0)
 		faults=d.faults.map(func(i):return int(i))
@@ -160,9 +164,20 @@ func schedule():
 		return chosen
 	return course(book).slice(half*5,half*5+5)
 
+func advance_lesson():
+	# book/half point at the NEXT deal. Giving out a hand does not give
+	# credit for any of its characters, stars, or completed rounds.
+	if half==0:
+		half=1
+	else:
+		half=0
+		book=1 if book==LESSONS else book+1
+	store_progress()
+
 func navigate(page):
 	if page!="missions":travel.preview_next=false
 	travel.active=false
+	review=false
 	scene=page
 	overlay=""
 	silence()
@@ -176,14 +191,16 @@ func navigate(page):
 	if page=="book":ui.open_book()
 	if page=="garage":ui.open_garage()
 	if page=="missions":travel.open()
-	if page=="map" and review and faults.is_empty():review=false
 
 func play(which,replay=false,quest=false):
 	if not replay:
 		travel.active=quest
 		pack=travel.deck() if quest else schedule()
-		if not quest and (book!=0 or clears[which]>0):pack.shuffle()
 		round_book=book
+		if not quest and not review:
+			last_game=which
+			pad.remembered="isle"+str(which)
+			advance_lesson()
 	mode=which
 	scene="game"
 	overlay=""
@@ -294,12 +311,6 @@ func finish():
 			prize_tab=0
 			prize_index=i
 	if travel.active:travel.complete(earned+bonus)
-	elif not review and pack.all(func(d):return d in schedule()):
-		if half==1:
-			half=0
-			book=mini(LESSONS,book+1)
-		else:half=1
-	if review and faults.is_empty():review=false
 	store_progress()
 	sound("finish",1,-7)
 	speak("badge" if travel.active and travel.new_badge else "win",.28)
@@ -398,8 +409,23 @@ func _input(event):
 			if event.button_index==MOUSE_BUTTON_WHEEL_UP:ui.action("prev")
 			if event.button_index==MOUSE_BUTTON_WHEEL_DOWN:ui.action("next")
 	elif event is InputEventKey and event.pressed and not event.echo:
+		var k=event.keycode
+		if k>=KEY_KP_1 and k<=KEY_KP_8:k=KEY_1+k-KEY_KP_1
+		elif k==KEY_KP_ENTER:k=KEY_ENTER
+		if scene=="map" or overlay!="":
+			var arrows={KEY_LEFT:Vector2.LEFT,KEY_RIGHT:Vector2.RIGHT,KEY_UP:Vector2.UP,KEY_DOWN:Vector2.DOWN}
+			if k in arrows:
+				pad.use(-2)
+				pad.move(arrows[k])
+				return
+			if k in [KEY_ENTER,KEY_SPACE]:
+				pad.use(-2)
+				var selected=pad.focus
+				pad.pointer()
+				activate(selected)
+				return
 		pad.pointer()
-		press(event.keycode)
+		press(k)
 
 func press(k):
 	if k==KEY_F11:
@@ -413,7 +439,9 @@ func press(k):
 			if overlay=="done":activate("more")
 			elif overlay=="pause":activate("continue")
 		return
-	if scene=="map" and k>=KEY_1 and k<=KEY_7:
+	if scene=="map" and k in [KEY_ENTER,KEY_SPACE]:
+		activate(pad.remembered)
+	elif scene=="map" and k>=KEY_1 and k<=KEY_7:
 		play(k-KEY_1)
 	elif scene=="map" and k==KEY_8:navigate("missions")
 	elif scene=="missions":travel.key(k)

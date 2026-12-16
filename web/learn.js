@@ -85,7 +85,7 @@ function loadPen(cards){
     return map
   })().catch(()=>{pens=undefined;return null})
 }
-function paint(canvas,d,promise){
+function paint(canvas,d,promise,seconds=0){
   let frame,cancel=false
   canvas.hidden=true
   canvas.nextElementSibling.hidden=false
@@ -96,9 +96,10 @@ function paint(canvas,d,promise){
     canvas.hidden=false;canvas.nextElementSibling.hidden=true
     ctx.setTransform(600/256,0,0,600/256,0,0)
     ctx.lineWidth=15;ctx.lineCap='round';ctx.lineJoin='round'
-    const start=performance.now()+320
+    const start=performance.now()+(seconds?100:320)
+    const perStroke=seconds?Math.min(430,(seconds*1000-540)/paths.length):paths.length>12?310:470
     const draw=now=>{
-      const t=Math.max(0,(now-start)/(paths.length>12?310:470))
+      const t=Math.max(0,(now-start)/perStroke)
       ctx.clearRect(0,0,256,256)
       function stroke(p,f,color){
         ctx.beginPath()
@@ -110,7 +111,7 @@ function paint(canvas,d,promise){
         }
         ctx.strokeStyle=color;ctx.stroke()
       }
-      paths.forEach(p=>stroke(p,1,'#d7e5f5'))
+      paths.forEach(p=>stroke(p,1,seconds?'#a9bfdc':'#d7e5f5'))
       paths.forEach((p,i)=>{if(t>i)stroke(p,Math.min(1,(t-i)*1.23),t-i<1?'#168cfc':'#183d78')})
       if(t<paths.length)frame=requestAnimationFrame(draw)
       else{

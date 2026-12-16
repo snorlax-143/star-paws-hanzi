@@ -75,9 +75,12 @@ func map():
 		g.pill(a+Vector2(0,7),259,62,Color("031b48dc"),32)
 		g.pill(a+Vector2(0,4),256,60,col.darkened(.36),30,4,g.NIGHT)
 		g.pill(a+Vector2(0,-3),254,59,col.lightened(.1 if is_over else 0),30,4,W if is_over else col.lightened(.71))
-		g.text(g.TITLES[i] if i<7 else "星球任务",a+Vector2(-9,-4),32,W,205,0,5,col.darkened(.51))
+		g.text(g.TITLES[i] if i<7 else "星球任务",a+Vector2(0,-4),32,W,165,0,5,col.darkened(.51))
+		if not g.pad.active:
+			g.circle(a+Vector2(-101,-3),18,col.darkened(.34))
+			g.text(i+1,a+Vector2(-101,-4),23,W,30,2)
 		g.symbol_at("play",a+Vector2(101,-3),21,W)
-		if (i<7 and g.clears[i]>0) or (i==7 and marked==36):g.art("star",a+Vector2(-111,-18),44)
+		if (i<7 and g.clears[i]>0) or (i==7 and marked==36):g.art("star",a+Vector2(-119,-32),40)
 		if is_over:
 			g.twinkle(p+Vector2(123,-78),14,g.GOLD)
 			g.twinkle(p+Vector2(-116,-67),19,W)
@@ -86,7 +89,7 @@ func map():
 	if pet_jump>0:pet_p.y-=sin(PI*b)*44
 	g.art("pet"+str(g.pet),pet_p,172,164,sin(tt*2)*.035)
 	g.tap_area("buddy",Vector2(100,810),148,141)
-	var action_text=greeting[sel] if sel>=0 else "选个星球，一起出发！"
+	var action_text=greeting[sel] if sel>=0 else "选个游戏，自动换字！"
 	if pet_jump>0 and b<1:action_text="我叫"+g.PET_NAMES[g.pet]+"！"
 	g.pill(Vector2(362,811),340,61,Color("f1fbff"),30)
 	g.draw_colored_polygon(PackedVector2Array([Vector2(211,805),Vector2(172,825),Vector2(238,824)]),Color("f1fbff"))
@@ -94,7 +97,7 @@ func map():
 	var line="  ".join(PackedStringArray(g.schedule().map(func(d):return d.hanzi)))
 	var q=Vector2(874,806)
 	g.pill(q,599,67,Color("09225cd9"),31,2,Color("62affd"))
-	g.text("再练一练" if g.review else g.book_name(g.book),q+Vector2(-210,-1),24,g.SKY,146)
+	g.text("这次学",q+Vector2(-210,-1),26,g.SKY,146)
 	g.seg(q+Vector2(-122,-17),q+Vector2(-122,17),Color("65b9e8"),2)
 	g.text(line,q+Vector2(58,0),36,W,342,1)
 	g.symbol_at("next",q+Vector2(262,0),20,g.SKY)
@@ -253,7 +256,7 @@ func modal():
 			g.text("游戏设置",Vector2(800,180),43,g.GOLD)
 			g.button("close",Vector2(1137,181),"",63,61,RED,28,"x")
 			for i in 4:
-				var label=["背景音乐","游戏音效","语音领读","减少晃动"][i]
+				var label=["背景音乐","游戏音效","qinqin 领读","减少晃动"][i]
 				var opt=["music","sound","voice","calm"][i]
 				var yes=g.opts[opt]
 				var p=Vector2(621+352*(i%2),284+int(i/2.0)*99)
@@ -319,10 +322,11 @@ func result():
 	var note=g.bonus_item if g.bonus_item!="" else ("这次有 %d 个字可以再练一练"%g.active_faults.size() if g.active_faults else "五个字全部找到了！")
 	if g.travel.active:note=g.travel.result_note()+"   "+g.bonus_item
 	g.text(note,Vector2(800,589),31,g.GOLD,911)
-	g.button("home",Vector2(437,694),"回地图",216,78,BLUE,29,"back")
-	g.button("retry",Vector2(683,694),"再玩一次",215,78,DIM,29)
-	g.button("garage",Vector2(927,694),"看奖励",215,78,LILAC,29)
-	g.button("more",Vector2(1174,694),("下一关" if g.travel.leg<2 else "星球任务") if g.travel.active else "下一局",226,78,TEAL,30,"play")
+	g.button("home",Vector2(414,695),"回地图",192,68,BLUE,27,"back")
+	g.button("retry",Vector2(627,695),"重玩本关" if g.travel.active else "重练这组",188,68,DIM,27)
+	g.button("garage",Vector2(840,695),"看奖励",188,68,LILAC,27)
+	var next_label=("下一关" if g.travel.leg<2 else "星球任务") if g.travel.active else "换字再玩"
+	g.button("more",Vector2(1138,694),next_label,308,94,TEAL,39,"play")
 
 func key(k):
 	if k==KEY_LEFT:action("prev")
@@ -394,7 +398,9 @@ func action(id):
 				g.navigate("map")
 			"more":
 				if g.travel.active:g.travel.advance()
-				else:g.play(g.mode)
+				else:
+					g.review=false
+					g.play(g.mode)
 			"retry":g.play(g.mode,true)
 			"pets","cars":
 				tab=0 if id=="pets" else 1

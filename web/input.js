@@ -1,5 +1,8 @@
 const {vec,Input,PadButton,PadAxis}=require('./engine')
 const stage=document.querySelector('#stage')
+// A printed number on the keypad always selects that tile in the game,
+// even if Num Lock happens to be off. Leave text input to the browser.
+const gameKey=e=>/^Numpad[1-8]$/.test(e.code)?e.code.charCodeAt(6):e.keyCode
 function size(){
   const w=window.innerWidth,h=window.innerHeight
   const portrait=h>w&&stage.classList.contains('learning')
@@ -52,10 +55,11 @@ function bindInputs(g,board){
     unlock()
     if(g.teacher.active)return g.teacher.key(e)
     if(g.loading)return
-    const k=e.keyCode
-    if(e.key==='/'&&!g.overlay&&['book','map'].includes(g.scene)){
+    const k=gameKey(e)
+    const typing=g.scene==='map'&&/^[a-zü]$/i.test(e.key)
+    if(!g.overlay&&(typing||e.key==='/'&&['book','map'].includes(g.scene))){
       e.preventDefault()
-      if(!e.repeat)g.teacher.search()
+      if(!e.repeat)g.teacher.search(typing?e.key:'')
       return
     }
     if(![13,16,27,32,37,38,39,40,65,68,80,82,83,87,88,122].includes(k)&&!(k>=49&&k<=56))return
@@ -65,17 +69,21 @@ function bindInputs(g,board){
     const direction=k>=37&&k<=40
     const enter=k===13||k===32
     const menu=!g.overlay&&g.scene==='map'||g.overlay!==''
-    if(menu&&(direction||enter)){
+    if(menu&&direction){
       pad.use(-2)
-      if(direction)pad.move([vec(-1,0),vec(0,-1),vec(1,0),vec(0,1)][k-37])
-      else pad.press(0)
+      pad.move([vec(-1,0),vec(0,-1),vec(1,0),vec(0,1)][k-37])
+    }else if(menu&&enter){
+      pad.use(-2)
+      const target=pad.focus
+      pad.pointer()
+      g.activate(target)
     }else{
       pad.pointer()
       g.press(k)
     }
     g.draw()
   })
-  window.addEventListener('keyup',e=>Input.keys.delete(e.keyCode))
+  window.addEventListener('keyup',e=>Input.keys.delete(gameKey(e)))
   window.addEventListener('blur',()=>{
     pad.has_focus=false;pad.clear_motion()
     Input.keys.clear()
@@ -94,7 +102,10 @@ function bindInputs(g,board){
     Input.controllers=pads.map(p=>p.index)
     for(const id of controllers.keys())if(!Input.controllers.includes(id)){
       controllers.delete(id)
-      if(g.teacher.active)pad.pointer()
+      if(g.teacher.active&&id===pad.device){
+        if(pad.active)g.teacher.hold()
+        pad.pointer()
+      }
       pad.connection(id,false)
     }
     for(const p of pads){

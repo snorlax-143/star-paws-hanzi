@@ -1,47 +1,65 @@
-// Keep the original Vorbis packets, including their stream IDs and checksums.
-// Reuse only the identical codec setup section. The decoder gets the exact
-// bytes that the desktop game reads from speech.bank.
+// Full, independently decodable Ogg Opus streams from the qinqin masters.
+// Course groups let the browser fetch just the recording(s) it needs.
 const fs=require('node:fs')
-module.exports=function packAudio(out){
-  const speech=JSON.parse(fs.readFileSync('../game/data/speech.json','utf8'))
-  const bank=fs.readFileSync('../game/data/speech.bank')
-  const files={}, index={}, seen=new Map()
+const {createHash}=require('node:crypto')
+const digest=b=>createHash('sha256').update(b).digest('hex')
+const lines=require('../game-source/tools/narration.cjs')
+const cards=require('../game/data/cards.json')
+const first=new Set(cards.filter(d=>'车狗猫山水火星小大飞'.includes(d.hanzi)).map(d=>d.rank))
+
+function unpack(){
+  const bank=fs.readFileSync('qinqin.bank')
+  let pos=bank.indexOf(10)
+  const {sha256,lengths}=JSON.parse(bank.subarray(0,pos++))
+  if(digest(JSON.stringify(lines))!==sha256)throw Error('The qinqin bank needs updating for the current transcript')
+  const clips=new Map()
+  for(const line of new Set(Object.values(lines))){
+    const size=lengths[clips.size]
+    const bytes=bank.subarray(pos,pos+size)
+    if(bytes.length!==size||bytes.toString('ascii',28,36)!=='OpusHead')throw Error('Invalid voice clip for '+line)
+    clips.set(line,bytes)
+    pos+=size
+  }
+  if(pos!==bank.length||clips.size!==lengths.length)throw Error('Invalid bank length')
+  return {version:digest(bank).slice(0,12),clips}
+}
+function group(id){
+  if(/^h\d+$/.test(id))return 'hints'
+  if(/^[ms]?\d+$/.test(id)){
+    const rank=Number(id.replace(/^[ms]/,''))
+    return first.has(rank)?'first':Math.floor((rank-1)/10)
+  }
+  if(id.startsWith('q'))return 'quest'
+  return /^v\d/.test(id)?'garage':'guide'
+}
+function packAudio(out){
+  const {version,clips}=unpack()
+  const files={},index={},seen=new Map(),groups=new Map()
   function pack(name,bytes){
     out('sound/'+name,bytes)
     files[name]=bytes.toString('base64')
   }
-  const meta=bank.subarray(125,3446)
-  const effects=[meta]
-  let offset=meta.length
+  function append(id,file,bytes){
+    if(!groups.has(file))groups.set(file,{length:0,chunks:[]})
+    const g=groups.get(file)
+    index[id]=[file,g.length,bytes.length]
+    g.chunks.push(bytes)
+    g.length+=bytes.length
+  }
   for(const name of fs.readdirSync('../game/sounds').sort()){
     if(!/\.(ogg|wav)$/.test(name))continue
     const bytes=fs.readFileSync('../game/sounds/'+name)
     if(name.endsWith('.ogg'))pack(name,bytes)
-    else {
-      index['fx/'+name.slice(0,-4)]=['effects.bin',offset,bytes.length]
-      effects.push(bytes);offset+=bytes.length
-    }
+    else append('fx/'+name.slice(0,-4),'effects.bin',bytes)
   }
-  pack('effects.bin',Buffer.concat(effects))
-  const groups=new Map()
-  const intro='车狗猫山水火星小大飞'
-  const first=new Set(JSON.parse(fs.readFileSync('../game/data/cards.json','utf8')).filter(d=>intro.includes(d.hanzi)).map(d=>d.rank))
-  for(const [id,[pos,len]] of Object.entries(speech)){
-    if(seen.has(pos)){index[id]=seen.get(pos);continue}
-    const bytes=bank.subarray(pos,pos+len)
-    if(!bytes.subarray(125,3446).equals(meta))throw Error('Unexpected codec header for '+id)
-    const n=/^s?\d+$/.test(id)?Number(id.replace(/^s/,'')):NaN
-    const kind=Number.isFinite(n)?(first.has(n)?'first':Math.floor((n-1)/10)):id[0]==='q'?'quest':/^v\d/.test(id)?'garage':'guide'
-    const file='v'+kind+'.bin'
-    if(!groups.has(file))groups.set(file,{length:0,chunks:[]})
-    const group=groups.get(file)
-    const entry=[file,group.length,len-meta.length]
-    group.chunks.push(bytes.subarray(0,125),bytes.subarray(3446))
-    group.length+=entry[2]
-    index[id]=entry
-    seen.set(pos,entry)
+  for(const [id,line] of Object.entries(lines)){
+    if(seen.has(line)){index[id]=seen.get(line);continue}
+    append(id,'v'+group(id)+'.bin',clips.get(line))
+    seen.set(line,index[id])
   }
-  for(const [name,group] of groups)pack(name,Buffer.concat(group.chunks))
-  console.log(Object.keys(speech).length,'voice cues,',seen.size,'unique clips')
-  return {index,files}
+  for(const [name,g] of groups)pack(name,Buffer.concat(g.chunks))
+  console.log('qinqin',version,Object.keys(lines).length,'cues,',seen.size,'unique clips')
+  return {index,files,version}
 }
+module.exports=packAudio
+module.exports.unpack=unpack

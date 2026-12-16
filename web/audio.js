@@ -1,4 +1,4 @@
-// Music, effects and narration all use the original game recordings.
+// All speech, including explanations and writing tips, is recorded locally.
 const gain=db=>10**(db/20)
 class AudioBank {
   files=new Map()
@@ -8,7 +8,7 @@ class AudioBank {
   async bytes(name){
     if(!this.files.has(name)){
       const p=AUDIO?Promise.resolve(Uint8Array.from(atob(AUDIO[name]),c=>c.charCodeAt(0))):
-        fetch('sound/'+name).then(r=>{if(!r.ok)throw Error(name);return r.arrayBuffer()}).then(b=>new Uint8Array(b))
+        fetch('sound/'+name+'?v='+VOICE_VERSION).then(r=>{if(!r.ok)throw Error(name);return r.arrayBuffer()}).then(b=>new Uint8Array(b))
       this.files.set(name,p)
       p.catch(()=>this.files.delete(name))
     }
@@ -17,13 +17,7 @@ class AudioBank {
   async encoded(id){
     if(id.endsWith('.ogg'))return (await this.bytes(id)).slice().buffer
     const [file,start,size]=RECORDINGS[id]
-    const [source,fx]=await Promise.all([this.bytes(file),this.bytes('effects.bin')])
-    if(file==='effects.bin')return source.slice(start,start+size).buffer
-    const data=new Uint8Array(size+3321)
-    data.set(source.subarray(start,start+125))
-    data.set(fx.subarray(0,3321),125)
-    data.set(source.subarray(start+125,start+size),3446)
-    return data.buffer
+    return (await this.bytes(file)).slice(start,start+size).buffer
   }
   async clip(id){
     if(!this.clips.has(id)){
@@ -90,30 +84,19 @@ class AudioBank {
     this.pending=null
     this.voice?.stop()
     this.voice=null
-    if(this.tts){speechSynthesis.cancel();this.tts=null}
     if(this.ctx)this.musicGain.gain.setTargetAtTime(gain(-15),this.ctx.currentTime,.08)
   }
   queue(items,delay=0){
     this.stop()
-    this.pending=items
+    if(!this.ctx)return
+    this.pending=items.slice()
     const token=this.epoch
     const next=async()=>{
       if(token!==this.epoch)return
-      const item=items.shift()
+      const item=this.pending.shift()
       if(!item){this.stop();return}
       const more=()=>{
         if(token===this.epoch)this.timer=setTimeout(next,160)
-      }
-      if(typeof item==='object'){
-        if(!window.speechSynthesis||!window.SpeechSynthesisUtterance)return more()
-        const voice=speechSynthesis.getVoices().find(v=>v.localService&&/^zh[-_]CN/i.test(v.lang))
-        if(!voice)return more()
-        const utterance=new SpeechSynthesisUtterance(item.text)
-        utterance.lang='zh-CN';utterance.voice=voice;utterance.rate=.9
-        this.tts=utterance
-        utterance.onend=utterance.onerror=more
-        speechSynthesis.speak(utterance)
-        return
       }
       try{
         const data=await this.clip(String(item))
@@ -121,9 +104,12 @@ class AudioBank {
         this.musicGain.gain.setTargetAtTime(gain(-23),this.ctx.currentTime,.08)
         this.voice=this.source(data,1,-1.5)
         this.voice.onended=more
-      }catch{more()}
+      }catch{
+        if(token===this.epoch)this.unavailable?.(item)
+        more()
+      }
     }
-    if(this.ctx)this.timer=setTimeout(next,delay*1000)
+    this.timer=setTimeout(next,delay*1000)
   }
 }
 module.exports=AudioBank

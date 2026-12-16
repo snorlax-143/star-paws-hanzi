@@ -32,7 +32,14 @@ func start():
 
 func place(i):return Vector2(527+(i%5)*226,307+int(i/5.0)*316)
 
+func number_row():
+	return 1 if flipped.size()==1 and flipped[0]<5 else 0
+
 func key(k):
+	if k>=KEY_1 and k<=KEY_5:
+		sel=number_row()*5+(k-KEY_1)
+		click(str(sel))
+		return
 	if k==KEY_SPACE:
 		click("peek")
 		return
@@ -175,6 +182,9 @@ func paint():
 			if i<5:g.symbol_at("paw",loc,79*amount,Color("dffff8"))
 			else:g.text("字",loc,83,Color.WHITE,125*amount,1)
 			for offs in [Vector2(-54,-82),Vector2(54,82)]:g.twinkle(loc+offs,11,Color("ffffff9d"))
+		if not g.pad.active and int(i/5.0)==number_row() and settle<=0:
+			g.circle(loc+Vector2(-76,-108),17,g.NIGHT)
+			g.text(i%5+1,loc+Vector2(-76,-108),21,g.WHITE,28,2)
 	if joy>0 and feed<=0:
 		g.art("heart",Vector2(289,350+joy*92),64*minf(joy*4,1))
 	if feed>0:
@@ -182,6 +192,6 @@ func paint():
 		var at=snack.lerp(q,f)+Vector2.UP*203*sin(PI*f)
 		g.art("snack",at,124-38*f,116,f*TAU)
 	g.button("game_peek",Vector2(201,808),"再看一眼",263,70,Color("169e88"),30)
-	g.ui.footnote("找出五对好朋友      ·      空格可以偷看",966,841,633)
+	g.ui.footnote("点卡片或按 1 到 5 翻牌   ·   空格偷看",966,841,633)
 
 
