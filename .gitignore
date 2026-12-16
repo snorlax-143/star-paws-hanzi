@@ -18,8 +18,6 @@ __pycache__/
 /source/g1-*
 /source/walle-*
 /tools/reference.py
-/tools/check.py
-/tools/package.py
 /game/.godot/
 /game/credentials.cfg
 /game/export_credentials.cfg

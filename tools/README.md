@@ -11,6 +11,8 @@ python -m pip install --target .cache/packages -r tools/requirements.txt
 $env:PYTHONPATH = ".cache/packages"
 python tools/build.py
 python tools/render.py
+python tools/check.py
+python tools/package.py
 python game-source/tools/prepare.py --voice
 ```
 
@@ -18,7 +20,7 @@ python game-source/tools/prepare.py --voice
 - `words.txt` 关联 Fluent 图标，资源表保存在 `fluent-map.json`。`scenes.txt` 一行对应一张原始图页，按行优先排列。共用图的词在 `word-links.txt` 指向另一词条。
 - `contexts.txt` 记录需结合语境的例句，`examples.txt` 记录其他例句。`tones.txt` 按每字一个音节修订读音，`vehicles.txt` 记录车辆特征和用途。
 - 语音生成依赖本机 Windows 的 Microsoft Huihui 语音以及 pywin32、numpy 和 soundfile，详情见 [工程说明](../game-source/README.md)。
-- 如果增减条目，检查脚本里当前版本的数量、课次和分组断言也需要随之更新。角色参考图鉴由本地另行保存，游戏构建不需要它。
+- 如果增减条目，检查脚本里当前版本的数量、课次和分组断言也需要随之更新。运行 `package.py` 可将独立的图鉴和数据表打包到 `hanzi-materials.zip`。角色参考图鉴由本地另行保存，只有在本地资料齐备时才会额外校验和打包。
 
 ## 可选的图片和交互检查
 
