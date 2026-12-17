@@ -1,0 +1,128 @@
+/* The road fills the screen. Keep fingers, subtitles and the route meter
+   outside the car's lane, even when the car jumps. */
+#app.rescue,#app.parade{display:block;padding:0;isolation:isolate;touch-action:none}
+.runScene,.rideSoftware{position:absolute;inset:0;width:100%;height:100%;overflow:hidden;cursor:pointer}
+.runScene:after{content:"";position:absolute;inset:0;background:linear-gradient(#1a368034,transparent 19%,transparent 74%,#09183e55);pointer-events:none}
+.rideHUD,.rideControls,.rideName,.rideMap,.ridePrizes,.ridePrizes>div,.ridePaws,.rideBanner,.rideActions,.haul,.rideCounter,.postPair,.rideDone,.rideRound{display:flex;justify-content:center;align-items:center}
+.rideHUD{position:absolute;inset:28px 35px auto;gap:17px;justify-content:space-between;pointer-events:none;color:#fff}
+.rideHUD svg,.rideCounter svg,.ridePost svg,.rideDialog svg,.rideDone svg{display:block;width:100%;height:100%;overflow:visible}
+.rideRound,.rideName,.ridePrizes>div,.rideCounter{background:#102f63da;border:4px solid #f3fcff;box-shadow:0 6px #16498978,0 9px 12px #07124d33}
+.rideRound{height:79px;width:79px;border-radius:50%;flex:none;pointer-events:auto;padding:16px;color:white}
+.rideRound.call{padding:13px;background:#127abedb}
+.rideRound .speaker{margin:0}
+.rideName{padding:4px 28px 6px;min-width:244px;height:72px;border-radius:45px;font-size:36px;letter-spacing:2px}
+.rideMap{position:absolute;width:527px;left:50%;transform:translateX(-50%)}
+.meter{width:420px;height:23px;border-radius:25px;background:#133464b8;border:4px solid #fff;position:relative;box-shadow:0 4px 1px #06205952}
+.meter:before{content:"";background:radial-gradient(circle,#fff9 3px,transparent 3.8px) 0 center/41px 100% repeat-x;position:absolute;inset:0}
+.meter i{display:block;height:100%;width:var(--progress,0%);background:linear-gradient(#b2ff43,#63de64);border-radius:20px}
+.meter b{position:absolute;width:68px;height:68px;top:50%;left:var(--progress,0%);transform:translate(-50%,-57%);filter:drop-shadow(0 3px white) drop-shadow(0 4px 4px #24365366)}
+.rideMap strong{width:83px;height:83px;border-radius:50%;background:#fff6de;box-shadow:0 6px #1029585e;border:4px solid white;position:relative}
+.ridePrizes{margin-left:auto;gap:17px}
+.ridePrizes>div{gap:8px;height:72px;min-width:145px;padding:3px 22px;border-radius:40px;font-size:35px;font-variant-numeric:tabular-nums}
+.ridePrizes svg{height:49px;width:49px}
+.ridePaws{gap:11px}
+.ridePaws span{height:46px;width:46px;color:#a7c0e0;opacity:.54}
+.ridePaws .won{color:#ffdc4e;opacity:1;filter:drop-shadow(0 4px #ec7722);animation:rideWin .47s ease-out}
+@keyframes rideWin{0%{transform:scale(.68) rotate(-15deg)}62%{transform:scale(1.31) rotate(12deg)}}
+.rideWords{position:absolute;bottom:206px;left:50%;transform:translateX(-50%);text-align:center;font-size:32px;padding:6px 30px 9px;line-height:1.3;white-space:nowrap;text-shadow:0 2px 3px #071934;color:white;pointer-events:none;background:#112c5ac7;border:3px solid #dcf9ff;border-radius:44px;box-shadow:0 4px #07194548}
+.rideControls{position:absolute;bottom:38px;left:0;right:0;gap:48px;pointer-events:none}
+.power{--hi:#20e2cc;--lo:#06a4a1;--edge:#00606b;--shade:#005f74;display:flex;align-items:center;justify-content:center;height:151px;width:301px;color:white;letter-spacing:0;gap:24px;padding:0 24px 7px;line-height:1;font-size:105px;border-radius:62px;border:7px solid #fffcf0;box-shadow:inset 0 9px 0 #ffffff39,inset 0 -9px #00000010,0 12px 0 var(--edge),0 20px 0 #08183d42,0 24px 26px #12142b44;text-shadow:0 6px var(--shade);background:linear-gradient(167deg,var(--hi),var(--lo) 82%);transition:scale .09s,filter .09s,translate .09s;pointer-events:auto;touch-action:none}
+.power b{-webkit-text-stroke:2px currentColor}
+.power:before{content:"";position:absolute;top:10px;left:30px;width:44px;height:9px;border-radius:50%;transform:rotate(-13deg);background:#fff6}
+.power kbd{border:3px solid #ffffffcb;padding:5px 9px 7px;min-width:54px;line-height:1.06;letter-spacing:0;font-size:30px;text-shadow:none;border-radius:18px;box-shadow:0 4px #fff6;color:white;font-family:inherit;background:#0c1f4747}
+.power.p0-1,.power.p2-1{--hi:#ff9e45;--lo:#ff503a;--edge:#b93716;--shade:#be3724}
+.p1-0,.p2-0,.p3-1{--hi:#52ccff;--lo:#197def;--edge:#1f42a3;--shade:#1755c3}
+.p1-1,.p4-0{--hi:#be87ff;--lo:#7850f2;--edge:#482b9c;--shade:#562ab4}
+.p3-0{--hi:#ffcd42;--lo:#ed8a16;--edge:#9a4a13;--shade:#bd5716}
+.p4-1{--hi:#ff87be;--lo:#f5396c;--edge:#b61d59;--shade:#b71e4d}
+.power:first-child{flex-direction:row-reverse}
+.power.leap{--hi:#fff57d;--lo:#ffbb21;--edge:#c6721e;--shade:#fff299;gap:7px;width:205px;height:126px;border-radius:62px;font-size:68px;color:#633318;text-shadow:0 4px #fff2a2;padding:0 13px 4px}
+.leap kbd{font-size:23px;border-color:#fff8cd;background:#b86a12;box-shadow:0 4px #ce831e}
+.power.engaged{border-color:#fffdb1}
+.power.engaged:after{content:"";position:absolute;inset:-14px;border:5px solid #ffec4d;border-radius:70px;box-shadow:0 0 22px #ffe65f88;pointer-events:none}
+.power.pressed,.power:active:enabled{translate:0 8px;scale:.94;filter:brightness(1.11)}
+.usesPad .rKey,#app:not(.usesPad) .rPad{display:none}
+.power.suggest b,.warming .power:not(.leap) b{animation:nudgeKey 1.41s infinite}
+.warming .power:last-child b{animation-delay:.36s}
+.power.suggest{filter:drop-shadow(0 0 18px #ffe843)}
+.rideControls:has(.suggest) .engaged:after{display:none}
+.power.suggest:after{content:"";position:absolute;inset:-17px;border-radius:77px;border:7px dashed #ffe64b}
+@keyframes nudgeKey{0%,48%,100%{translate:0 0}15%{translate:0 -10px;rotate:-3deg}33%{translate:0 -4px;rotate:2deg}}
+.rideCover{position:absolute;inset:0;display:grid;place-items:center;background:#051d50a3;backdrop-filter:blur(6px)}
+.rideDialog{width:680px;display:grid;gap:31px;padding:27px 47px 49px;border-radius:60px;background:linear-gradient(155deg,#fff,#d7f4ff);color:#1a437c;box-shadow:0 13px #538ad6,0 23px 45px #0c15456e;border:7px solid #b7f0ff}
+.rideDialog button{color:white;height:93px;font-size:36px}
+.rideBanner{font-size:49px;gap:27px}
+.rideBanner svg{width:130px;height:130px}
+.pauseStudy,.pauseOptions{display:flex;gap:21px}
+.pauseOptions button,.pauseStudy button{flex:1;padding:5px}
+.pauseOptions button{font-size:31px;height:76px}
+.rideDialog .chosen,.rideActions .chosen,.ridePost.chosen{outline:7px solid #ffe240;outline-offset:5px}
+.rideCover.celebrate{background:linear-gradient(#152f6c7a,transparent 33%,transparent 63%,#14275280);backdrop-filter:none}
+.rideDone{width:100%;height:100%;position:relative;flex-direction:column;justify-content:flex-start}
+.shout{margin-top:39px;font-size:81px;color:white;-webkit-text-stroke:13px #1b4374;paint-order:stroke fill;text-shadow:0 9px #2560a2,0 15px 15px #121d5b74;animation:rideWin .5s}
+.haul{position:absolute;gap:28px;bottom:151px;background:#132d65e8;padding:8px 25px;border-radius:45px;border:4px solid #f6f8ff;box-shadow:0 5px #0823525e;font-size:36px}
+.haul>span{display:flex;gap:10px;align-items:center}
+.haul>span svg{width:50px;height:50px}
+.rideActions{gap:45px;position:absolute;bottom:38px}
+.rideActions button{height:81px;font-size:32px;width:246px;display:flex;align-items:center;justify-content:center;gap:12px}
+.rideActions .orange{font-size:38px;width:331px;height:93px}
+.rideActions svg{width:41px;height:41px}
+#app.station{padding:34px 64px 20px}
+.station header{height:94px}
+.rideCounter{padding:7px 26px;gap:11px;border-radius:58px;font-size:32px}
+.rideCounter svg{width:45px;height:45px;color:#ffdb39}
+.rideTiles{display:grid;grid-template-columns:repeat(3,1fr);gap:39px 48px;width:100%;padding:0 22px}
+.ridePost{--sky:#3cb5ff;--sky2:#82dffd;--deep:#1087c5;position:relative;display:grid;height:283px;padding:0;border:7px solid white;border-radius:43px;background:linear-gradient(155deg,var(--sky),var(--sky2));box-shadow:inset 0 -8px #061a5038,0 10px var(--deep),0 15px 13px #03174087}
+.ridePost:before{content:"";border-radius:35px;position:absolute;inset:0;background:radial-gradient(ellipse at 36% 52%,#fff5 0 19%,transparent 19.5% 25%,#fff3 25.5% 32%,transparent 32.5%)}
+.post1{--sky:#156bd7;--sky2:#33e4f1;--deep:#0968a9}
+.post2{--sky:#ff8f56;--sky2:#ffc959;--deep:#ec6b41}
+.post3{--sky:#976bdf;--sky2:#ff9ccd;--deep:#844cbe}
+.post4{--sky:#2c3090;--sky2:#8669f8;--deep:#4f37ad}
+.post5{--sky:#142b77;--sky2:#14b6c8;--deep:#0f5aaa}
+.postNumber,.ridePost em{position:absolute;left:18px;top:17px;background:#12366094;color:#fff;border-radius:50%;width:48px;height:48px;line-height:48px;font-size:30px}
+.ridePost em{left:auto;right:16px;font-style:normal;padding:0 13px;width:auto;min-width:52px;background:#006c59;border-radius:25px;font-size:25px}
+.postFace{position:absolute;width:194px;height:194px;top:0;left:52px;filter:drop-shadow(0 6px #35206037)}
+.postPair{position:absolute;right:27px;top:81px;gap:12px}
+.postPair b{background:#fffae8;box-shadow:0 6px #11294d50;text-shadow:none;border-radius:18px;display:grid;place-items:center;color:#14366e;font-size:54px;width:71px;height:80px}
+.postTitle{position:absolute;display:flex;align-items:center;justify-content:space-between;gap:10px;bottom:0;left:0;right:0;border-radius:0 0 34px 34px;background:#fff;padding:14px 25px 9px;color:#123776;text-shadow:none;font-size:33px}
+.postTitle .ridePaws{gap:5px}
+.postTitle .ridePaws span{width:38px;height:38px}
+.ridePost:hover .postFace,.ridePost.chosen .postFace{animation:meetPal 2.1s ease-in-out infinite}
+@keyframes meetPal{0%,100%{transform:translateY(1px) rotate(-3deg)}50%{transform:translateY(-12px) rotate(4deg)}}
+@media(pointer:coarse){
+  #app:not(.usesPad) .rideControls kbd,#app.station:not(.usesPad) footer{visibility:hidden;position:absolute}
+  .power,.power.leap{gap:4px}
+}
+.bandBar{position:absolute;top:37px;left:43px;right:43px;display:flex;justify-content:space-between;align-items:center}
+.bandBar h1{font-size:53px;text-shadow:0 6px #352683}
+.parade .rideWords{bottom:211px}
+.portrait .station header:has(.orange){height:193px;display:grid;grid-template-columns:auto 1fr auto}
+.portrait .station header .orange{grid-row:2;grid-column:1/4;justify-self:center}
+.portrait .parade .rideWords{bottom:355px}
+.quietRide *{animation:none!important;transition:none!important}
+.portrait #app.rescue,.portrait #app.parade{padding:0;background-color:#114584}
+.portrait .runScene{top:245px;bottom:481px;height:auto;border-top:5px solid #a7e5ff;border-bottom:5px solid #a7e5ff;border-radius:34px;box-shadow:0 16px 41px #06133e70}
+.portrait .rideHUD{top:38px;left:27px;right:27px;gap:13px}
+.portrait .rideName{min-width:0;padding:0 19px;font-size:34px}
+.portrait .rideMap{top:94px;width:721px}
+.portrait .meter{width:593px}
+.portrait .ridePrizes{gap:11px}
+.portrait .ridePrizes>div{min-width:119px;padding:0 11px;gap:4px}
+.portrait .rideControls{bottom:108px;gap:35px}
+.portrait .power{width:269px;height:208px;gap:12px;padding:0 6px;font-size:124px}
+.portrait .power.leap{width:195px;height:166px;font-size:83px}
+.portrait .rideWords{bottom:361px;font-size:38px;width:max-content;max-width:860px;white-space:normal}
+.portrait .shout{margin-top:169px}
+.portrait .haul{bottom:301px}
+.portrait .rideActions{bottom:128px;gap:31px}
+.portrait .rideActions button{width:218px}
+.portrait .rideActions .orange{width:298px}
+.portrait #app.station{padding:58px 28px 98px}
+.portrait .station header{gap:20px;justify-content:center}
+.portrait .station header h1{font-size:41px}
+.portrait .rideCounter{font-size:25px}
+.portrait .rideTiles{grid-template-columns:repeat(2,1fr);gap:47px 33px;padding:0 13px}
+.portrait .postFace{left:21px}
+.portrait .postPair{right:18px}
+.portrait .postTitle{font-size:32px;padding-left:19px;padding-right:19px}
+.portrait .postTitle .ridePaws span{width:34px;height:34px}

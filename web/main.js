@@ -27,14 +27,26 @@ class WebMenus extends Menus {
   }
   map_tip(text){
     const g=this.g
-    g.button('theater',vec(361,806),'字词剧场',340,74,color('e14953'),35)
+    g.button('rescue',vec(360,806),'汉字变形车',334,76,color('ff7826'),34)
+    g.button('theater',vec(689,806),'字词剧场',272,74,color('e14953'),32)
     if(!g.pad.active){
-      g.circle(vec(233,805),22,color('a52945'))
-      g.text('9',vec(233,804),26,g.WHITE,32,2)
+      for(const [n,x,c] of [['0',236,'b84a13'],['9',592,'a52945']]){
+        g.circle(vec(x,805),21,color(c))
+        g.text(n,vec(x,804),25,g.WHITE,32,2)
+      }
     }
-    g.symbol_at('play',vec(485,805),24,g.WHITE)
+    g.symbol_at('play',vec(486,805),24,g.WHITE)
+    g.symbol_at('play',vec(787,805),22,g.WHITE)
     if(!g.pad.active&&(this.greeting.includes(text)||text.startsWith('我叫')))
       g.text(text,vec(359,871),22,g.WHITE,344,0,5)
+  }
+  map_lesson(line){
+    const g=this.g
+    g.pill(vec(1016,806),337,67,color('09225cd9'),31,2,color('62affd'))
+    g.text('这次学',vec(908,805),23,g.SKY,87)
+    g.text(line.replace(/ +/g,' '),vec(1058,806),31,g.WHITE,198,1)
+    g.symbol_at('next',vec(1161,806),17,g.SKY)
+    g.tap_area('lesson',vec(1016,806),337,67)
   }
   hud(){
     reward(this.g,vec)
@@ -63,7 +75,7 @@ class WebPad extends Controller {
     else if(g.overlay==='pause')rows.push(['studyAgain'])
     else if(!g.overlay&&g.scene==='map'){
       rows[0].unshift('lookup')
-      rows[3].splice(1,0,'theater')
+      rows[3].splice(1,0,'rescue','theater')
     }
     else if(!g.overlay&&g.scene==='book'){
       rows[0].push('lookup')
@@ -130,6 +142,7 @@ class Game extends Rules {
   }
   activate(id){
     if(id==='animate')return this.teacher.teach([this.ui.rows()[this.ui.focus]],'book')
+    if(id==='rescue')return this.teacher.rescue.open()
     if(id==='theater')return this.teacher.theater.open()
     if(id==='lookup')return this.teacher.search()
     if(id==='options')return this.teacher.options()
@@ -228,6 +241,11 @@ async function boot(){
   g.draw()
   const theater=/^#theater(?:\/([1-6]))?$/.exec(location.hash)
   if(theater)g.teacher.theater.open(theater[1]?Number(theater[1])-1:undefined)
+  const rescue=/^#rescue(?:\/([1-6]))?$/.exec(location.hash)
+  if(rescue){
+    if(rescue[1])g.teacher.rescue.open(Number(rescue[1])-1,false)
+    else g.teacher.rescue.station()
+  }
   let prev=performance.now()
   const frame=now=>{
     const dt=Math.max(0,(now-prev)/1000)

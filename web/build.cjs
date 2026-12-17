@@ -82,7 +82,7 @@ async function build() {
   }else await artwork()
   if(process.argv.includes('--art'))return
   const {index,files,version}=require('./pack-audio.cjs')(out)
-  const css = esbuild.transformSync(read('style.css'),{loader:'css',minify:true}).code
+  const css = esbuild.transformSync(read('style.css')+'\n'+read('rescue/style.css'),{loader:'css',minify:true}).code
   const classes=execFileSync(process.env.PYTHON||'python',['compile.py'],{encoding:'utf8'})
   const engine=read('engine.js').replace('// GDSCRIPT_CLASSES',()=>classes)
   const output = await esbuild.build({absWorkingDir:__dirname,entryPoints:['main.js'],bundle:true,charset:'utf8',minify:true,target:'es2020',write:false,

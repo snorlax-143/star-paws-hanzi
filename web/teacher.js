@@ -5,6 +5,7 @@ const {$,btn,wordPic,speaker,term}=require('./ui')
 const {items}=require('./stories')
 const Film=require('./film')
 const Theater=require('./theater')
+const Rescue=require('./rescue')
 const app=$('#app'),stage=$('#stage')
 class Teacher {
   active=''
@@ -12,6 +13,7 @@ class Teacher {
     this.g=g
     this.film=new Film(g)
     this.theater=new Theater(this)
+    this.rescue=new Rescue(this)
     app.addEventListener('click',e=>{
       const el=e.target.closest('button[data-do]')
       if(el){
@@ -50,6 +52,7 @@ class Teacher {
     this.active=view
     if(view!=='finder')this.composing=false
     stage.classList.add('learning')
+    $('#game').inert=true
     app.hidden=false
     app.className=view
     app.style.backgroundImage=`linear-gradient(#02174455,#02174499),url("${ASSET.orbit}")`
@@ -57,6 +60,7 @@ class Teacher {
     size()
   }
   close(){
+    if(this.rescue.active||this.origin==='rescue')this.rescue.leave()
     this.film.stop()
     this.stopPen?.()
     this.g.silence()
@@ -65,6 +69,7 @@ class Teacher {
     this.auto=false
     this.g.pad.context=''
     stage.classList.remove('learning')
+    $('#game').inert=false
     size()
   }
   search(initial=''){
@@ -114,6 +119,7 @@ class Teacher {
   }
   tick(dt){
     if(!this.g.pad.has_focus||document.hidden)return
+    if(this.rescue.active)return this.rescue.tick(dt)
     this.film.tick(dt)
     if(this.active!=='lesson')return this.theater.tick(dt)
     this.elapsed+=dt
@@ -133,6 +139,7 @@ class Teacher {
     }
   }
   hold(){
+    if(this.rescue.active)return this.rescue.hold()
     if(!this.auto)return
     this.auto=false
     const toggle=$('[data-do=auto]')
@@ -158,7 +165,7 @@ class Teacher {
     this.manual=false
     this.currentCaption=''
     const nav=round||story?btn('auto',this.auto?'暂停领读':'继续领读','auto'):(i?btn('prev','‹ 上一个'):'')
-    const play=book?'回识字本':round?'开始玩':story?'我来帮忙':single?'挖宝找字':last?'回到暂停':'下一个 ›'
+    const play=book?'回识字本':round?'开始玩':story?'我来帮忙':single?'挖宝找字':this.origin==='rescue'?'继续开车':last?'回到暂停':'下一个 ›'
     const steps=deck.length<2?'':deck.map((x,j)=>btn('card:'+j,`<span>${x.hanzi}</span>`,j===i?'now':j<i?'done':'')).join('')
     const caption={
       m:h+'，'+d.meaning+'。',h:tip,s:d.sentence.replace(w,term(d)),
@@ -166,8 +173,9 @@ class Teacher {
     }
     const captions=Object.entries(caption).map(([key,line])=>`<span data-cue="${key}" hidden>${line}</span>`).join('')
     const roundTitle=g.travel.active?'星球任务':g.TITLES[g.mode]
-    const title=book?'识字本':single?'我想学':round?roundTitle+' · 一起读':story?this.theater.title:'复习这一组'
+    const title=book?'识字本':single?'我想学':round?roundTitle+' · 一起读':story?this.theater.title:this.origin==='rescue'?'汉字变形车':'复习这一组'
     const playStory=(single||book)&&skit?btn('storyFor','玩这个词','teal'):''
+    const drive=(single||book)&&this.rescue.levelFor(h)>=0?btn('driveFor','开变形车','teal'):''
     const key=g.pad.active&&g.pad.device>=0?'A':'回车'
     this.show('lesson',`<header>${btn('back','‹ 返回')}<h1>${title}</h1>
       <div class="steps" aria-label="选字听讲解">${steps}</div></header>
@@ -192,7 +200,7 @@ class Teacher {
       </section></article>
       <nav class="lessonNav">
         <div>${nav}${btn('pen','笔顺 · '+d.strokes+' 画','teal')}${btn('read',speaker+'再听一遍')}</div>
-        <div>${playStory}${btn(round?'launch':'next',play+`<kbd>${key}</kbd>`,'orange primary')}</div>
+        <div>${playStory}${drive}${btn(round?'launch':'next',play+`<kbd>${key}</kbd>`,'orange primary')}</div>
       </nav>`)
     this.caption(this.initial)
     this.film.mount($('.screen'),d)
@@ -250,6 +258,7 @@ class Teacher {
       <p>${this.g.warned?'请先导出存档，再关闭页面。':'已保存进度，可以关闭页面了。'}</p><nav>${btn('save','导出存档')}${btn('home','继续玩','primary orange')}</nav></article>`)
   }
   action(a){
+    if(this.rescue.active)return this.rescue.action(a)
     const g=this.g
     g.sound('tap',1,-14)
     if(this.theater.active)return this.theater.action(a)
@@ -261,16 +270,23 @@ class Teacher {
           if(this.origin==='round')return g.navigate(g.travel.active?'missions':'map')
           if(this.origin==='lookup')return this.search()
           if(this.origin==='story')return this.theater.back()
+          if(this.origin==='rescue')return this.rescue.returnFromLesson(true)
         }
         if(this.active==='centered'&&(!g.overlay||g.overlay==='exit'))return g.navigate('map')
         this.close();break
       case 'launch':g.launch();break
+      case 'driveFor':{
+        const level=this.rescue.levelFor(this.deck[this.index].hanzi)
+        if(level>=0)this.rescue.open(level)
+        break
+      }
       case 'auto':
         if(this.auto){this.hold();g.silence();this.film.speak(0);$('.english').classList.remove('reading')}
         else{this.auto=true;this.lesson()}
         break
       case 'prev':this.select(this.index-1);break
       case 'next':
+        if(this.origin==='rescue')return this.rescue.returnFromLesson(false)
         if(this.origin==='story')return this.theater.play(this.index)
         if(this.index+1<this.deck.length)this.select(this.index+1)
         else if(this.origin==='lookup')g.practice(this.deck[0])
@@ -307,6 +323,7 @@ class Teacher {
     }
   }
   key(e){
+    if(this.rescue.active)return this.rescue.key(e)
     if(e.repeat||this.composing)return
     if(this.theater.active)return this.theater.key(e)
     if(e.key==='Escape'){e.preventDefault();return this.action('back')}
@@ -327,6 +344,7 @@ class Teacher {
     else if(e.key==='Enter'&&!e.target.closest('#app')){e.preventDefault();this.pad(0)}
   }
   pad(k){
+    if(this.rescue.active)return this.rescue.pad(k)
     if(this.theater.active)return this.theater.pad(k)
     if(k===1)return this.action('back')
     if(this.active==='lesson'){
@@ -335,6 +353,7 @@ class Teacher {
         if(k===5||k===15)return this.select(this.index+1)
         if(k===12||k===13)return this.action('auto')
       }
+      if(k===9&&$('[data-do=driveFor]'))return this.action('driveFor')
       const op={0:'next',2:'pen',3:'read',6:'english',7:'sentence',4:'prev',5:'next',14:'prev',15:'next'}[k]
       if(op)this.action(op)
       return

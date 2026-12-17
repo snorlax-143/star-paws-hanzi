@@ -61,6 +61,7 @@ function verify(){
 
 async function run(){
   verify()
+  require('./rescue/test.cjs')()
   execFileSync(process.execPath,['build.cjs','--quick','--test'])
   const b=await chromium.launch({headless:true})
   const errors=[]
@@ -128,7 +129,12 @@ async function run(){
       if(noGL)assert.equal(result.render,'fallback')
       console.log('PASS story lessons, jobs, save and controller',result)
       await theater.close()
+      const {p:ride}=await open(true,false,false,noGL)
+      const rideResult=await ride.evaluate(require('./rescue/test-browser.cjs'),noGL)
+      console.log('PASS rescue missions, replay, music, controller and saved trips',rideResult)
+      await ride.close()
     }
+    await require('./rescue/test-touch.cjs')(b,offline)
     const {p:controls}=await open(false,true)
     console.log('PASS offline story controls',await require('./test-gestures.cjs')(controls))
     await controls.close()

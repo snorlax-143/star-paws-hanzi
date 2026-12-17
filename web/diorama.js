@@ -335,11 +335,61 @@ class ShapeBatch {
     gl.drawElementsInstanced(gl.TRIANGLES,this.size,gl.UNSIGNED_SHORT,0,this.count)
   }
 }
-class ToyStage {
+class Geometry {
   shapes=new Map()
   signs=new Map()
   matrix=identity
+  begin(height=5.45,focus=2,yaw=.035,pitch=.152){
+    const {width,height:h}=this.canvas,aspect=width/h
+    for(const shape of this.shapes.values())shape.count=0
+    if(this.signs.size>42)this.signs.clear()
+    this.matrix=identity
+    const dist=16
+    this.eye=[sin(yaw)*cos(pitch)*dist,focus+sin(pitch)*dist,cos(yaw)*cos(pitch)*dist]
+    this.vp=mul(perspective(dist,max(height,9.25/aspect),aspect),look(this.eye,[0,focus,0]))
+  }
+  project(x,y,z){
+    const [u,v,,w]=apply(this.vp,...apply(this.matrix,x,y,z))
+    return [(u/w+1)*.5,(1-v/w)*.5]
+  }
+  group(x,y,z,rx,ry,rz,scale,fn,sy=scale,sz=scale){
+    const saved=this.matrix
+    this.matrix=mul(saved,pose(x,y,z,rx,ry,rz,scale,sy,sz))
+    fn()
+    this.matrix=saved
+  }
+  mesh(id,c,x,y,z,w,h=w,d=w,rx=0,ry=0,rz=0,g=.19){
+    if(w<=0||h<=0||d<=0)return
+    this.draw(id,pose(x,y,z,rx,ry,rz,w,h,d),c,g)
+  }
+  ball(c,x,y,z,w,h=w,d=w,rx=0,ry=0,rz=0,g=.19){
+    this.mesh(w+h+d<.5?'bead':w+h+d>2.4?'large':'ball',c,x,y,z,w,h,d,rx,ry,rz,g)
+  }
+  box(c,x,y,z,w,h,d,rx=0,ry=0,rz=0,g=.2,id='block'){
+    this.mesh(id,c,x,y,z,w*.5,h*.5,d*.5,rx,ry,rz,g)
+  }
+  rod(c,a,b,r,g=.17,caps=true){
+    const diff=sub(b,a),length=sqrt(dot(diff,diff))
+    if(length<.0001||r<=0)return
+    const y=unit(diff),x=unit(cross(y,abs(y[2])>.95?up:[0,0,1])),z=cross(x,y)
+    const m=[x[0]*r,x[1]*r,x[2]*r,0,diff[0]/2,diff[1]/2,diff[2]/2,0,z[0]*r,z[1]*r,z[2]*r,0,(a[0]+b[0])/2,(a[1]+b[1])/2,(a[2]+b[2])/2,1]
+    this.draw('stick',m,c,g)
+    if(caps){
+      this.mesh('bead',c,...a,r,r,r,0,0,0,g)
+      this.mesh('bead',c,...b,r,r,r,0,0,0,g)
+    }
+  }
+  rope(c,points,r){
+    for(let i=1;i<points.length;i++)this.rod(c,points[i-1],points[i],r,.16,false)
+    for(const a of points)this.mesh('bead',c,...a,r)
+  }
+  drum(c,x,y,z,r,h,rx=0,ry=0,rz=0,g=.24){
+    this.mesh('drum',c,x,y,z,r,h*.5,r,rx,ry,rz,g)
+  }
+}
+class ToyStage extends Geometry {
   constructor(canvas){
+    super()
     const gl=canvas.getContext('webgl2',{alpha:true,antialias:true,powerPreference:'low-power'})
     if(!gl)throw Error('WebGL 2 unavailable')
     this.canvas=canvas
@@ -398,19 +448,6 @@ class ToyStage {
     for(const id of ['large','ball','bead'])this.shapes.get(id)?.replace(shapes[id](true))
     this.souvenirId=null
   }
-  begin(height=5.45,focus=2,yaw=.035,pitch=.152){
-    const {width,height:h}=this.canvas,aspect=width/h
-    for(const shape of this.shapes.values())shape.count=0
-    if(this.signs.size>42)this.signs.clear()
-    this.matrix=identity
-    const dist=16
-    this.eye=[sin(yaw)*cos(pitch)*dist,focus+sin(pitch)*dist,cos(yaw)*cos(pitch)*dist]
-    this.vp=mul(perspective(dist,max(height,9.25/aspect),aspect),look(this.eye,[0,focus,0]))
-  }
-  project(x,y,z){
-    const [u,v,,w]=apply(this.vp,...apply(this.matrix,x,y,z))
-    return [(u/w+1)*.5,(1-v/w)*.5]
-  }
   end(){
     const {gl}=this
     gl.bindFramebuffer(gl.FRAMEBUFFER,this.target)
@@ -427,44 +464,10 @@ class ToyStage {
     for(const [id,shape] of this.shapes)shape.draw(id==='plane')
     gl.bindVertexArray(null)
   }
-  group(x,y,z,rx,ry,rz,scale,fn,sy=scale,sz=scale){
-    const saved=this.matrix
-    this.matrix=mul(saved,pose(x,y,z,rx,ry,rz,scale,sy,sz))
-    fn()
-    this.matrix=saved
-  }
   draw(id,m,c,g=.19,region){
     let batch=this.shapes.get(id)
     if(!batch)this.shapes.set(id,batch=new ShapeBatch(this.gl,shapes[id](this.compact)))
     batch.add(mul(this.matrix,m),c,g,region)
-  }
-  mesh(id,c,x,y,z,w,h=w,d=w,rx=0,ry=0,rz=0,g=.19){
-    if(w<=0||h<=0||d<=0)return
-    this.draw(id,pose(x,y,z,rx,ry,rz,w,h,d),c,g)
-  }
-  ball(c,x,y,z,w,h=w,d=w,rx=0,ry=0,rz=0,g=.19){
-    this.mesh(w+h+d<.5?'bead':w+h+d>2.4?'large':'ball',c,x,y,z,w,h,d,rx,ry,rz,g)
-  }
-  box(c,x,y,z,w,h,d,rx=0,ry=0,rz=0,g=.2,id='block'){
-    this.mesh(id,c,x,y,z,w*.5,h*.5,d*.5,rx,ry,rz,g)
-  }
-  rod(c,a,b,r,g=.17,caps=true){
-    const diff=sub(b,a),length=sqrt(dot(diff,diff))
-    if(length<.0001||r<=0)return
-    const y=unit(diff),x=unit(cross(y,abs(y[2])>.95?up:[0,0,1])),z=cross(x,y)
-    const m=[x[0]*r,x[1]*r,x[2]*r,0,diff[0]/2,diff[1]/2,diff[2]/2,0,z[0]*r,z[1]*r,z[2]*r,0,(a[0]+b[0])/2,(a[1]+b[1])/2,(a[2]+b[2])/2,1]
-    this.draw('stick',m,c,g)
-    if(caps){
-      this.mesh('bead',c,...a,r,r,r,0,0,0,g)
-      this.mesh('bead',c,...b,r,r,r,0,0,0,g)
-    }
-  }
-  rope(c,points,r){
-    for(let i=1;i<points.length;i++)this.rod(c,points[i-1],points[i],r,.16,false)
-    for(const a of points)this.mesh('bead',c,...a,r)
-  }
-  drum(c,x,y,z,r,h,rx=0,ry=0,rz=0,g=.24){
-    this.mesh('drum',c,x,y,z,r,h*.5,r,rx,ry,rz,g)
   }
   souvenir({img,id},x,y,z,s,rx=0,ry=0,rz=0){
     // The WebP header can set naturalWidth before the tile has pixels. A
@@ -509,4 +512,4 @@ class ToyStage {
     this.draw('plane',pose(x,y,z,rx,ry,rz,w/2,h/2,1),'ffffff',-1,this.signs.get(key))
   }
 }
-module.exports={ToyStage,TAU,halfPi,lerp,clamp,ramp,pulse,arc,ease}
+module.exports={ToyStage,Geometry,shapes,mul,pose,apply,TAU,halfPi,lerp,clamp,ramp,pulse,arc,ease}

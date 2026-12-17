@@ -4,6 +4,26 @@
 
 跟着星豆认字，开工程车挖宝、找小动物、驾驶星舰。网页版和 Windows 版共用七种小游戏、星球任务、课程、奖励和手柄控制的脚本。共 1,100 张字卡、12 个星球、36 关任务，支持鼠标、触屏、键盘和标准手柄。
 
+### 汉字变形车
+
+[去饼干工地救小狗](https://snorlax-143.github.io/star-paws-hanzi/#rescue/1) · [选择其他路线](https://snorlax-143.github.io/star-paws-hanzi/#rescue)
+
+地图按 **0**，或点「汉字变形车」。小车自己往前开，试着按「大」撞开饼干墙，再按「小」钻进矮洞。过不去时，车会停下来等你。按错可以再试，停一会儿就能听到提示。也可以用小车跳过饼干墙，看看饼干会怎样。
+
+| 路线 | 试试这两个字 | 一起玩 |
+| --- | --- | --- |
+| [饼干工地](https://snorlax-143.github.io/star-paws-hanzi/#rescue/1) | 小、大 | 钻洞、撞饼干、敲响铃铛，接小狗上车 |
+| [泡泡海湾](https://snorlax-143.github.io/star-paws-hanzi/#rescue/2) | 上、下 | 浮过珊瑚、潜过水母，帮小猫钻出泡泡 |
+| [爆米花谷](https://snorlax-143.github.io/star-paws-hanzi/#rescue/3) | 水、火 | 浇花、融冰。同一颗玉米，试试看浇水和加热有什么不同 |
+| [磁力工厂](https://snorlax-143.github.io/star-paws-hanzi/#rescue/4) | 开、关 | 启动磁铁吸来齿轮，关掉磁铁装好风车 |
+| [星光赛道](https://snorlax-143.github.io/star-paws-hanzi/#rescue/5) | 慢、快 | 悄悄溜过睡着的小鸟，加速飞过断桥 |
+| [星鲸号](https://snorlax-143.github.io/star-paws-hanzi/#rescue/6) | 五组轮换 | 一路换装备，唤醒蓝鲸飞船 |
+
+- 直接点字，或按 **← →** 切换。空格跳跃，再按一次翻跟头。手柄用方向键或 LB、RB 切换，A 跳跃。海里也能按 ↑ ↓ 上浮、下潜，按跳跃键转圈。
+- 点喇叭或按 **R** 听提示，按 **Esc** 或手柄菜单键暂停。暂停后可选「学」看笔顺、动画、字义和例句，再按「继续开车」回到刚才的地方。
+- 每关藏着三枚金爪印，漏掉也能通关。救到的伙伴会加入「伙伴乐队」，集齐一关的三枚金爪印就给那位伙伴戴上小皇冠。乐队里可以点伙伴演奏，用「开、关」控制灯光，用「快、慢」指挥大家跳舞，按「换」换一组字。
+- 通关后再玩会换一条路线。浏览器记住各关经过的机关，保留普通课程的进度。网页版和离线 HTML 都有这段冒险。
+
 ### 字词剧场试玩
 
 **[从「一」开始玩](https://snorlax-143.github.io/star-paws-hanzi/#theater/3)**　·　[修车小队](https://snorlax-143.github.io/star-paws-hanzi/#theater/1)　·　[刷牙和拼爱心](https://snorlax-143.github.io/star-paws-hanzi/#theater/6)
@@ -27,7 +47,7 @@
 
 ### Windows 版
 
-Godot 4.7.2 工程支持 Windows 64 位、手柄、键盘和鼠标。网页独有的字词剧场、课前自动教学和键盘查字请从上方在线版或离线 HTML 体验。下方截图来自 Windows 版。当前源码为 1.2，已有下载包的功能以各自的版本说明为准。
+Godot 4.7.2 工程支持 Windows 64 位、手柄、键盘和鼠标。网页独有的汉字变形车、伙伴乐队、字词剧场、课前自动教学和键盘查字请从上方在线版或离线 HTML 体验。下方截图来自 Windows 版。当前源码为 1.2，已有下载包的功能以各自的版本说明为准。
 
 [历次 Windows 发布包](https://github.com/snorlax-143/star-paws-hanzi/releases/latest) · [玩法与手柄说明](game-build/玩法说明.txt) · [Godot 工程](game/project.godot) · [构建和测试](game-source/README.md)
 

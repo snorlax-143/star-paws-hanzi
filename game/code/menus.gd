@@ -93,6 +93,13 @@ func map():
 	if pet_jump>0 and b<1:action_text="我叫"+g.PET_NAMES[g.pet]+"！"
 	map_tip(action_text)
 	var line="  ".join(PackedStringArray(g.schedule().map(func(d):return d.hanzi)))
+	map_lesson(line)
+	g.button("garage",Vector2(1390,805),"  伙伴车库",276,72,LILAC,32)
+	g.art("box",Vector2(1254,795),107,107,.04*sin(tt*3.6))
+	g.tap_area("garage",Vector2(1250,798),110,102)
+	if g.pad.active and g.overlay=="":g.text(g.pad.caption(),Vector2(828,874),23,W,1240,0,5)
+
+func map_lesson(line):
 	var q=Vector2(874,806)
 	g.pill(q,599,67,Color("09225cd9"),31,2,Color("62affd"))
 	g.text("这次学",q+Vector2(-210,-1),26,g.SKY,146)
@@ -100,10 +107,6 @@ func map():
 	g.text(line,q+Vector2(58,0),36,W,342,1)
 	g.symbol_at("next",q+Vector2(262,0),20,g.SKY)
 	g.tap_area("lesson",q,599,67)
-	g.button("garage",Vector2(1390,805),"  伙伴车库",276,72,LILAC,32)
-	g.art("box",Vector2(1254,795),107,107,.04*sin(tt*3.6))
-	g.tap_area("garage",Vector2(1250,798),110,102)
-	if g.pad.active and g.overlay=="":g.text(g.pad.caption(),Vector2(828,874),23,W,1240,0,5)
 
 func map_tip(action_text):
 	g.pill(Vector2(362,811),340,61,Color("f1fbff"),30)

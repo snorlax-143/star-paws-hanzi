@@ -2,9 +2,12 @@ const {vec,Input,PadButton,PadAxis}=require('./engine')
 const stage=document.querySelector('#stage')
 // A printed number on the keypad always selects that tile in the game,
 // even if Num Lock happens to be off. Leave text input to the browser.
-const gameKey=e=>/^Numpad[1-9]$/.test(e.code)?e.code.charCodeAt(6):e.keyCode
+const gameKey=e=>/^Numpad[0-9]$/.test(e.code)?e.code.charCodeAt(6):e.keyCode
 function size(){
-  const w=window.innerWidth,h=window.innerHeight
+  // A transformed 1600px stage can inflate innerWidth on mobile before
+  // layout settles. Measure the viewport, independent of stage overflow.
+  const root=document.documentElement
+  const w=root.clientWidth||window.innerWidth,h=root.clientHeight||window.innerHeight
   const portrait=h>w&&stage.classList.contains('learning')
   stage.classList.toggle('portrait',portrait)
   stage.style.transform=`translate(-50%,-50%) scale(${Math.min(w/stage.offsetWidth,h/stage.offsetHeight)})`
@@ -56,9 +59,9 @@ function bindInputs(g,board){
     if(g.teacher.active)return g.teacher.key(e)
     if(g.loading)return
     const k=gameKey(e)
-    if(k===57&&g.scene==='map'&&!g.overlay){
+    if((k===48||k===57)&&g.scene==='map'&&!g.overlay){
       e.preventDefault()
-      if(!e.repeat)g.activate('theater')
+      if(!e.repeat)g.activate(k===48?'rescue':'theater')
       return
     }
     const typing=g.scene==='map'&&/^[a-zü]$/i.test(e.key)
@@ -92,6 +95,7 @@ function bindInputs(g,board){
   window.addEventListener('blur',()=>{
     pad.has_focus=false;pad.clear_motion()
     Input.keys.clear()
+    if(g.teacher.rescue.active)g.teacher.rescue.hold()
     if(!g.teacher.active&&g.scene==='game'&&!g.overlay)g.pause_game()
     g.audio.ctx?.suspend().catch(()=>{})
     g.draw()

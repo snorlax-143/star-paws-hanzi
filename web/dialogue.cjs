@@ -26,5 +26,6 @@ const {tasks,measure,quantity,countId}=require('./job')
 for(const [h,unit] of Object.entries(measure)){
   for(let n=1;n<tasks[h];n++)lines[countId(h,n)]=quantity(n)+unit+(unit==='颗'?(n===1?'星星':'星'):'')+'。'
 }
+for(const [id,text] of Object.entries(require('./rescue/voices')))lines['ride/'+id]=text
 if(require.main===module)process.stdout.write(JSON.stringify(lines))
 module.exports=lines
