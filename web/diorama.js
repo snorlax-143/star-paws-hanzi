@@ -467,11 +467,14 @@ class ToyStage {
     this.mesh('drum',c,x,y,z,r,h*.5,r,rx,ry,rz,g)
   }
   souvenir({img,id},x,y,z,s,rx=0,ry=0,rz=0){
-    if(!img?.naturalWidth)return false
+    // The WebP header can set naturalWidth before the tile has pixels. A
+    // premature read would cache an empty model for the rest of this lesson.
+    if(!img?.complete||!img.naturalWidth)return false
     const {gl}=this
     if(id!==this.souvenirId){
       const ctx=this.brush.getContext('2d',{willReadFrequently:true})
       const {pixels,mesh,w}=relief(ctx,id,img,this.compact?77:112)
+      if(!mesh.i.length)return false
       let batch=this.shapes.get('souvenir')
       if(batch)batch.replace(mesh)
       else this.shapes.set('souvenir',new ShapeBatch(gl,mesh))

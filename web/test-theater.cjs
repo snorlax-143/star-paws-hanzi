@@ -134,6 +134,16 @@ module.exports=async function storyWalk(expected){
     ui.teach([g.by_char.字],'lookup')
     film.paint()
     check(r.gl.getError()===0,'low-resolution word mesh')
+    // A network image can have a width before its final chunk arrives.
+    const dig=g.by_char.挖
+    await g.preload([dig.image])
+    const sheet=g.image_for(dig.image)
+    Object.defineProperty(sheet,'complete',{value:false,configurable:true})
+    ui.teach([dig],'lookup')
+    check(sheet.naturalWidth&&r.souvenirId!==dig.image,'wait for the whole illustration')
+    delete sheet.complete
+    film.paint()
+    check(r.souvenirId===dig.image&&r.shapes.get('souvenir').size>0,'show prop without opening the lesson again')
   }
   // The reprise shows the same flying plane, but the lesson must teach 机.
   const other=g.by_char.机

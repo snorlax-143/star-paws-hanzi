@@ -36,7 +36,9 @@ class Interludes extends World{
       case '白云':wrap(()=>{this.cloud(0,-.29,0,1.381);this.smile(.047,.728,1.1)});break
       case '音符':wrap(()=>this.note(0,0,0,3.641,blue,-.136));break
       default:
-        if(!r.souvenir(d,x,y,.216,s*1.877,-.059+.05*sin(q),yaw,roll))this.star(x,y,0,1.236,roll,true)
+        if(!r.souvenir(d,x,y,.216,s*1.877,-.059+.05*sin(q),yaw,roll)){
+          for(let i=-1;i<=1;i++)r.ball(i?milk:gold,x+i*.49,y+.153*sin(q*8-i),0,.153)
+        }
     }
     if(this.react>.01)this.sparkle(x,y,1.061,2.014,1-this.react,8)
   }
