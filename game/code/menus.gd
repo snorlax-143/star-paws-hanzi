@@ -91,9 +91,7 @@ func map():
 	g.tap_area("buddy",Vector2(100,810),148,141)
 	var action_text=greeting[sel] if sel>=0 else "选个游戏，自动换字！"
 	if pet_jump>0 and b<1:action_text="我叫"+g.PET_NAMES[g.pet]+"！"
-	g.pill(Vector2(362,811),340,61,Color("f1fbff"),30)
-	g.draw_colored_polygon(PackedVector2Array([Vector2(211,805),Vector2(172,825),Vector2(238,824)]),Color("f1fbff"))
-	g.text(action_text,Vector2(362,810),24,NAVY,310)
+	map_tip(action_text)
 	var line="  ".join(PackedStringArray(g.schedule().map(func(d):return d.hanzi)))
 	var q=Vector2(874,806)
 	g.pill(q,599,67,Color("09225cd9"),31,2,Color("62affd"))
@@ -106,6 +104,11 @@ func map():
 	g.art("box",Vector2(1254,795),107,107,.04*sin(tt*3.6))
 	g.tap_area("garage",Vector2(1250,798),110,102)
 	if g.pad.active and g.overlay=="":g.text(g.pad.caption(),Vector2(828,874),23,W,1240,0,5)
+
+func map_tip(action_text):
+	g.pill(Vector2(362,811),340,61,Color("f1fbff"),30)
+	g.draw_colored_polygon(PackedVector2Array([Vector2(211,805),Vector2(172,825),Vector2(238,824)]),Color("f1fbff"))
+	g.text(action_text,Vector2(362,810),24,NAVY,310)
 
 func hud():
 	g.button("pause",Vector2(69,63),"",69,65,BLUE,24,"pause")

@@ -3,6 +3,8 @@ const {color}=require('./canvas')
 const AudioBank=require('./audio')
 const Progress=require('./progress')
 const Teacher=require('./teacher')
+const {items}=require('./stories')
+const {reward}=require('./cargo')
 const bindInputs=require('./input')
 const [cards,missions,trucks]=DATA
 const board=document.querySelector('#game')
@@ -23,8 +25,25 @@ class WebMenus extends Menus {
     }
     this.g.button('lookup',vec(this.g.faults.length?562:647,65),'我想学',this.g.faults.length?149:214,62,this.TEAL,27,'book')
   }
+  map_tip(text){
+    const g=this.g
+    g.button('theater',vec(361,806),'字词剧场',340,74,color('e14953'),35)
+    if(!g.pad.active){
+      g.circle(vec(233,805),22,color('a52945'))
+      g.text('9',vec(233,804),26,g.WHITE,32,2)
+    }
+    g.symbol_at('play',vec(485,805),24,g.WHITE)
+    if(!g.pad.active&&(this.greeting.includes(text)||text.startsWith('我叫')))
+      g.text(text,vec(359,871),22,g.WHITE,344,0,5)
+  }
+  hud(){
+    reward(this.g,vec)
+    super.hud()
+  }
   study(){
     super.study()
+    this.g.tap_area('animate',vec(318,522),273,168)
+    this.g.button('animate',vec(473,531),'动画',123,55,this.TEAL,23,'play')
     this.g.button('lookup',vec(1228,68),'我想学',197,60,this.TEAL,26,'book')
   }
   modal(){
@@ -42,8 +61,14 @@ class WebPad extends Controller {
     const g=this.g
     if(g.overlay==='settings')rows.unshift(['options'])
     else if(g.overlay==='pause')rows.push(['studyAgain'])
-    else if(!g.overlay&&g.scene==='map')rows[0].unshift('lookup')
-    else if(!g.overlay&&g.scene==='book')rows[0].push('lookup')
+    else if(!g.overlay&&g.scene==='map'){
+      rows[0].unshift('lookup')
+      rows[3].splice(1,0,'theater')
+    }
+    else if(!g.overlay&&g.scene==='book'){
+      rows[0].push('lookup')
+      rows[1].splice(1,0,'animate')
+    }
     return rows
   }
 }
@@ -57,8 +82,8 @@ class Game extends Rules {
     }
     this.data={missions,trucks}
     this.trucks=trucks
-    this.cards=cards.map(([hanzi,pinyin,word,word_pinyin,sentence,image,strokes,meaning,target_index],i)=>
-      ({rank:i+1,hanzi,pinyin,word,word_pinyin,sentence,image,strokes,meaning,target_index}))
+    this.cards=cards.map(([hanzi,pinyin,word,word_pinyin,sentence,image,strokes,meaning,target_index,english],i)=>
+      ({rank:i+1,hanzi,pinyin,word,word_pinyin,sentence,image,strokes,meaning,target_index,english}))
     this.by_char=Object.fromEntries(this.cards.map(d=>[d.hanzi,d]))
     this.first=Array.from('车狗猫山水火星小大飞',h=>this.by_char[h])
     this.ui=new WebMenus(this)
@@ -104,6 +129,8 @@ class Game extends Rules {
     super.navigate(page)
   }
   activate(id){
+    if(id==='animate')return this.teacher.teach([this.ui.rows()[this.ui.focus]],'book')
+    if(id==='theater')return this.teacher.theater.open()
     if(id==='lookup')return this.teacher.search()
     if(id==='options')return this.teacher.options()
     if(id==='studyAgain')return this.teacher.teach(this.solo?[this.card()]:this.pack,'pause')
@@ -127,6 +154,8 @@ class Game extends Rules {
     this.welcome=null
     super.play(which,replay,quest)
     this.preparing=false
+    if(which===0&&items[this.card().hanzi]&&['mine','pad0'].includes(this.welcome?.queue[0]))
+      this.welcome.queue[0]='act/cargo'
     const assets=[scenes[which],...actors[which],'pet'+this.pet,...this.pack.map(d=>d.image)]
     if(this.audio.ctx&&this.opts.voice){
       for(const d of this.pack)this.audio.clip(String(d.rank)).catch(()=>{})
@@ -137,7 +166,13 @@ class Game extends Rules {
     if(!replay&&this.opts.teach)this.teacher.teach(this.pack,'round')
     else this.launch()
   }
+  success(d,p,delay=1){
+    if(items[d.hanzi]&&this.mode!==1&&this.mode!==6&&!this.done.includes(d.rank))
+      this.delivery={card:d,p,at:this.clock,mode:this.mode,current:this.current,duration:delay}
+    super.success(d,p,delay)
+  }
   next_prompt(initial=false){
+    this.delivery=null
     super.next_prompt(initial)
     if(this.audio.ctx?.state!=='running')this.cue=true
   }
@@ -191,6 +226,8 @@ async function boot(){
   await g.preload(names)
   loading.hidden=true
   g.draw()
+  const theater=/^#theater(?:\/([1-6]))?$/.exec(location.hash)
+  if(theater)g.teacher.theater.open(theater[1]?Number(theater[1])-1:undefined)
   let prev=performance.now()
   const frame=now=>{
     const dt=Math.max(0,Math.min(.05,(now-prev)/1000))

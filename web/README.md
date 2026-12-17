@@ -24,13 +24,32 @@ npm test
 - `../game-build/StarPaws.html` 内嵌图片、课程、语音、笔顺和许可文本，单文件可在本地打开。无需启动服务器。
 - 只改了游戏代码、文案或样式时，已有完整的 `dist/` 后可运行 `node build.cjs --quick` 复用图片。改变图集顺序、图片或字库后需要重新完整构建。
 
+## 字词剧场和教学
+
+地图按 **9** 打开[字词剧场](https://snorlax-143.github.io/star-paws-hanzi/#theater)。链接末尾用 `#theater/1` 至 `#theater/6` 可指定分组。第 1、2 组是启航课，第 3–6 组是正式前 20 字。每字先听讲解再动手，回车或手柄 A 随时跳到互动。查字页和识字本也可以进入当前词的故事。
+
+[stories.js](stories.js) 保存台词、精简讲解和中文任务。[diorama.js](diorama.js) 用 WebGL 2 绘制立体模型、阴影和道具上的字。[角色道具](toys.js)、[布景](world.js)、[循环动画](scene.js) 和[互动场景](jobs.js) 共用模型。其他字卡的浮雕由例词图集的轮廓生成。全程复用一块画布，浏览器不支持 WebGL 2 时使用静态例图和可点击的目标。没有视频下载。
+
+[theater.js](theater.js) 处理点按、拖动、滑动、键盘和手柄。[job.js](job.js) 记录收集到的物品和顺序，快速划动时只保留最近的待播报数。完成一次任务才会计入已学字和奖励。`shows` 保存剧场里完成过的字，普通课程的 `book` 和 `half` 保持原值。[剧场测试](test-theater.cjs) 覆盖 30 个故事、67 次有效操作、错误重试、手柄、读档和关闭 3D 时的交互。
+
+教学会读字词、英语、短剧台词、说文解字和例句，字幕跟着语音切换。按「说文解字」可重听原有字义和字形提示。英语只在教学页播放。[english.txt](english.txt) 每行是主词、空格和对应的英语。[dialogue.cjs](dialogue.cjs) 按字卡编号生成朗读稿。`e` 表示英语，`j`、`k`、`t` 分别表示角色台词、简短解释和任务提示，`act/` 包括互动反馈与报数。
+
+### 更新新增语音
+
+常规构建直接读仓库中的两个语音包。只有修改上述文案或配音才需在仓库根目录用 [story_voice.py](../game-source/tools/story_voice.py) 重建 `web/dialogue.bank`。
+
+1. 中文使用与 [qinqin 领读](../game-source/README.md#qinqin-领读) 相同的本地推理环境。执行 `python game-source/tools/story_voice.py chinese --speed .99`，可用 `--ref` 和 `--prompt` 指定配套样音和文本。
+2. 英文用 [Kokoro-82M](https://huggingface.co/hexgrad/Kokoro-82M) 和 [kokoro-onnx](https://github.com/thewh1teagle/kokoro-onnx)。在含 kokoro-onnx 0.6.1、NumPy 和 soundfile 的环境执行 `python game-source/tools/story_voice.py english --model <模型路径> --voices <音色库路径>`。当前使用 v1.0 模型和音色库，主要音色为 af_heart。
+3. 分段音频保存在 `.cache/story/wav/`。用 `--only e16 e37 --take 1` 等参数补录后，检查读音和停顿。语音识别不能区分所有同音字或近音字。用包含 SciPy、NumPy 和支持 Opus 的 soundfile 的环境执行 `python game-source/tools/story_voice.py pack`。可加 `--selection .cache/story/selection.json`，按首次出现的语音编号选择轮次，其余用第 0 轮。
+4. 回到 `web/` 重新构建并测试。参考音频、模型、原始录音和本地检查文件均不用提交。
+
 ## 内容与源码
 
 - [compile.py](compile.py) 在构建时读取 [原版脚本](../game/code)，把项目使用的 GDScript 语法子集转为 JavaScript。七个游戏的物理、状态、绘制、奖励，课程调度、任务解锁、手柄菜单均从这些脚本生成。修改游戏玩法时改对应的 `.gd` 文件，并同时跑两个平台的测试。添加新语法或引擎 API 时检查转换器与运行时是否支持。
 - [engine.js](engine.js) 提供向量、矩形、数组等运算。[canvas.js](canvas.js) 用 HTML Canvas 2D 实现 1600 × 900 绘图，字体来自操作系统。[input.js](input.js) 将键鼠、触屏和 Gamepad API 映射到原版事件。[main.js](main.js) 处理浏览器生命周期，连接原版场景和 [教学界面](teacher.js)。按 `/` 快速查字。
 - [learn.js](learn.js) 包含汉字与拼音匹配、字形讲解和笔顺动画。[meaning.txt](meaning.txt) 按课本顺序写每个字在例词里的常见意思，每条开头为目标汉字。造词练习用词语拼音，字卡顶部用单字读音。
-- [audio.js](audio.js) 使用 Web Audio 播放两首循环配乐、16 个音效和 4,490 个 qinqin 语音条目，覆盖全部字词、例句、字义、字形提示和游戏对白。相同文案共用录音，实际保存 3,227 段独立的 Ogg Opus。[打包脚本](pack-audio.cjs) 核对朗读稿摘要，按课组织文件。在线版按需加载，录音地址带内容版本。离线版直接读取内嵌数据。构建使用仓库内的 `qinqin.bank`，不需要安装模型。修改台词后请参照[语音制作说明](../game-source/README.md#qinqin-领读)重建语音包。
+- [audio.js](audio.js) 用 Web Audio 播放配乐、音效和语音。[film.js](film.js) 按动画节奏合成喇叭、弹跳和水滴等声音。原有 4,490 条中文领读与对白，加上 130 条中文短剧、讲解和互动提示、1,100 条教学英语，共 5,720 个索引，合并同文案后为 4,191 段 Ogg Opus。[打包脚本](pack-audio.cjs) 核对两套朗读稿摘要，按课组织文件。在线版按需加载，录音地址带内容版本。离线版使用内嵌数据。
 - [progress.js](progress.js) 使用与 Windows 版兼容的存档字段，存于浏览器本地，保留上一份作为备份。首次使用会读取旧网页版的星星、课程、已学字、错字、已完成任务、伙伴和车辆。旧版只记通关的任务以基础 10 星记入纪录，原星星余额保持不变。地图设置中可手动导入或导出存档。
 - [build.cjs](build.cjs) 读取现有的 [字卡](../game/data/cards.json)、[故事](../game/data/missions.json)、[车辆](../game/data/trucks.json) 和项目自有插图，生成压缩后的 WebP 图集、笔顺数据及网页。运行时不依赖 Godot、外部字库、字体或 CDN。
-- 字形故事参考[香港中文大学《汉语多功能字库》](https://humanum.arts.cuhk.edu.hk/Lexis/lexi-mf/search.php?word=大)。字卡用「字的来历」标记字源解说，用「记字妙招」标记形状联想。笔顺动画是书写轨迹示意。
+- 字形故事参考[香港中文大学《汉语多功能字库》](https://humanum.arts.cuhk.edu.hk/Lexis/lexi-mf/search.php?word=大)。简短讲解里也有帮助记忆的形状联想，不能当作字源解释。笔顺动画是书写轨迹示意。
 - 笔顺数据取自 [Hanzi Writer Data 2.0.1](https://github.com/chanind/hanzi-writer-data) 的 Make Me a Hanzi 字形，遵循 [Arphic Public License](../game/licenses/ARPHICPL.TXT)。可执行 `python ../game-source/tools/strokes.py` 从带校验值的归档重建 [数据子集](../game/data/handwriting.json)。图片与字表的出处见 [credits.txt](credits.txt)。构建时将完整许可文本一并写入站点和离线版。

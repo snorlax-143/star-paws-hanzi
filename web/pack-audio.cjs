@@ -3,15 +3,21 @@
 const fs=require('node:fs')
 const {createHash}=require('node:crypto')
 const digest=b=>createHash('sha256').update(b).digest('hex')
-const lines=require('../game-source/tools/narration.cjs')
+const base=require('../game-source/tools/narration.cjs')
+const extra=require('./dialogue.cjs')
+const lines={...base,...extra}
 const cards=require('../game/data/cards.json')
 const first=new Set(cards.filter(d=>'车狗猫山水火星小大飞'.includes(d.hanzi)).map(d=>d.rank))
 
 function unpack(){
-  const bank=fs.readFileSync('qinqin.bank')
+  const a=readBank('qinqin.bank',base),b=readBank('dialogue.bank',extra)
+  return {version:digest(a.version+b.version).slice(0,12),clips:new Map([...a.clips,...b.clips])}
+}
+function readBank(file,lines){
+  const bank=fs.readFileSync(file)
   let pos=bank.indexOf(10)
   const {sha256,lengths}=JSON.parse(bank.subarray(0,pos++))
-  if(digest(JSON.stringify(lines))!==sha256)throw Error('The qinqin bank needs updating for the current transcript')
+  if(digest(JSON.stringify(lines))!==sha256)throw Error(file+' needs updating for the current transcript')
   const clips=new Map()
   for(const line of new Set(Object.values(lines))){
     const size=lengths[clips.size]
@@ -25,8 +31,9 @@ function unpack(){
 }
 function group(id){
   if(/^h\d+$/.test(id))return 'hints'
-  if(/^[ms]?\d+$/.test(id)){
-    const rank=Number(id.replace(/^[ms]/,''))
+  if(id.startsWith('act/'))return 'theater'
+  if(/^[msejkt]?\d+$/.test(id)){
+    const rank=Number(id.replace(/^[msejkt]/,''))
     return first.has(rank)?'first':Math.floor((rank-1)/10)
   }
   if(id.startsWith('q'))return 'quest'
@@ -58,8 +65,9 @@ function packAudio(out){
     seen.set(line,index[id])
   }
   for(const [name,g] of groups)pack(name,Buffer.concat(g.chunks))
-  console.log('qinqin',version,Object.keys(lines).length,'cues,',seen.size,'unique clips')
+  console.log('Speech',version,Object.keys(lines).length,'cues,',seen.size,'unique clips')
   return {index,files,version}
 }
 module.exports=packAudio
 module.exports.unpack=unpack
+module.exports.lines=lines

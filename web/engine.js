@@ -93,4 +93,5 @@ class PadAxis {
 }
 
 // GDSCRIPT_CLASSES
+gameTypes[0]=require('./cargo').crane(gameTypes[0],vec)
 module.exports={Rules,Menus,Missions,Controller,Input,PadButton,PadAxis,vec}

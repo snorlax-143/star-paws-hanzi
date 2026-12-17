@@ -84,9 +84,16 @@ class AudioBank {
     this.pending=null
     this.voice?.stop()
     this.voice=null
+    this.voiceId=null
     if(this.ctx)this.musicGain.gain.setTargetAtTime(gain(-15),this.ctx.currentTime,.08)
   }
-  queue(items,delay=0){
+  // A swipe can collect several things during a single syllable. Finish the
+  // current count and replace any waiting count with the newest one.
+  count(id,delay=.081){
+    if(this.voiceId?.startsWith('act/n')&&this.pending)this.pending=[id]
+    else this.queue([id],delay)
+  }
+  queue(items,delay=0,onCue){
     this.stop()
     if(!this.ctx)return
     this.pending=items.slice()
@@ -94,7 +101,7 @@ class AudioBank {
     const next=async()=>{
       if(token!==this.epoch)return
       const item=this.pending.shift()
-      if(!item){this.stop();return}
+      if(!item){this.stop();onCue?.('',0);return}
       const more=()=>{
         if(token===this.epoch)this.timer=setTimeout(next,160)
       }
@@ -102,8 +109,12 @@ class AudioBank {
         const data=await this.clip(String(item))
         if(token!==this.epoch)return
         this.musicGain.gain.setTargetAtTime(gain(-23),this.ctx.currentTime,.08)
-        this.voice=this.source(data,1,-1.5)
+        const id=String(item)
+        const rate=/^j\d|^act\/(boing|chuckle|got|hey|peek|yip)/.test(id)?1.095:1
+        this.voiceId=id
+        this.voice=this.source(data,rate,-1.5)
         this.voice.onended=more
+        onCue?.(id,data.duration/rate)
       }catch{
         if(token===this.epoch)this.unavailable?.(item)
         more()

@@ -1,0 +1,855 @@
+一颗星 one star
+第二名 second place
+三朵花 three flowers
+四个篮球 four basketballs
+五个苹果 five apples
+六条鱼 six fish
+七个气球 seven balloons
+八只小鸡 eight chicks
+九片树叶 nine leaves
+十颗星 ten stars
+大人 grown-up
+入口 entrance
+开口 open your mouth
+小手 little hand
+足球 soccer ball
+耳朵 an ear
+孩子 child
+目光 gaze
+牙齿 teeth
+爱心 heart
+力量 strength
+大树 big tree
+小鸟 little bird
+向上 up
+向下 down
+左手 left hand
+右手 right hand
+中间 middle
+屋内 indoors
+外套 coat
+大门 gate
+日出 sunrise
+月亮 moon
+高山 mountain
+水滴 a drop of water
+火苗 flame
+泥土 some soil
+木头 wood
+石头 stone
+水田 rice field
+禾苗 rice seedlings
+天空 sky
+白云 white clouds
+大风 strong wind
+下雨 rain
+雪花 snowflake
+星星 stars
+阳光 sunshine
+闪电 lightning
+冰块 ice cube
+气球 balloon
+奶牛 cow
+小马 pony
+小羊 lamb
+小鱼 little fish
+虫子 bug
+贝壳 seashell
+爪子 a cat's paw
+羽毛 feather
+毛巾 towel
+女孩 girl
+男孩 a boy
+婴儿 baby
+父子 father and son
+父亲 father
+母亲 mother
+爸爸 dad
+妈妈 mom
+爷爷 grandpa
+奶奶 grandma
+汽车 car
+小船 boat
+飞机 airplane
+书包 schoolbag
+古代 ancient times
+铅笔 pencil
+围巾 a scarf
+剪刀 scissors
+红色 red
+青蛙 frog
+饼干 cookie
+金牌 gold medal
+大米 rice
+雨点 raindrop
+西瓜 watermelon
+苹果 apple
+豆子 beans
+花朵 flower
+小草 grass
+我自己 myself
+你好 hello
+他们 they
+她们 they
+我们 we
+朋友 friend
+全家 the whole family
+自己 yourself
+几个 a few
+半个 half
+一元 one yuan
+分开 separate
+一百分 one hundred points
+秋千 swing
+双手 both hands
+正方形 square
+见面 meet
+看书 read a book
+听歌 listen to music
+说话 talk
+电话 phone
+问号 question mark
+叫声 a call
+写字 write
+文具 school supplies
+语言 language
+开门 open the door
+关门 close the door
+中国结 Chinese knot
+去上学 go to school
+来了 here I come
+出口 exit
+进门 go inside
+走路 walk
+行人 pedestrian
+站立 stand up
+坐下 sit down
+吃饭 have a meal
+米饭 cooked rice
+牛肉 beef
+面条 noodles
+生日 birthday
+一片叶子 a leaf
+果皮 fruit peel
+吹泡泡 blow bubbles
+洗手 wash your hands
+穿衣服 get dressed
+早上 morning
+和平 peace
+午饭 lunch
+夜晚 night
+今天 today
+昨天 yesterday
+明天 tomorrow
+过年 celebrate the New Year
+元旦 New Year's Day
+日期 date
+长江 the Yangtze River
+短裤 shorts
+远近 near and far
+北极熊 polar bear
+多少 how many
+相同 the same
+一样 alike
+比赛 competition
+图画 picture
+彩虹 rainbow
+晴天 sunny day
+阴天 cloudy day
+太阳 sun
+明亮 bright
+直尺 ruler
+竹子 bamboo
+森林 forest
+村庄 village
+里面 inside
+地球 Earth
+小岛 island
+小河 stream
+海浪 waves
+北京 Beijing
+房子 house
+小床 little bed
+书桌 desk
+台灯 desk lamp
+衣服 clothes
+铅笔盒 pencil case
+书页 page
+相册 photo album
+书本 book
+上学 go to school
+回家 go home
+学习 learn
+班级 class
+学校 school
+上课 have a class
+王冠 crown
+公主 princess
+老师 teacher
+跑步 run
+跳绳 jump rope
+起床 get up
+玩具 toy
+运动 exercise
+打球 play ball
+采花 pick flowers
+抬头 look up
+背包 backpack
+放风筝 fly a kite
+在家 at home
+后面 behind
+前面 in front
+合上 close it
+共同 together
+用笔 use a pen
+切开 cut open
+禁止 not allowed
+交通 traffic
+有水 there is water
+这是我的 this is mine
+我也会 I can do it too
+迟到 be late
+不要 don't
+又大又圆 big and round
+困了 sleepy
+从小到大 growing up
+才艺 talent
+工人 worker
+工厂 factory
+菜市场 market
+城市 city
+广场 town square
+窗户 window
+钉子 nail
+车库 garage
+医生 doctor
+玉米 corn
+小猫 kitten
+小狗 puppy
+电视 television
+网球 tennis
+体育 playing sports
+健身 work out
+平地 flat ground
+一把伞 an umbrella
+一张纸 a sheet of paper
+过桥 cross the bridge
+山顶 mountaintop
+春天 spring
+冬天 winter
+加号 plus sign
+首都 capital city
+住房 home
+吃饱 full
+肚子饿 hungry
+胖乎乎 chubby
+轻重 light and heavy
+发现 discover
+美丽 beautiful
+可爱 cute
+胆小 timid
+相反 opposite
+更高 higher
+快跑 run fast
+开会 have a meeting
+时间 time
+领先 in the lead
+让座 offer your seat
+每天 every day
+当心 watch out
+吵架 argue
+经常看书 read often
+心情 mood
+便利店 convenience store
+吉祥物 mascot
+理发 haircut
+被子 quilt
+织围巾 knit a scarf
+煮面 cook noodles
+忠实 loyal
+救灾 disaster relief
+财富 wealth
+隧道 tunnel
+睡着 fall asleep
+非洲 Africa
+哥哥 big brother
+姐姐 big sister
+弟弟 little brother
+妹妹 little sister
+叔叔 uncle
+阿姨 an aunt
+外婆 grandma
+宝宝 baby
+几岁 how old
+您好 hello
+请进 come in
+谢谢 thank you
+这是谁 who is this
+哪一个 which one
+好吗 okay
+你呢 how about you
+走吧 let's go
+好呀 sure
+真美啊 how beautiful
+是什么 what is it
+怎么 how
+这些 these
+那边 over there
+它们 they
+没有 don't have
+能干 capable
+还能 can still
+想一想 think about it
+送给 give to
+帮忙 help out
+帮助 help
+拿起 pick up
+找一找 look for it
+做饭 cook
+买菜 buy vegetables
+卖菜 sell vegetables
+收拾 tidy up
+系鞋带 tie your shoes
+慢慢走 walk slowly
+念书 read
+认识 know
+汉字 Chinese characters
+一句话 a sentence
+数一数 let's count
+东方 east
+朝阳 morning sun
+时候 time
+好久 a long time
+此时 right now
+已经 already
+将要 will
+就要 about to
+之后 after
+然后 then
+为什么 why
+所以 so
+可以 you can
+自由 freedom
+由于 because of
+如果 if
+但是 but
+却没有 but there isn't any
+或是 or
+我与你 you and me
+成功 success
+做事 do things
+使用 use
+一定 certainly
+不必 no need
+并排 side by side
+跑得快 run fast
+最小 smallest
+总是 always
+社区 neighborhood
+无云 cloudless
+好伙伴 good friend
+幸福 happiness
+听讲 listen carefully
+回答 answer
+布丁 pudding
+落叶 fallen leaves
+勺子 spoon
+胡萝卜 carrot
+嘴巴 your mouth
+脚印 footprint
+卫星 satellite
+恐龙 dinosaur
+叉车 forklift
+对话 conversation
+日历 calendar
+颜色 color
+两人 two people
+果汁 juice
+快乐 happy
+毕业 graduate
+寿司 sushi
+仓鼠 hamster
+乌龟 turtle
+孔雀 peacock
+住宅区 neighborhood
+饭团 rice ball
+雨伞 umbrella
+鸡蛋 egg
+直升机 helicopter
+日记本 diary
+丰收 a good harvest
+硬币 coin
+排队 line up
+舌头 tongue
+血滴 a drop of blood
+欢呼 cheer
+温度计 thermometer
+再见 goodbye
+划船 row a boat
+汤圆 sweet rice balls
+过节 celebrate a holiday
+卡车 truck
+海边 seaside
+文件 document
+纸箱 cardboard box
+巧克力 chocolate
+甲虫 beetle
+春卷 spring roll
+芒果 mango
+西兰花 broccoli
+休息 rest
+杂耍 juggling
+冲浪 surfing
+礼帽 top hat
+螺丝 screw
+山谷 valley
+打哈欠 yawn
+办公楼 office building
+扫地 sweep the floor
+世界地图 world map
+导盲犬 guide dog
+失望 disappointed
+农民 farmer
+基因 gene
+发芽 sprout
+戏剧 a play
+写作 writing
+吉他 guitar
+菱形 diamond shape
+沙堆 pile of sand
+黑板 blackboard
+刨冰 shaved ice
+旧房子 old house
+鼓励 encourage
+铁轨 railroad tracks
+池塘 pond
+兴奋 excited
+安静 quiet
+邮筒 mailbox
+饮料 drink
+帆船 sailboat
+伤心 sad
+搬运 carry
+胡子 beard
+灭火器 fire extinguisher
+仙人掌 cactus
+文件夹 folder
+创可贴 bandage
+石块 rock
+花园 garden
+手指 finger
+灰狼 gray wolf
+企鹅 penguin
+车轮 wheel
+电线 wire
+月饼 mooncake
+思考 think
+庆祝 celebrate
+冒汗 sweat
+惊讶 surprised
+报纸 newspaper
+连接 connect
+别针 safety pin
+肺部 lungs
+黄昏 dusk
+感叹号 exclamation mark
+圣诞树 Christmas tree
+爱护 take care of
+围裙 apron
+倒垃圾 take out the trash
+咖啡 coffee
+同伴 companion
+水杯 cup
+油条 fried dough stick
+摩托车 motorcycle
+消防车 fire truck
+缝衣针 sewing needle
+三角形 triangle
+毛驴 donkey
+驼鹿 moose
+茄子 eggplant
+拥抱 hug
+攀岩 rock climbing
+游泳 swimming
+座位 a seat
+顺序 order
+喷泉 fountain
+炒菜 stir-fry
+地址 address
+扳手 wrench
+花束 bouquet
+弯月 crescent moon
+松树 pine tree
+礼物 gift
+糖葫芦 candied fruit
+听诊器 stethoscope
+消防员 firefighter
+茶壶 teapot
+拖把 mop
+拉车 pull a cart
+刷牙 brush your teeth
+流星 shooting star
+苍蝇 fly
+牡蛎 oyster
+南瓜 pumpkin
+不知道 I don't know
+三明治 sandwich
+戒指 ring
+帐篷 tent
+肥皂 soap
+欢迎 welcome
+寒冷 cold
+邮局 post office
+试管 test tube
+骨头 bone
+很棒 great
+举重 weightlifting
+乒乓球 table tennis
+商店 shop
+法官 judge
+泡泡 bubbles
+降落 land
+手表 watch
+领带 necktie
+种树 plant a tree
+饺子 dumplings
+第一名 first place
+瓶子 bottle
+老虎 tiger
+兔子 rabbit
+白菜 Chinese cabbage
+大虾 shrimp
+生姜 ginger
+桃子 peach
+整齐 neat
+名次 rank
+睡觉 sleep
+拥挤 crowded
+齿轮 gear
+钓竿 fishing rod
+流泪 shed tears
+教室 classroom
+拳头 a fist
+显示器 monitor
+食盐 table salt
+炸虾 fried shrimp
+浓汤 thick soup
+货车 truck
+爬山 climb a mountain
+开始 start
+终点 finish line
+药片 pill
+心脏 heart
+寄信 mail a letter
+眼睛 eyes
+行李箱 suitcase
+小精灵 elf
+水壶 a kettle
+单轨列车 monorail
+刺猬 hedgehog
+狐狸 a fox
+细菌 bacteria
+柠檬 lemon
+香蕉 banana
+洋葱 onion
+压路机 road roller
+玫瑰 rose
+枫叶 maple leaf
+枕头 pillow
+侦探 detective
+闹钟 alarm clock
+炎热 very hot
+注意 pay attention
+害怕 scared
+建筑 building
+扫帚 broom
+信封 envelope
+新闻 news
+钢管 steel pipe
+音乐 music
+绳结 knot
+清晨 early morning
+修车 fix a car
+空调 air conditioner
+小脚 little foot
+传真机 fax machine
+铁链 chain
+算盘 abacus
+骑车 ride a bike
+高而且壮 tall and strong
+面粉 flour
+烤肉 grilled meat
+狮子 lion
+栗子 chestnut
+西红柿 tomato
+鞠躬 take a bow
+拼装 put together
+奖杯 trophy
+乘客 passenger
+庭院 courtyard
+拍照 take a photo
+购物袋 shopping bag
+显微镜 microscope
+施工 construction
+浇水 water the plants
+干活 work
+快退 rewind
+莲藕 lotus root
+培根 bacon
+陶罐 clay pot
+微笑 smile
+平底鞋 flat shoes
+扇子 fan
+手掌 palm
+蚂蚁 ant
+骆驼 camel
+袋子 bag
+豹子 leopard
+甜瓜 melon
+珊瑚 coral
+挂钩 hook
+枯萎 wilt
+砖头 brick
+线轴 spool of thread
+钥匙 key
+浴缸 bathtub
+秒表 stopwatch
+盆栽 potted plant
+错误 mistake
+除号 division sign
+套娃 nesting doll
+乳液瓶 lotion bottle
+浴室 bathroom
+干净 clean
+大桥 bridge
+钱包 wallet
+钻石 diamond
+电量低 low battery
+篮球 basketball
+黄色 yellow
+绿色 green
+机械臂 robot arm
+米粒 grain of rice
+水桶 bucket
+科学家 scientist
+冰激凌 ice cream
+鸭子 duck
+蚊子 mosquito
+旋转木马 merry-go-round
+菠萝 pineapple
+野牛 bison
+小猪 piglet
+小鹿 fawn
+梨子 pear
+挖掘机 excavator
+软盘 floppy disk
+露珠 a drop of dew
+铃铛 bell
+温泉 hot spring
+操纵杆 joystick
+鼠标 computer mouse
+荷花 lotus flower
+大哭 cry loudly
+积木 building blocks
+豆浆 soy milk
+烟花 fireworks
+快递 delivery
+读书 read a book
+袜子 a pair of socks
+难过 sad
+握手 shake hands
+梯子 ladder
+大腿 thigh
+破壳 hatch
+蚯蚓 earthworm
+臭鼬 skunk
+独角兽 unicorn
+帽子 hat
+葡萄 grapes
+河豚 puffer fish
+大象 elephant
+绵羊 sheep
+椰子 coconut
+青椒 green pepper
+火烈鸟 flamingo
+翅膀 wings
+照顾 take care of
+称重 weigh
+凉鞋 sandals
+发烧 fever
+蜡烛 candle
+酒店 hotel
+保龄球 bowling
+圆圈 circle
+银牌 silver medal
+笑脸 smiley face
+推车 cart
+鸟笼 birdcage
+雷雨 thunderstorm
+雾气 mist
+满月 full moon
+滑板 skateboard
+同意 agree
+望远镜 telescope
+出租车 taxi
+小蛇 little snake
+鸽子 pigeon
+章鱼 octopus
+双峰驼 two-humped camel
+白鹅 white goose
+自卸车 dump truck
+洒水车 water truck
+老鼠 mouse
+清洁 clean
+暂停 pause
+淋浴 shower
+录像带 videotape
+鼓掌 clap
+梳子 comb
+门票 ticket
+车厢 train car
+笛子 flute
+电脑 computer
+航天员 astronaut
+图书馆 library
+垃圾分类 sort the trash
+放映机 projector
+公路 road
+斑马 zebra
+猴子 monkey
+装载机 wheel loader
+露营 camping
+蘑菇 mushroom
+铜牌 bronze medal
+音符 musical note
+减号 minus sign
+弹簧 spring
+沙漠 desert
+沙滩 beach
+健康 healthy
+钢琴 piano
+黑色 black
+胶片 film
+提包 handbag
+椅子 a chair
+厨房 kitchen
+等车 wait for the bus
+风筝 kite
+城堡 castle
+蜂蜜 honey
+书签 bookmark
+鼻子 nose
+稻田 rice field
+奶酪 cheese
+小碗 little bowl
+筷子 chopsticks
+棕熊 brown bear
+蜘蛛 spider
+猩猩 ape
+一锅菜 a pot of food
+犀牛 rhino
+橄榄 olive
+长颈鹿 giraffe
+大蒜 garlic
+熊猫 panda
+铺路 pave a road
+锁头 lock
+游艇 yacht
+萨克斯 saxophone
+棋子 game piece
+棉被 quilt
+正确 correct
+喝水 drink water
+地毯 carpet
+集市 market
+焰火 fireworks
+鸟窝 bird's nest
+缆车 cable car
+煎蛋 fried egg
+蓝色 blue
+静坐 sit quietly
+人影 silhouette
+猛犸象 mammoth
+冰箱 fridge
+铁塔 iron tower
+喜爱 love
+紫色 purple
+渡轮 ferry
+剪叉式升降平台 scissor lift
+悠悠球 yo-yo
+跳舞 dance
+雨靴 rain boots
+游戏手柄 game controller
+向日葵 sunflower
+蜗牛 snail
+磁铁 magnet
+翻跟头 do a somersault
+混凝土搅拌车 concrete mixer truck
+口罩 face mask
+船锚 anchor
+锤子 hammer
+锯子 saw
+越野车 off-road vehicle
+橡皮筋 rubber band
+登山鞋 hiking boots
+鹦鹉 parrot
+皮鞋 leather shoes
+辣椒 chili pepper
+摇篮 cradle
+运输 transport
+程序员 programmer
+橡皮 eraser
+蜜蜂 bee
+糖果 candy
+豌豆 peas
+插头 plug
+飞碟 flying saucer
+鲜花 flowers
+包裹 package
+牙膏 toothpaste
+红旗 red flag
+镜子 a mirror
+很酷 cool
+馒头 steamed bun
+沙漏 hourglass
+警察 police officer
+乐谱 sheet music
+洗澡 take a bath
+樱花 cherry blossoms
+薯条 French fries
+手臂 arm
+蝴蝶 butterfly
+鲨鱼 shark
+小蛋糕 cupcake
+橘子 orange
+键盘 keyboard
+操场 playground
+播放 play
+火箭 rocket
+餐具 tableware
+摘苹果 pick apples
+遮阳伞 sun umbrella
+摄影机 movie camera
+摄像机 video camera
+蝙蝠 bat
+摊铺机 road paver
+滑移装载机 skid steer loader
+墨镜 sunglasses
+瓢虫 ladybug
+鲸鱼 whale
+稻穗 ear of rice
+螺母 a metal nut
+螃蟹 crab
+树懒 sloth
+橙色 orange
+鳄鱼 crocodile
+机器人 robot
+蟋蟀 cricket
+老鹰 eagle
+擦窗户 clean the windows
+警车 police car
+爆米花 popcorn
+履带起重机 crawler crane
+魔法棒 magic wand
+罐头 canned food
+霸王龙 Tyrannosaurus rex

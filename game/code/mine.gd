@@ -86,7 +86,7 @@ func tick(dt):
 			g.collect(point)
 		elif g.game_order[idx].hanzi==g.card().hanzi:
 			found.append(idx)
-			g.floaty("挖到「"+g.card().hanzi+"」啦！",Vector2(804,451))
+			g.floaty(goal_text(),Vector2(804,451))
 			g.success(g.card(),point,.89)
 			glow_time=.84
 		else:
@@ -130,12 +130,7 @@ func paint():
 		var size=184 if target else (228 if glow or active else 210)
 		if not target:g.ellipse(p+Vector2(0,88),198,34,Color("2411198e"))
 		if glow or active:g.halo(p,142,g.GOLD)
-		g.art("gem"+str(rock_type[i]),p,size,size)
-		var m=p+Vector2(-2,13)
-		g.circle(m,66,Color("39200ebe"))
-		g.circle(m,60,Color("ffdc77") if glow else Color("faefd5"))
-		g.circle(m,54,Color("fff9e4"))
-		g.text(g.game_order[i].hanzi,m,92,g.INK,100,1)
+		rock(i,p,size,glow)
 		if not target:
 			g.circle(p+Vector2(-76,75),20,g.NIGHT)
 			g.text(i+1,p+Vector2(-76,75),23,g.GOLD,37,2)
@@ -145,5 +140,17 @@ func paint():
 	g.seg(origin,end,Color("3e4a57"),3)
 	g.circle(origin,10,Color("1e3050"))
 	g.art("claw",end,122,122,-angle*-.97)
-	g.ui.footnote("点有这个字的矿石，或等吊爪对准了按空格",800,848,631)
+	g.ui.footnote(hint(),800,848,631)
 
+
+func goal_text():return "挖到「"+g.card().hanzi+"」啦！"
+
+func hint():return "点有这个字的矿石，或等吊爪对准了按空格"
+
+func rock(i,p,size,glow):
+	g.art("gem"+str(rock_type[i]),p,size,size)
+	var m=p+Vector2(-2,13)
+	g.circle(m,66,Color("39200ebe"))
+	g.circle(m,60,Color("ffdc77") if glow else Color("faefd5"))
+	g.circle(m,54,Color("fff9e4"))
+	g.text(g.game_order[i].hanzi,m,92,g.INK,100,1)

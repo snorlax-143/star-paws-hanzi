@@ -1,0 +1,103 @@
+// In-browser checks, using the actual HTML teacher and gamepad adapter. Audio
+// decode is tested separately. Simulate cue boundaries to avoid long real waits.
+module.exports=async function storyWalk(expected){
+  const {g,poll}=window.sim,ui=g.teacher,stage=ui.theater
+  const check=(ok,msg)=>{if(!ok)throw Error([msg,ui.active,stage.card.hanzi].join(' / '))}
+  const tick=n=>{for(let i=0;i<n;i++)g.step(.05)}
+  const query=s=>document.querySelector(s)
+  const events=[]
+  g.opts.sound=g.opts.music=false
+  g.opts.voice=g.opts.teach=true
+  g.audio.queue=(ids,delay,callback)=>{
+    for(const id of ids){
+      const name=String(id)
+      check(!/^e\d+$/.test(name)||ui.active==='lesson','English outside the lesson')
+      events.push(name)
+      callback?.(name,1)
+    }
+    callback?.('',0)
+  }
+  const pad={index:2,axes:[0,0],buttons:Array.from({length:16},()=>({pressed:false}))}
+  Object.defineProperty(navigator,'getGamepads',{value:()=>[pad]})
+  poll()
+  const press=k=>{
+    pad.buttons[k].pressed=true;poll()
+    pad.buttons[k].pressed=false;poll()
+  }
+  const [A,B,X,Y,LB,RB,L,R]=[0,1,2,3,4,5,14,15]
+  g.draw()
+  check(g.zones.some(([,name])=>name==='theater'),'map entry')
+  const original=[g.book,g.half,g.last_game].join(',')
+  g.activate('theater')
+  check(ui.active==='gallery'&&stage.group===0,'first chapter')
+  press(RB);press(R);check(stage.card.hanzi==='星','pad chapter and word')
+  press(L);press(LB)
+  let total=0,picks=0
+  for(let group=0;group<6;group++){
+    check(ui.active==='gallery'&&stage.group===group,'chapter order')
+    press(A)
+    for(let i=0;i<5;i++){
+      const d=stage.card
+      check(ui.active==='lesson'&&ui.origin==='story'&&d.hanzi===expected[total],'teach the same word')
+      check(ui.lines.join(',')===[d.rank,'e'+d.rank,'j'+d.rank,'k'+d.rank,'s'+d.rank].join(','),'one English aside')
+      check(query('.example h2').textContent===d.word&&query('.english').textContent===d.english,'word card')
+      check(query('.subtitles span:not([hidden])').textContent===d.sentence,'narration and example together')
+      check(!query('.english.reading'),'cue finished')
+      if(total===0){
+        press(X);press(Y);tick(170)
+        check(!ui.auto&&ui.active==='lesson','manual replays hold the lesson')
+        press(12)
+        g.pad.has_focus=false;tick(163);g.pad.has_focus=true
+        check(ui.active==='lesson','background freeze')
+        tick(124)
+      }else press(A)
+      const j=stage.job
+      check(ui.active==='showtime'&&j.h===d.hanzi,'launch playable scene')
+      check(events.at(-1)==='t'+d.rank,'game has a Chinese instruction')
+      check(!query('.english')&&query('.spokenWord').textContent===d.word,'only Chinese in gameplay')
+      if(ui.film.active){
+        check(j.points.length===j.labels.length&&j.points.every(({u,v,width,height})=>
+          u>0&&u<1&&v>0&&v<1&&width>.08&&height>.14),'targets in frame')
+        check(ui.film.scene.r.gl.getError()===0,'WebGL error')
+      }else check(query('.still .wordpic')&&query('.still .hot'),'fallback')
+      if(!j.many&&j.labels.length>1){
+        if(j.selected===j.goal)press(R)
+        press(A)
+        check(!j.solved&&j.misses===1&&g.money===2*total&&!g.stats[d.hanzi],'gentle retry')
+        for(let k=0;k<3&&j.selected!==j.goal;k++)press(R)
+      }
+      press(X);press(Y)
+      for(let k=0;k<j.need;k++){
+        press(A);picks++
+        if('三四五七九十'.includes(j.h)&&k<j.need-1)
+          check(events.at(-1).startsWith('act/n')&&events.at(-1).endsWith('_'+(k+1)),'spoken counter')
+      }
+      check(j.solved&&g.money===2*(total+1)&&g.stats[d.hanzi]===1,'award exactly once')
+      check(g.faults.includes(d.rank)===!!j.misses,'review mistakes')
+      press(A);check(g.stats[d.hanzi]===1&&ui.active==='showtime','prevent duplicate completion')
+      total++
+      tick(51)
+    }
+    check(ui.active==='curtain'&&query('.prizes').children.length===5,'chapter complete')
+    if(group<5)press(A)
+  }
+  g.restore()
+  check(g.shows.length===30&&g.money===60&&Object.keys(g.stats).length===30,'theater save')
+  check(original===[g.book,g.half,g.last_game].join(','),'theater must leave normal progress alone')
+  press(B);press(B)
+  check(!ui.active&&g.scene==='map','pad return')
+  ui.learn('大')
+  ui.action('storyFor')
+  check(ui.active==='showtime'&&stage.single&&stage.card.hanzi==='大','practice from lookup')
+  stage.pick(0);tick(51)
+  check(ui.active==='curtain'&&g.stats.大===2&&!g.faults.includes(22),'single word and clear review')
+  ui.action('search');check(ui.active==='finder','back to lookup')
+  ui.action('back')
+  stage.open(4);g.opts.teach=false
+  press(A)
+  check(ui.active==='showtime'&&stage.job.h==='人','respect teaching toggle')
+  press(B);press(B)
+  ui.teach([g.by_char.雨],'lookup')
+  check(ui.lines.join(',')===[g.by_char.雨.rank,...['e','m','h','s'].map(p=>p+g.by_char.雨.rank)].join(','),'other lessons')
+  return {stories:total,actions:picks,render:ui.film.active?'3D':'fallback',cues:events.length}
+}

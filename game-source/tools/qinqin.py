@@ -73,7 +73,7 @@ def clip_path(k,version=0):
 unique_keys = unique()
 
 
-def prepare_model(args):
+def prepare_model(args,lines=LINES):
     helper = runpy.run_path(str(args.helper.resolve()))
     repo = (args.repo or helper['DEFAULT_REPO']).resolve()
     profile = helper['profile_defaults'](repo, 'qinqin')
@@ -98,7 +98,7 @@ def prepare_model(args):
     pre=tts.text_preprocessor
 
     def feature(k,version):
-        text=LINES[k].replace('“','').replace('”','')
+        text=lines[k].replace('“','').replace('”','')
         if k.isdigit():
             # Supply the textbook phonemes to the model without substituting
             # homophones in its BERT text or relying on isolated polyphones.

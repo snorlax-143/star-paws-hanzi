@@ -2,7 +2,7 @@ const {vec,Input,PadButton,PadAxis}=require('./engine')
 const stage=document.querySelector('#stage')
 // A printed number on the keypad always selects that tile in the game,
 // even if Num Lock happens to be off. Leave text input to the browser.
-const gameKey=e=>/^Numpad[1-8]$/.test(e.code)?e.code.charCodeAt(6):e.keyCode
+const gameKey=e=>/^Numpad[1-9]$/.test(e.code)?e.code.charCodeAt(6):e.keyCode
 function size(){
   const w=window.innerWidth,h=window.innerHeight
   const portrait=h>w&&stage.classList.contains('learning')
@@ -11,13 +11,13 @@ function size(){
 }
 function bindInputs(g,board){
   size()
-  window.addEventListener('resize',size)
+  window.addEventListener('resize',()=>{size();g.teacher.film.resize()})
   const pad=g.pad
   const controllers=new Map()
   let unlocked=false
   function unlock(){
     g.audio.init()
-    if(!unlocked&&g.opts.voice)g.speak('start',.38)
+    if(!unlocked&&!g.teacher.active&&g.opts.voice)g.speak('start',.38)
     unlocked=true
   }
   document.addEventListener('pointerdown',unlock,true)
@@ -56,6 +56,11 @@ function bindInputs(g,board){
     if(g.teacher.active)return g.teacher.key(e)
     if(g.loading)return
     const k=gameKey(e)
+    if(k===57&&g.scene==='map'&&!g.overlay){
+      e.preventDefault()
+      if(!e.repeat)g.activate('theater')
+      return
+    }
     const typing=g.scene==='map'&&/^[a-zü]$/i.test(e.key)
     if(!g.overlay&&(typing||e.key==='/'&&['book','map'].includes(g.scene))){
       e.preventDefault()
@@ -96,6 +101,10 @@ function bindInputs(g,board){
     g.audio.ctx?.resume().catch(()=>{})
   })
   window.addEventListener('pagehide',()=>g.store_progress())
+  const lessonPress=(id,k)=>{
+    if(!pad.active||pad.device!==id)pad.use(id)
+    g.teacher.pad(k)
+  }
   function poll(){
     let pads
     try{pads=Array.from(navigator.getGamepads?.()||[]).filter(Boolean)}catch{return}
@@ -125,7 +134,7 @@ function bindInputs(g,board){
         const value=p.axes[i]||0
         if(value!==prev.axes[i]){
           if(!g.teacher.active)pad.input(new PadAxis(id,i,value))
-          else if(Math.abs(value)>.6&&Math.abs(prev.axes[i])<=.6)g.teacher.pad(i===0?(value<0?14:15):(value<0?12:13))
+          else if(Math.abs(value)>.6&&Math.abs(prev.axes[i])<=.6)lessonPress(id,i===0?(value<0?14:15):(value<0?12:13))
           prev.axes[i]=value
         }
       }
@@ -134,7 +143,7 @@ function bindInputs(g,board){
         if(pressed!==!!prev.buttons[i]){
           prev.buttons[i]=pressed
           if(pressed)unlock()
-          if(g.teacher.active){if(pressed)g.teacher.pad(i)}
+          if(g.teacher.active){if(pressed)lessonPress(id,i)}
           else pad.input(new PadButton(id,i,pressed))
         }
       }

@@ -21,6 +21,11 @@ function verify(){
   assert.equal(lookup(cards,'da3')[0][0],'打')
   assert.equal(lookup(cards,'lv4')[0][0],'绿')
   assert.equal(lookup(cards,'<script>').length,0)
+  const {groups,items}=require('./stories')
+  const lessonChars=groups.map(([,chars])=>chars).join('')
+  assert.equal(lessonChars,'车狗猫山水火星小大飞'+cards.slice(0,20).map(d=>d[0]).join(''))
+  assert.equal(new Set(lessonChars).size,30)
+  for(const h of lessonChars)assert(items[h]&&items[h].hint&&items[h].joke&&items[h].job)
   const html=read('index.html').toString()
   const one=fs.readFileSync(new URL(offline),'utf8')
   for(const content of [html,one]){
@@ -30,13 +35,18 @@ function verify(){
   // Each released entry must point to the reviewed, independently
   // decodable Opus clip. No synthesis service or OS voice is required.
   const {clips}=require('./pack-audio.cjs').unpack()
-  const lines=require('../game-source/tools/narration.cjs')
-  assert.deepEqual(lines,require('../game-source/narration.json'))
+  const lines=require('./pack-audio.cjs').lines
+  assert.deepEqual(require('../game-source/tools/narration.cjs'),require('../game-source/narration.json'))
   const records=JSON.parse(html.split('RECORDINGS=')[1].split(',AUDIO=')[0])
   const embedded=JSON.parse(one.split(',AUDIO=')[1].split('};')[0]+'}')
   const files=new Map()
   for(const s of [html,one])assert(!/speechSynthesis|SpeechSynthesisUtterance/.test(s))
-  for(let n=1;n<=1100;n++)for(const p of ['','s','m','h'])assert(lines[p+n])
+  for(let n=1;n<=1100;n++)for(const p of ['','s','m','h','e'])assert(lines[p+n])
+  for(const [i,[h]] of cards.entries()){
+    const n=i+1
+    assert(/^[a-zA-Z '\-!?.,]+$/.test(lines['e'+n]),lines['e'+n])
+    if(items[h])for(const code of 'jkt')assert(lines[code+n])
+  }
   for(const [id,text] of Object.entries(lines)){
     const [file,start,size]=records[id]
     if(!files.has(file)){
@@ -46,7 +56,7 @@ function verify(){
     const chunk=files.get(file).subarray(start,start+size)
     assert(chunk.equals(clips.get(text)),id)
   }
-  console.log('PASS 1100 keyboard lookups and',Object.keys(lines).length,'qinqin cues in both releases')
+  console.log('PASS 1100 keyboard lookups and',Object.keys(lines).length,'speech cues in both releases')
 }
 
 async function run(){
@@ -54,7 +64,7 @@ async function run(){
   execFileSync(process.execPath,['build.cjs','--quick','--test'])
   const b=await chromium.launch({headless:true})
   const errors=[]
-  async function open(sim=false,isLocal=false,legacy=false){
+  async function open(sim=false,isLocal=false,legacy=false,noGL=false){
     const p=await b.newPage({viewport:{width:1280,height:720}})
     p.on('pageerror',e=>errors.push(e.message))
     p.setDefaultTimeout(10000)
@@ -67,6 +77,12 @@ async function run(){
       requests.push(file)
       const where=sim&&file==='index.html'?'../game-tests/sim.html':path.join('dist',file)
       return route.fulfill({path:path.resolve(where)})
+    })
+    if(noGL)await p.addInitScript(()=>{
+      const context=HTMLCanvasElement.prototype.getContext
+      HTMLCanvasElement.prototype.getContext=function(kind,...args){
+        return kind==='webgl2'?null:context.call(this,kind,...args)
+      }
     })
     if(sim)await p.addInitScript(()=>{
       let state=7329
@@ -86,7 +102,7 @@ async function run(){
     console.log('PASS automatic teaching, exit, replay, review and',count,'characters in rotation')
     // Exercise the release audio loader, including its cache eviction and
     // Chromium's actual Opus decoder, for each distinct recording once.
-    const lines=require('../game-source/tools/narration.cjs')
+    const lines=require('./pack-audio.cjs').lines
     const voiceIds=Array.from(new Map(Object.entries(lines).map(([id,text])=>[text,id])).values())
     const seconds=await rounds.evaluate(async ids=>{
       const {audio}=sim.g
@@ -96,15 +112,23 @@ async function run(){
         await Promise.all(ids.slice(start,start+8).map(async id=>{
           const buffer=await audio.clip(id)
           if(buffer.duration<.3||buffer.duration>15||!buffer.getChannelData(0).some(x=>Math.abs(x)>.02)){
-            throw Error('Bad qinqin recording '+id)
+            throw Error('Bad speech recording '+id)
           }
           total+=buffer.duration
         }))
       }
       return Math.round(total)
     },voiceIds)
-    console.log('PASS Web Audio decoded',voiceIds.length,'qinqin recordings,',seconds,'seconds')
+    console.log('PASS Web Audio decoded',voiceIds.length,'speech recordings,',seconds,'seconds')
     await rounds.close()
+    const sequence=require('./stories').groups.map(([,chars])=>chars).join('')
+    for(const noGL of [false,true]){
+      const {p:theater}=await open(true,false,false,noGL)
+      const result=await theater.evaluate(require('./test-theater.cjs'),sequence)
+      if(noGL)assert.equal(result.render,'fallback')
+      console.log('PASS story lessons, jobs, save and controller',result)
+      await theater.close()
+    }
     const {p}=await open(true)
     const report=await p.evaluate(require('./test-rules.cjs'))
     console.log('PASS desktop scenarios',report)
@@ -142,7 +166,7 @@ async function run(){
       await p.locator('#lookup').evaluate(input=>input.dispatchEvent(new CompositionEvent('compositionend',{bubbles:true})))
       assert.equal(await p.locator('.candidate').count(),3)
       await press('Enter')
-      await p.waitForSelector('.lesson canvas:visible')
+      await p.waitForSelector('.lesson .paper canvas:visible')
       assert.equal(await p.locator('.example h2').textContent(),'大树')
       assert((await p.locator('.meaning').textContent()).includes('双臂'))
       await press('Enter')

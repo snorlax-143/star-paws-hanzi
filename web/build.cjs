@@ -8,6 +8,7 @@ process.chdir(__dirname)
 const read = file => fs.readFileSync(file,'utf8')
 const data = name => JSON.parse(read('../game/data/'+name+'.json'))
 const cards = data('cards'), missions = data('missions'), trucks = data('trucks')
+const dialogue=require('./dialogue.cjs')
 const {characters,notice,source} = data('handwriting')
 const sites = 'dist/'
 fs.mkdirSync(sites,{recursive:true})
@@ -61,7 +62,7 @@ async function build() {
       for(const [x,y] of line) bytes.push(...[x,900-y].map(t=>Math.round(Math.min(255,Math.max(0,t/4)))))
     }
     if(!lines[i].startsWith(h)||lines[i].length<2) throw Error('Check meaning '+i+' '+h+' '+lines[i])
-    return [h,p,w,wp,s,image(pic),n,lines[i].slice(1),d.target_index]
+    return [h,p,w,wp,s,image(pic),n,lines[i].slice(1),d.target_index,dialogue['e'+d.rank]]
   })
   for(const m of missions) if(m.art.endsWith('.png'))m.art=image(m.art)
   const fleet=trucks.map(({id,name,feature,sentence,image})=>({id,name,feature,sentence,image}))

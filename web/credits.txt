@@ -3,6 +3,10 @@ https://github.com/snorlax-143/star-paws-hanzi
 
 场景、原创角色、游戏标志、伙伴和工程车沿用本项目的原创插画，使用 ImageGen 制作。
 游戏逻辑和菜单由本仓库的 Godot 原版脚本生成。音乐和音效由项目程序合成，字词、例句、字义、字形提示和游戏对白均使用 qinqin 声音，经 GPT-SoVITS V2ProPlus 在本地合成。
+字词剧场中的星豆、小动物、场景与道具是本项目用 WebGL 2 建模并编排的循环动画。其他字卡的浮雕按例词插图轮廓生成。角色配音、解说和数数提示使用本地 qinqin 模型合成。
+英语读音使用 Kokoro-82M v1.0 在本地合成。模型和推理软件未随游戏分发。
+https://huggingface.co/hexgrad/Kokoro-82M
+https://github.com/thewh1teagle/kokoro-onnx
 课程以《义务教育语文课程标准（2022 年版）》基本字及《通用规范汉字表》一级字为基础，自编选字和课次。拼音由 pypinyin 生成初稿并按语境校订。字卡只讲所选例词里的一种意思。
 字形故事参考香港中文大学《汉语多功能字库》https://humanum.arts.cuhk.edu.hk/Lexis/lexi-mf/
 “记字妙招”是认字联想，不作为字源解释。
