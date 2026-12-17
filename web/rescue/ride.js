@@ -3,12 +3,17 @@ const {chapters,route,tally}=require('./route')
 // Position is measured in toy-track units. The same simulation drives both
 // renderers. Nothing, including help or a pickup, needs a wall clock.
 const speed=3.84
-const home=[0,1,1,1,0]
+const {obstacles}=require('./expansion')
+const home=[0,1,1,1,0,0,1,1,1,0,1,1]
 const left=new Set(['arch','fan','reef','bud','wheel','gear','battery','sneak'])
 const sockets=new Set(['socket','charger'])
 const stops={biscuit:2.099,arch:3.254,fan:1.92,bell:1.92,reef:1.93,jelly:1.77,
   ice:2.66,bud:2.66,wheel:2.66,corn:2.66,gear:1.82,battery:1.82,
   socket:2.29,charger:2.29,sneak:2.85,wind:2.28,ramp:1.05,'+':.08}
+for(const [key,[side,,stop]] of Object.entries(obstacles)){
+  if(!side)left.add(key)
+  stops[key]=stop
+}
 const clip=(n,min,max)=>Math.min(max,Math.max(min,n))
 const approach=(a,b,delta)=>a+clip(b-a,-delta,delta)
 const required=item=>Number(!left.has(item.name))
@@ -35,7 +40,7 @@ class Ride{
     this.mode=this.sections[0].mode
     this.side=home[this.mode]
     this.size=this.goalSize()
-    this.throttle=this.side
+    this.tool=this.throttle=this.side
     if(checkpoint)this.restore(checkpoint)
   }
   get item(){return this.items[this.index]}
@@ -122,12 +127,12 @@ class Ride{
     }
     const prev=this.items[this.index-1]
     this.x=prev.x+.42
-    if(payload(prev.name))this.cargo=prev.name
+    if(payload(prev.name)||prev.name==='pallet'||prev.name==='parcel')this.cargo=prev.name
     while(this.sections[this.group+1]?.at<=this.x)this.group++
     this.mode=this.sections[this.group].mode
     this.side=cp.side===1?1:0
     this.y=this.target
-    this.throttle=this.side
+    this.tool=this.throttle=this.side
     this.size=this.goalSize()
     this.mask=cp.mask&7
     this.notes=clip(cp.notes|0,0,this.stars.length)
@@ -177,6 +182,7 @@ class Ride{
       this.burst('rainbow',this.x,this.y+1.17,.96)
       this.emit('mode',this.mode)
     }
+    this.tool=approach(this.tool,this.side,dt*3.66)
     const lock=this.items[this.index-1]
     const inPipe=lock?.name==='arch'&&this.x<lock.x+1.42
     const goal=inPipe?.69:this.goalSize()
@@ -189,7 +195,8 @@ class Ride{
       this.vy+=((this.target-this.y)*54-this.vy*11.4)*dt
       this.y=clip(this.y+this.vy*dt,.05,3.18)
     }else{
-      this.vy-=19.6*dt
+      const gravity=this.mode===7?this.side?23.366:15.819:19.6
+      this.vy-=gravity*dt
       this.y+=this.vy*dt
       if(this.y>3.58){
         this.y=3.58
@@ -222,7 +229,8 @@ class Ride{
         if(good&&item.amount>=1)this.solve(item)
       }
       if(this.item===item&&left<=this.speed*dt+.001){
-        if(this.passes(item))this.solve(item)
+        if(obstacles[item.name])this.operate(item,dt)
+        else if(this.passes(item))this.solve(item)
         else{
           this.x=item.x-stops[item.name]
           this.speed=0
@@ -244,6 +252,24 @@ class Ride{
       this.burst('rainbow',this.finish+1.55,2.15,2.4)
       this.emit('rescue',this)
     }
+  }
+  // The machine waits at the actual point of contact. A power changes the
+  // rig immediately. Hold its shape long enough to complete the stroke.
+  // Reversing a hydraulic arm or the blower reverses the unfinished work.
+  operate(item,dt){
+    this.x=item.x-stops[item.name]
+    this.speed=0
+    const match=required(item)===this.side
+    if(!match){
+      item.amount=approach(item.amount,0,dt*2.29)
+      this.block(item)
+      return
+    }
+    if(this.mode!==7&&this.y>.116)return
+    const duration=[.593,.506,.837,.716,.907,.744][this.mode-6]
+    item.amount=approach(item.amount,1,dt/duration)
+    if(item.amount<1)return
+    this.solve(item)
   }
   passes(item){
     const high=this.y>2.09
@@ -293,7 +319,14 @@ class Ride{
     this.stop=-1
     if(name!=='+'&&this.pressed.has(this.glyph)&&(required(item)===this.side||name==='corn'||name==='biscuit'&&this.size<.93))this.used.add(this.glyph)
     this.index++
-    if(name==='biscuit'&&this.size<.93){
+    if(obstacles[name]){
+      if(name==='pallet'||name==='parcel')this.cargo=name
+      else if(name==='shelf'||name==='mail')this.cargo=''
+      if(name==='balloonbridge'||name==='cloudstep')this.launch(8.36,'lift')
+      if(name==='blockcar'||name==='boulder')this.boost=.616
+      const fx=name==='carrot'?'leaf':name==='snowball'?'bubble':this.mode===11?'rainbow':this.mode===7?'land':'spark'
+      this.burst(fx,item.x,this.mode===11?2.3:1.321,.894)
+    }else if(name==='biscuit'&&this.size<.93){
       item.result='over'
       this.vy=Math.max(this.vy,4.6)
       this.boost=.8

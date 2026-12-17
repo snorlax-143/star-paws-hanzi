@@ -32,6 +32,8 @@ function readBank(file,lines){
 function group(id){
   if(/^h\d+$/.test(id))return 'hints'
   if(id.startsWith('act/'))return 'theater'
+  if(id.startsWith('esite/')||/^site\/(word|ex|sense)/.test(id))return 'fleet'
+  if(id.startsWith('site/'))return 'toys'
   if(id.startsWith('ride/'))return 'ride'
   if(/^[msejkt]?\d+$/.test(id)){
     const rank=Number(id.replace(/^[msejkt]/,''))

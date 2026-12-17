@@ -15,7 +15,13 @@ module.exports=async function testRounds(){
   const first='车狗猫山水',second='火星小大飞'
   g.opts.sound=g.opts.music=g.opts.voice=false
   check(next()===first,'introduction')
-  g.activate('isle0')
+  const draw=mode=>{
+    // Choose a known position in the test bag, then commit through the map.
+    g.bag=[mode];g.activate('shuffle')
+    check(g.overlay==='draw'&&g.roll.mode===mode,'preview on map')
+    g.activate('finishRoll')
+  }
+  draw(0)
   check(pack()===first&&next()===second,'reserve new hand on start')
   tick(384)
   check(g.teacher.index===1&&g.clock===0,'auto teaching without audio')
@@ -31,7 +37,7 @@ module.exports=async function testRounds(){
   check(g.scene==='map'&&next()===second&&!g.teacher.active,'cancel auto lesson')
   g.book=50;g.half=0;g.restore()
   check(next()===second&&!g.money&&!Object.keys(g.stats).length,'persistent cursor without free rewards')
-  g.activate('isle2')
+  draw(2)
   check(pack()===second&&next()==='一二三四五','switch games')
   tick(1950)
   await ready()
@@ -39,8 +45,8 @@ module.exports=async function testRounds(){
   g.press(27);g.activate('home')
   g.pad.remembered='isle0'
   g.restore()
-  check(g.pad.remembered==='isle2','remember last ordinary game after reload')
-  g.press(50)
+  check(g.last_game===2&&g.pad.remembered==='rescue','remember ordinary game separately from home selection')
+  draw(1)
   check(pack()==='一二三四五','new hand after unfinished flight')
   g.teacher.pad(0)
   await ready()
@@ -60,6 +66,8 @@ module.exports=async function testRounds(){
   check(pack()==='一二三四五'&&next()==='六七八九十','explicit retry')
   match()
   g.press(13)
+  check(g.overlay==='draw','draw again from results')
+  tick(86)
   check(pack()==='六七八九十'&&g.teacher.auto&&next()==='人入口手足','one press for new characters')
   g.teacher.action('back')
   g.faults=[2,4,7]
@@ -75,7 +83,7 @@ module.exports=async function testRounds(){
   g.navigate('book')
   g.ui.page=110;g.activate('take1')
   const last=g.cards.slice(-5)
-  g.activate('isle5')
+  draw(5)
   check(pack()===chars(last)&&next()==='一二三四五','final group wraps to lesson one')
   g.teacher.action('back')
   const save=g.store_progress

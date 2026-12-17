@@ -16,6 +16,7 @@ const faces=[
   '<path fill="#59ceff" d="M5 32Q6 14 26 17Q42 17 50 38Q52 25 62 27Q63 36 56 42Q43 63 16 53Q4 48 5 32Z"/><path fill="#ffeec9" d="M9 43Q28 50 49 46Q26 65 9 43"/><path fill="none" stroke="#a1faff" stroke-width="4" stroke-linecap="round" d="M26 13Q24 4 18 7M28 13Q31 2 36 8"/>'
 ]
 function face(i){
+  i=i%6
   const y=i===2?3:0
   let detail='<path d="M26 43q6 8 12 0" stroke="#542842" stroke-width="2.8" fill="none" stroke-linecap="round"/>'
   if(i===3)detail='<path d="M24 39Q32 31 40 39Q32 49 24 39" fill="#f87024"/>'
@@ -26,11 +27,12 @@ function face(i){
 const stamps=mask=>[0,1,2].map(i=>'<span class="'+(mask&(1<<i)?'won':'')+'">'+paw+'</span>').join('')
 const action=(id,label,body,cls)=>'<button type="button" data-do="'+id+'" aria-label="'+label+'" class="'+cls+'">'+body+'</button>'
 const keycap=(a,b)=>'<kbd><span class="rKey">'+a+'</span><span class="rPad">'+b+'</span></kbd>'
-function powerButtons(mode){
+function powerButtons(mode,words=chapters[mode].words,band=false){
   const chapter=chapters[mode],sub=mode===1
-  const side=i=>action('power'+i,chapter.words[i],
+  const side=i=>action('power'+i,words[i],
     '<b>'+chapter.pair[i]+'</b>'+keycap(i?'→':'←',i?'RB':'LB'), 'power p'+mode+'-'+i)
-  return side(0)+action('hop',sub?'转一圈':'跳起来','<b>'+(sub?'转':'跳')+'</b>'+keycap('空格','A'),'power leap')+side(1)
+  const label=band?'换一组':sub?'转一圈':'跳起来'
+  return side(0)+action('hop',label,'<b>'+label[0]+'</b>'+keycap('空格','A'),'power leap')+side(1)
 }
 function dashboard(run){
   const chapter=chapters[run.level]
@@ -49,7 +51,9 @@ function dashboard(run){
 function station(save,selected){
   const visited=save.clears.filter(Boolean).length
   const all=visited===chapters.length
-  const tiles=chapters.map(({name,pair,pet},i)=>{
+  const offset=selected<6?0:6
+  const tiles=chapters.slice(offset,offset+6).map(({name,pair,pet},n)=>{
+    const i=offset+n
     const cp=save.trips[i],done=save.clears[i]>0
     return action('drive'+i,(cp?'继续':'去找')+pet,
       '<span class="postNumber">'+(i+1)+'</span>'+
@@ -57,30 +61,30 @@ function station(save,selected){
       '<div class="postTitle"><b>'+name+'</b><div class="ridePaws">'+stamps(save.paws[i])+'</div></div>'+
       '<div class="postPair">'+(pair?[...pair].map(c=>'<b>'+c+'</b>').join(''):'<b>★</b>')+'</div>'+
       (cp?'<em>继续</em>':done?'<em>✓</em>':''),
-      'ridePost post'+i+(i===selected?' chosen':''))
+      'ridePost post'+n+(i===selected?' chosen':''))
   }).join('')
-  return `<header>${btn('map','‹ 地图')}<h1>汉字变形车</h1>
-      ${visited?btn('party','♫　伙伴乐队','orange'):''}<span class="rideCounter">${all?'全员到齐':visited+'/6'}　${paw} ${medals(save)}/18</span></header>
+  return `<header>${btn('map','‹ 首页')}<h1>汉字变形车</h1>
+      ${btn('otherLine',offset?'‹ 星星线':'工程线 ›','teal')}${visited?btn('party','♫　伙伴乐队','orange'):''}<span class="rideCounter">${all?'全员到齐':visited+'/12'}　${paw} ${medals(save)}/36</span></header>
     <div class="rideTiles">${tiles}</div>
-    <footer><span class="rKey">方向键选关　·　回车出发</span><span class="rPad">十字键选关　·　A 出发</span></footer>`
+    <footer><span class="rKey">方向键选关　·　PageUp / PageDown 换线　·　回车出发</span><span class="rPad">十字键选关　·　LB / RB 换线　·　A 出发</span></footer>`
 }
 function paused(run){
   return `<div class="rideDialog" role="dialog" aria-label="暂停">
      <div class="rideBanner">${face(run.level)}<b>${chapters[run.level].name}</b></div>
      ${btn('playOn','▶　继续','orange chosen')}
      <div class="pauseStudy">${[...run.powerSet.pair].map(c=>btn('learn'+c,'学「'+c+'」','teal')).join('')}</div>
-     <div class="pauseOptions">${btn('retry','重来')}${btn('station','选关')}${btn('map','地图')}</div>
+     <div class="pauseOptions">${btn('retry','重来')}${btn('station','选关')}${btn('map','首页')}</div>
    </div>`
 }
 function conclusion(run,save){
   const chapter=chapters[run.level],complete=save.clears.every(Boolean)
   const caption=chapter.pet+(run.level===5?'出发啦！':'得救啦！')
   return `<div class="rideDone" role="dialog" aria-label="救援成功">
-    <div class="shout">${complete&&run.level===5?'全员到齐！':caption}</div>
+    <div class="shout">${complete&&run.level===11?'全员到齐！':caption}</div>
     <div class="haul"><div class="ridePaws">${stamps(run.mask)}</div><span>${star} +${run.reward}</span></div>
     <div class="rideActions">
       ${btn('station','选关')}
-      ${btn('advance',(run.level===5&&complete?'开派对':'下一关')+' '+arrow,'chosen orange')}
+      ${btn('advance',(run.level===11&&complete?'开派对':'下一关')+' '+arrow,'chosen orange')}
       ${btn('retry','再玩一次','teal')}
     </div>
   </div>`

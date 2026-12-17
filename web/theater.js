@@ -1,5 +1,5 @@
 const {$,btn,wordPic,speaker,term}=require('./ui')
-const {items,groups}=require('./stories')
+const {shows:items,groups,showOrder,prompt}=require('./siteplay/bills')
 const {Job,countId}=require('./job')
 const clamp=(n,max)=>Math.max(0,Math.min(max,n))
 const arrows={ArrowLeft:14,ArrowRight:15,ArrowUp:12,ArrowDown:13}
@@ -22,20 +22,23 @@ class Theater{
   get deck(){return Array.from(groups[this.group][1],h=>this.g.by_char[h])}
   get card(){return this.deck[this.index]}
   get playKey(){return this.g.pad.active&&this.g.pad.device>=0?'A':'回车'}
-  get header(){
-    return `<header>${btn('home','‹ 地图')}<h1>字词剧场</h1>
-      <div class="showCount"><img src="${ASSET.star}" alt="已完成">${this.g.shows.length} / 30</div></header>`
+  header(choose=false){
+    return `<header>${btn('home','‹ 首页')}<h1>字词剧场</h1>${choose?btn('fleet','工程车学字','orange'):''}
+      <div class="showCount"><img src="${ASSET.star}" alt="已完成">${this.g.shows.length} / ${Object.keys(items).length}</div></header>`
   }
   open(group){
     const old=this.g.shows
     if(group===undefined){
-      const next=groups.findIndex(([,hs])=>[...hs].some(h=>!old.includes(h)))
-      group=Math.max(0,next)
+      group=showOrder.find(i=>[...groups[i][1]].some(h=>!old.includes(h)))??0
     }
     this.single=false
     this.done.clear()
     this.gallery(group)
     if(this.g.opts.voice)this.g.speak('act/intro',.14)
+  }
+  moveChapter(offset){
+    const pos=showOrder.indexOf(this.group)
+    this.gallery(showOrder[(pos+offset+showOrder.length)%showOrder.length])
   }
   gallery(group=this.group,index){
     if(this.group!==group)this.done.clear()
@@ -43,7 +46,8 @@ class Theater{
     this.group=(group+groups.length)%groups.length
     const deck=this.deck
     this.index=index??Math.max(0,deck.findIndex(d=>!this.g.shows.includes(d.hanzi)))
-    const tabs=groups.map(([name,chars],i)=>{
+    const tabs=showOrder.map(i=>{
+      const [name,chars]=groups[i]
       const marked=[...chars].every(h=>this.g.shows.includes(h))
       return btn('chapter:'+i,(marked?'✓ ':'')+name,i===this.group?'current':'')
     }).join('')
@@ -51,12 +55,12 @@ class Theater{
       const ok=this.g.shows.includes(d.hanzi)
       return btn('start:'+i,wordPic(d.image)+`<span>${d.hanzi}</span>${ok?'<b>✓</b>':''}`,'ticket')
     }).join('')
-    this.ui.show('gallery',`${this.header}
+    this.ui.show('gallery',`${this.header(true)}
       <nav class="chapters" aria-label="故事组">${tabs}</nav>
       <article class="marquee"><button type="button" class="screen" data-do="go" aria-label="开始这个故事"></button>
         <aside><h2></h2><div class="tickets">${choices}</div>
         ${btn('go','▶　开始玩<kbd>' +this.playKey+'</kbd>','orange primary')}</aside>
-      </article><footer>${this.g.pad.active?'方向键选故事　·　LB / RB 换组　·　A 开始':'点一个字开始玩　·　左右选字　·　上下换组'}</footer>`)
+      </article><footer>${this.g.pad.active?'方向键选故事　·　LB / RB 换组　·　A 开始　·　Y 工程车':'点一个字开始玩　·　左右选字　·　上下换组'}</footer>`)
     for(const [i,b] of [...document.querySelectorAll('.ticket')].entries()){
       b.onpointerenter=e=>{if(e.pointerType==='mouse'&&i!==this.index)this.preview(i)}
       b.onfocus=()=>{if(i!==this.index)this.preview(i)}
@@ -68,10 +72,15 @@ class Theater{
     const d=this.card,screen=$('.marquee .screen')
     for(const [n,b] of [...document.querySelectorAll('.ticket')].entries())b.classList.toggle('selected',n===this.index)
     $('.marquee h2').innerHTML=term(d)
-    screen.classList.remove('still')
-    screen.innerHTML=wordPic(d.image)
+    screen.replaceChildren()
     this.film.mount(screen,d)
     this.film.mute=true
+  }
+  playPreview(h){
+    this.single=false
+    this.done.clear()
+    this.group=groups.findIndex(([,chars])=>chars.includes(h))
+    this.start(groups[this.group][1].indexOf(h))
   }
   forWord(h){
     this.single=true
@@ -99,6 +108,7 @@ class Theater{
     const j=this.job=new Job(h)
     this.padMode=this.g.pad.active&&this.g.pad.device>=0
     this.pointer=null
+    this.releasedAt=-Infinity
     this.hinted=false
     this.prompt=items[h].job
     this.ui.show('showtime',`
@@ -125,22 +135,10 @@ class Theater{
     this.film.mount(screen,d,(scene,t,talk)=>{
       scene.jobFrame(j,t,talk)
       this.project()
-    },()=>this.flat(screen))
-    if(this.film.active)this.bind(screen)
+    })
+    this.bind(screen)
     this.choose()
-    if(this.g.opts.voice)this.g.speak('t'+d.rank,.09)
-  }
-  flat(screen){
-    const j=this.job
-    j.drag=null
-    this.pointer=null
-    this.tool.hidden=true
-    screen.insertAdjacentHTML('afterbegin',wordPic(this.card.image))
-    for(const b of this.buttons){
-      b.removeAttribute('style')
-      b.onclick=()=>this.pick(Number(b.dataset.index))
-    }
-    for(const name of ['down','up','move','cancel'])screen['onpointer'+name]=null
+    if(this.g.opts.voice)this.g.speak(prompt(d),.09)
   }
   project(){
     const j=this.job
@@ -200,17 +198,22 @@ class Theater{
       }
       if(j.swipe)trace(p)
     }
+    const release=()=>{
+      if(this.pointer&&j.solved)this.releasedAt=j.time
+      this.pointer=null
+      j.drag=null
+    }
     screen.onpointerup=e=>{
       if(!this.pointer||this.pointer.id!==e.pointerId)return
       const p=point(e),idx=at(p),from=this.pointer.first
       if(j.swipe)trace(p)
       else if(idx>=0)this.pick(idx)
+      else if(this.pointer.drag&&j.need===1&&(nearby(j.handle,p,1.34)||nearby(j.points[0],p,1.47)))this.pick(0)
       else if(this.pointer.drag&&j.h==='车'&&from===0&&p.u>0&&p.u<.73&&p.v>.1&&p.v<1)this.pick(0)
       else if(this.pointer.drag&&!j.solved)this.highlight(true)
-      j.drag=null
-      this.pointer=null
+      release()
     }
-    screen.onpointercancel=screen.onlostpointercapture=()=>{this.pointer=null;j.drag=null}
+    screen.onpointercancel=screen.onlostpointercapture=release
     screen.oncontextmenu=e=>e.preventDefault()
   }
   choices(){
@@ -261,7 +264,7 @@ class Theater{
       g.sound('oops',1.1,-15)
       this.highlight(true)
       this.hinted=true
-      if(g.opts.voice)g.audio.queue(['act/again','t'+this.card.rank],.07)
+      if(g.opts.voice)g.audio.queue(['act/again',prompt(this.card)],.07)
       return
     }
     const b=this.buttons[i]
@@ -303,7 +306,7 @@ class Theater{
   finish(){
     const deck=this.single?[this.card]:this.deck
     const actions=this.single?btn('search','继续查字','orange primary'):btn('nextShow','下一组 ›','orange primary')
-    this.ui.show('curtain',`${this.header}<article>
+    this.ui.show('curtain',`${this.header()}<article>
       <h2>${this.single?this.card.word+'，学会啦！':'完成「'+this.title+'」啦！'}</h2>
       <div class="prizes">${deck.map(d=>`<div>${wordPic(d.image)}<strong>${d.word}</strong></div>`).join('')}</div>
       <nav>${btn('gallery','选故事')}${btn('againShow','再玩一次','teal')}${actions}</nav></article>
@@ -319,9 +322,13 @@ class Theater{
       if(j.elapsed>5.25&&!this.hinted){this.highlight(true);this.hinted=true}
       return
     }
+    // A sweep can solve the scene halfway through a long gesture. Let
+    // the child finish it and see the result before moving to the next word.
+    if(this.pointer||j.time-this.releasedAt<1.12)return
     if(j.elapsed>2.493&&(!this.g.audio.pending||j.elapsed>6.17))this.advance()
   }
   action(key){
+    if(key==='fleet')return this.ui.yard.open(this.g.truck,'gallery')
     const [id,value]=key.split(':')
     const ui=this.ui,g=this.g,j=this.job
     switch(id){
@@ -335,10 +342,10 @@ class Theater{
       case 'wordSound':return g.speak(this.card.rank,0,'',true)
       case 'tell':
         if(!j.solved)this.highlight(true)
-        return g.speak(j.solved?this.card.rank:'t'+this.card.rank,0,'',true)
+        return g.speak(j.solved?this.card.rank:prompt(this.card),0,'',true)
       case 'continue':return this.advance()
       case 'gallery':this.done.clear();return this.gallery(this.group)
-      case 'nextShow':this.done.clear();return this.gallery(this.group+1)
+      case 'nextShow':this.done.clear();return this.moveChapter(1)
       case 'againShow':
         this.done.clear()
         if(this.single)return this.play(this.index)
@@ -369,10 +376,11 @@ class Theater{
     const confirm=k===0||k===9,view=this.ui.active
     if(view==='gallery'){
       if(confirm)return this.start(this.index)
-      if(k===4||k===12)return this.gallery(this.group-1)
-      if(k===5||k===13)return this.gallery(this.group+1)
+      if(k===4||k===12)return this.moveChapter(-1)
+      if(k===5||k===13)return this.moveChapter(1)
       if(k===14||k===15)return this.preview(this.index+(k===14?-1:1))
-      if(k===2||k===3)this.g.speak(this.card.rank,0,'',true)
+      if(k===3)return this.action('fleet')
+      if(k===2)this.g.speak(this.card.rank,0,'',true)
     }else if(view==='showtime'){
       const j=this.job
       if(j.solved){if(confirm&&j.elapsed>.361)this.advance();return}

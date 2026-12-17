@@ -27,5 +27,22 @@ for(const [h,unit] of Object.entries(measure)){
   for(let n=1;n<tasks[h];n++)lines[countId(h,n)]=quantity(n)+unit+(unit==='颗'?(n===1?'星星':'星'):'')+'。'
 }
 for(const [id,text] of Object.entries(require('./rescue/voices')))lines['ride/'+id]=text
-if(require.main===module)process.stdout.write(JSON.stringify(lines))
+for(const [id,text] of Object.entries(require('./siteplay/voices')))lines['site/'+id]=text
+const {vocabulary,dictionary:lexicon,sense}=require('./siteplay/words')
+const {jobs}=require('./siteplay/fleet')
+const cardHints={}
+for(const [h,text] of Object.entries(sense))lines['site/sense'+h]=text+'。'
+for(const [i,group] of vocabulary.entries()){
+  for(const [n,word] of group.entries()){
+    const h=jobs[i].deck[n]
+    const [pinyin,english,sentence]=lexicon[word]
+    if(!word.includes(h)||!sentence.includes(word)||pinyin.split(' ').length!==word.length)throw Error('Check construction word '+h+' '+word)
+    const id='site/word'+h+word
+    lines[id]=word+'的'+h+'。'
+    cardHints[id]={hanzi:h,word,word_pinyin:pinyin,pinyin:pinyin.split(' ')[word.indexOf(h)]}
+    lines['site/ex'+word]=sentence
+    lines['esite/'+word]=english
+  }
+}
+if(require.main===module)process.stdout.write(JSON.stringify(process.argv.includes('--site-words')?cardHints:lines))
 module.exports=lines

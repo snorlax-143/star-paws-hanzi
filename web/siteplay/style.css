@@ -1,0 +1,45 @@
+.fleet article{display:grid;grid-template-columns:repeat(6,1fr);grid-template-rows:repeat(3,208px);gap:22px 19px;width:100%}
+.engine{border-radius:26px;background:linear-gradient(170deg,#f5feff,#c2eeff);box-shadow:inset 0 0 0 4px white,0 7px #407bbd;color:#173668;text-shadow:none;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;padding:4px 3px 13px;gap:1px}
+.engine img{margin:0;width:98%;height:145px}
+.engine small{position:absolute;left:8px;top:8px;font-size:21px;line-height:1.3;padding:3px 12px;background:#1866b6;border-radius:20px;color:white}
+.engine b{position:absolute;right:7px;top:7px;border-radius:50%;background:#05aa86;color:white;width:37px;height:37px;font-size:25px}
+.engine.chosen{background:linear-gradient(#fffce3,#ffe491)}
+.engine.chosen small{background:#c7570f}
+.workToy{width:100%;height:592px;background:#edfaff;border-radius:42px;box-shadow:0 10px #459ce8,inset 0 0 0 5px #c1efff;padding:17px;display:grid;grid-template-columns:minmax(0,1fr) 390px;gap:17px;color:#16345d}
+.workToy .screen{cursor:pointer;touch-action:none;outline:none}
+.guideHand{position:absolute;translate:-32% -19%;width:8%;min-width:80px;pointer-events:none;opacity:0;filter:drop-shadow(1px 6px 3px #05123748)}
+.crew button.focusLetter{background:#fff2ad;color:#b54a09;box-shadow:0 6px #c67414,inset 0 0 0 5px #ffb532}
+.workToy aside{display:flex;flex-direction:column;align-items:center;justify-content:space-around}
+.truckName{text-align:center}
+.truckName small{color:#2b79bc}
+.jobList{display:flex;gap:15px;flex-direction:column;width:94%;align-items:stretch}
+.jobList button{font-size:39px;border-radius:26px;line-height:1.24;min-height:101px;padding:5px 14px;color:#214575;background:#d5e6f9;box-shadow:inset 0 0 0 3px #c0d8f6,0 4px #99bbe7;text-shadow:none}
+.jobList small,.crew small{display:block;color:#346492;font-size:23px}
+.jobList b{position:absolute;left:21px;top:50%;transform:translateY(-50%);width:44px;height:44px;line-height:44px;font-size:27px;border-radius:50%;background:#0833652e}
+.jobList .now{background:linear-gradient(#ffcb4b,#ffab1e);box-shadow:inset 0 0 0 4px #fabe25,0 5px #d6801a;color:#663311}
+.jobList .now small{color:#78390d}
+.jobList .past{background:#c5f2de;color:#155956;box-shadow:0 5px #79cdb6}
+.jobList .repeatSite{min-height:58px;background:#0fbc98;color:white;font-size:26px;box-shadow:0 4px #098568}
+.workKeys{width:100%;justify-content:space-between;padding:0 9px;gap:16px;margin:8px 0}
+.crew{display:flex;gap:20px}
+.crew button{border-radius:22px;font-family:"KaiTi","STKaiti",serif;color:#123365;background:white;text-shadow:none;font-size:54px;min-height:106px;width:159px;padding:5px 0}
+.crew button.bookmarked:after{content:"★";position:absolute;top:-11px;right:-6px;color:#ffe646;text-shadow:0 2px #a75205;background:#0668c9;border:3px solid white;border-radius:50%;font:28px/36px sans-serif;width:36px;height:36px}
+.crew small{font-family:"Microsoft YaHei",sans-serif;font-size:24px;line-height:1.18}
+.workKeys .primary{display:flex;align-items:center;justify-content:center;gap:17px;min-height:97px;min-width:370px;font-size:43px}
+.workKeys kbd{font:700 24px/1.15 "Microsoft YaHei",sans-serif;border:2px solid #ffedac;border-radius:10px;padding:5px 9px;background:#b4410d88}
+@media(pointer:coarse){.workKeys kbd,.lessonNav kbd,.marquee kbd{display:none}}
+.portrait .fleet article{grid-template-columns:repeat(3,1fr);grid-template-rows:repeat(6,201px);gap:24px}
+.portrait .worksite header{display:grid;grid-template-columns:auto 1fr auto auto;gap:13px}
+.portrait .worksite header h1{font-size:34px}
+.portrait .worksite header button{font-size:26px;padding:7px 16px}
+.portrait .workToy{display:flex;height:935px;flex-direction:column}
+.portrait .workToy .screen{height:585px}
+.portrait .workToy aside{flex:1}
+.portrait .jobList{flex-direction:row;align-items:center;justify-content:center;width:100%}
+.portrait .jobList button{min-width:179px}
+.portrait .jobList b{left:5px;font-size:18px;width:24px;height:24px;line-height:24px}
+.portrait .jobList small{font-size:19px}
+.portrait .jobList .repeatSite{min-width:121px;font-size:21px}
+.portrait .workKeys{justify-content:center;gap:35px}
+.portrait .crew button{width:139px}
+.portrait .workKeys .primary{width:756px}

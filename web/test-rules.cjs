@@ -43,10 +43,10 @@ module.exports=async function testRules(){
   g.opts.sound=false
   check(g.opts.teach&&g.cards.length===1100&&g.trucks.length===18,'initial state')
   connected=true;poll();axis(0,.16);tick()
-  check(pad.focus==='isle0','dead zone')
-  axis(0,.94);tick(5);check(pad.focus==='isle1','stick direction')
-  axis(0,.49);tick(23);check(pad.focus==='isle2','held direction')
-  axis(0,0);tick(26);check(pad.focus==='isle2','stick release')
+  check(pad.focus==='rescue','dead zone')
+  axis(0,.94);tick(5);check(pad.focus==='theater','stick direction')
+  axis(0,.49);tick(23);check(pad.focus==='rescue','held direction')
+  axis(0,0);tick(26);check(pad.focus==='rescue','stick release')
   press(L);press(L);press(START)
   check(g.overlay==='settings','settings')
   press(D);press(D);press(A)
@@ -60,9 +60,13 @@ module.exports=async function testRules(){
   check(g.scene==='map'&&g.book===1&&g.half===1,'choose second half')
   press(RB);press(R);press(A);press(X)
   check(g.pet===1,'pet')
-  press(RB);press(R);press(A);press(X)
-  check(g.ui.select===1&&!g.truck,'locked truck')
+  press(RB)
+  check(g.ui.select===2&&g.ui.tab===0&&!g.truck,'shoulder selects another pet')
+  press(LB);check(g.ui.select===1,'shoulder goes back')
   press(B);press(B);check(g.overlay==='exit'&&pad.focus==='close','safe exit');press(A)
+  check(pad.focus==='garage','return to the last map button')
+  focus('shuffle');press(A)
+  check(g.overlay==='draw','lottery on the map')
   press(A)
   check(g.teacher.active==='lesson','teaching before game')
   tick(90);check(g.clock===0,'teaching freezes clock')
@@ -84,9 +88,12 @@ module.exports=async function testRules(){
   g.opts.level=2
   pad.pointer()
   const visited=[]
+  g.bag=[6,5,4,3,2,1,0]
   for(let m=0;m<7;m++){
     const begin=g.money
-    choose('isle'+m)
+    choose('shuffle')
+    check(g.roll.mode===m,'next draw')
+    choose('finishRoll')
     await start()
     tick(28);choose('pause')
     const clock=g.clock
@@ -172,24 +179,27 @@ module.exports=async function testRules(){
     choose('recap0')
     if(!m){
       choose('garage')
-      check(g.ui.tab===1&&g.ui.select>0,'prize link')
-      choose('equip');check(g.truck>0,'equip truck')
+      check(g.ui.tab===0&&g.ui.select===g.pet,'prize link to pets')
+      choose('item2');choose('equip');check(g.pet===2&&!g.truck,'equip kitten')
     }
     choose('home')
   }
   check(g.book===3&&g.half===1&&g.faults.length>=3,'schedule and mistakes')
   const total=g.money
   g.money=0;g.restore()
-  check(g.money===total&&g.truck===1&&g.stats['车']>0,'restore')
+  check(g.money===total&&g.pet===2&&!g.truck&&g.stats['车']>0,'restore')
   choose('review');await start()
   check(g.faults.slice(0,5).every(i=>g.pack.includes(g.cards[i-1])),'wrong character deck')
   g.navigate('book');choose('seen');choose('next');choose('all')
   for(let i=0;i<12;i++)g.ui.action('next10')
   choose('learn9');check(g.ui.rows()[9].rank===1100,'last letter')
   choose('take1');check(g.book===110&&g.half===1&&!g.review,'late chapter')
-  g.navigate('garage');choose('cars');choose('item17');choose('equip')
-  check(g.truck!==17,'late truck lock')
-  g.money=200;choose('equip');check(g.truck===17,'late truck')
+  g.navigate('garage');g.draw()
+  check(g.ui.tab===0&&!g.zones.some(([,id])=>id==='cars'||id==='item17'),'no car tabs')
+  const old=g.money
+  g.money=0;choose('item5');choose('equip');check(g.pet===2,'last pet locked')
+  g.money=200;choose('equip');check(g.pet===5&&!g.truck,'equip dragon')
+  g.money=old
   g.navigate('map');g.opts.voice=false
   const turn=(m,i)=>{
     tick(3)

@@ -1,3 +1,4 @@
+const {obstacle}=require('./rigs')
 const Rover=require('./rover')
 const {cream,milk,navy,steel,sun,gold,red,blue,aqua,mint,pink,rose,leaf,sides,palette}=require('../toys')
 const {TAU,halfPi,ramp,clamp,arc,pulse,lerp}=require('../diorama')
@@ -190,6 +191,7 @@ class Props extends Rover{
     if(age<0)this.sign('慢行',0,.48,1.014,1.597,.764,'9152d9','慢')
   }
   prop(o,x){
+    if(o.mode>=6&&o.name!=='+')return obstacle(this,o,x)
     const {r,t,g}=this
     const {name,amount}=o
     const age=o.done<0?-1:t-o.done

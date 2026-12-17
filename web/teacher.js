@@ -3,8 +3,10 @@ const {size}=require('./input')
 const {snapshot,apply}=require('./progress')
 const {$,btn,wordPic,speaker,term}=require('./ui')
 const {items}=require('./stories')
+const {playbills}=require('./siteplay/bills')
 const Film=require('./film')
 const Theater=require('./theater')
+const Yard=require('./siteplay/yard')
 const Rescue=require('./rescue')
 const app=$('#app'),stage=$('#stage')
 class Teacher {
@@ -14,6 +16,12 @@ class Teacher {
     this.film=new Film(g)
     this.theater=new Theater(this)
     this.rescue=new Rescue(this)
+    this.yard=new Yard(this)
+    // A drag here manipulates a model. A browser fling after the drag can
+    // otherwise swallow the first tap on the next scene, even on a fixed page.
+    app.addEventListener('touchmove',e=>{
+      if(e.cancelable&&e.target.closest('.screen'))e.preventDefault()
+    },{passive:false})
     app.addEventListener('click',e=>{
       const el=e.target.closest('button[data-do]')
       if(el){
@@ -44,7 +52,12 @@ class Teacher {
     clearTimeout(this.timer)
     this.timer=setTimeout(()=>t.classList.remove('on'),2200)
   }
+  hideNotice(){
+    clearTimeout(this.timer)
+    $('#toast').classList.remove('on')
+  }
   show(view,html){
+    this.hideNotice()
     this.g.silence()
     this.film.stop()
     this.g.pad.clear_motion()
@@ -60,6 +73,7 @@ class Teacher {
     size()
   }
   close(){
+    this.hideNotice()
     if(this.rescue.active||this.origin==='rescue')this.rescue.leave()
     this.film.stop()
     this.stopPen?.()
@@ -119,15 +133,16 @@ class Teacher {
   }
   tick(dt){
     if(!this.g.pad.has_focus||document.hidden)return
+    if(this.yard.active)return this.yard.tick(dt)
     if(this.rescue.active)return this.rescue.tick(dt)
     this.film.tick(dt)
     if(this.active!=='lesson')return this.theater.tick(dt)
     this.elapsed+=dt
-    if(!this.g.opts.voice&&!this.manual){
+    if((!this.g.opts.voice||!this.g.audio.ctx)&&!this.manual){
       const p=this.elapsed%6
       this.caption(p<3?this.initial:'s')
     }
-    if(!this.auto)return
+    if(!this.auto||this.film.playingWithToy)return
     // Waiting for the actual end of the queue respects slower connections.
     // If a file never arrives, the child can still move on or press Play.
     const waiting=this.g.audio.pending&&this.g.audio.ctx?.state==='running'
@@ -137,6 +152,11 @@ class Teacher {
       else if(++this.index<this.deck.length)this.lesson()
       else this.g.launch()
     }
+  }
+  siteGame(){
+    const g=this.g
+    g.navigate('map')
+    g.activate('shuffle')
   }
   hold(){
     if(this.rescue.active)return this.rescue.hold()
@@ -155,17 +175,19 @@ class Teacher {
   lesson(){
     const g=this.g,deck=this.deck,i=this.index,d=deck[i],n=d.rank
     const book=this.origin==='book',single=this.origin==='lookup',round=this.origin==='round',story=this.origin==='story',last=i===deck.length-1
-    const {hanzi:h,word:w}=d,skit=items[h]
+    const {hanzi:h,word:w}=d,skit=d.yard==null&&items[h]
     const [label,tip]=explain(h,d.strokes)
     this.initial=skit?'k':'m'
     this.part=this.film.cast(d)
-    this.lines=[n,'e'+n,...(skit?['j'+n,'k'+n]:['m'+n,'h'+n]),'s'+n]
+    this.ids={word:d.say||n,english:d.en||'e'+n,m:d.meaningId||'m'+n,h:'h'+n,s:d.example||'s'+n,j:this.part.voice,k:'k'+n}
+    const ids=this.ids
+    this.lines=[ids.word,ids.english,...(skit?[ids.j,ids.k]:[ids.m,ids.h]),ids.s]
     this.elapsed=this.quiet=0
     this.duration=6
     this.manual=false
     this.currentCaption=''
     const nav=round||story?btn('auto',this.auto?'暂停领读':'继续领读','auto'):(i?btn('prev','‹ 上一个'):'')
-    const play=book?'回识字本':round?'开始玩':story?'我来帮忙':single?'挖宝找字':this.origin==='rescue'?'继续开车':last?'回到暂停':'下一个 ›'
+    const play=this.origin==='priority'?'玩这五个字':this.origin==='yard'?'回到工地':book?'回识字本':round?'开始玩':story?'我来帮忙':single?'挖宝找字':this.origin==='rescue'?'继续开车':last?'回到暂停':'下一个 ›'
     const steps=deck.length<2?'':deck.map((x,j)=>btn('card:'+j,`<span>${x.hanzi}</span>`,j===i?'now':j<i?'done':'')).join('')
     const caption={
       m:h+'，'+d.meaning+'。',h:tip,s:d.sentence.replace(w,term(d)),
@@ -173,12 +195,14 @@ class Teacher {
     }
     const captions=Object.entries(caption).map(([key,line])=>`<span data-cue="${key}" hidden>${line}</span>`).join('')
     const roundTitle=g.travel.active?'星球任务':g.TITLES[g.mode]
-    const title=book?'识字本':single?'我想学':round?roundTitle+' · 一起读':story?this.theater.title:this.origin==='rescue'?'汉字变形车':'复习这一组'
-    const playStory=(single||book)&&skit?btn('storyFor','玩这个词','teal'):''
+    const title=['yard','priority'].includes(this.origin)?'工程车学字':book?'识字本':single?'我想学':round?roundTitle+' · 一起读':story?this.theater.title:this.origin==='rescue'?'汉字变形车':'复习这一组'
+    const playStory=(single||book)&&(skit||playbills[h])?btn('storyFor','玩这个词','teal'):''
     const drive=(single||book)&&this.rescue.levelFor(h)>=0?btn('driveFor','开变形车','teal'):''
+    const truck=single||book?g.trucks[this.yard.related(h)]:null
+    const vehicle=truck?btn('workFor',`<img src="${ASSET[truck.id]}" alt="">开${truck.name} ›`,'orange toYard'):''
     const key=g.pad.active&&g.pad.device>=0?'A':'回车'
     this.show('lesson',`<header>${btn('back','‹ 返回')}<h1>${title}</h1>
-      <div class="steps" aria-label="选字听讲解">${steps}</div></header>
+      ${vehicle}<div class="steps" aria-label="选字听讲解">${steps}</div></header>
       <article class="teach"><aside>
         <h2>${d.pinyin}</h2>
         <button type="button" class="paper" data-do="pen" aria-label="重播笔顺，${d.strokes} 画"><canvas width="600" height="600"></canvas><span>${h}</span></button>
@@ -191,7 +215,12 @@ class Teacher {
         </div>
       </aside>
       <section>
-        <button type="button" class="screen" data-do="movie" aria-label="${w}，再听一次动画配音">${wordPic(d.image)}</button>
+        <button type="button" class="screen" data-do="movie" aria-label="${w}，轻点听配音，左右拖动${this.part.turntable?'旋转':'播放'}">
+          <svg class="swipeHint" viewBox="0 0 72 46" aria-hidden="true">
+            <path d="M15 14H57M21 7l-8 7 8 7M51 7l8 7-8 7" fill="none" stroke="white" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+            <path d="M31 25V13q3-7 7 0v8l10 3q5 3 1 13l-3 5H32l-9-11q-3-6 4-5l4 3z" fill="#ffe080" stroke="#173d6b" stroke-width="2"/>
+          </svg>
+        </button>
         <div class="meaning">
           ${btn('meaning','说文解字')}
           ${btn('sentence','例句','sentence')}
@@ -205,7 +234,7 @@ class Teacher {
     this.caption(this.initial)
     this.film.mount($('.screen'),d)
     this.pen()
-    if(g.opts.voice)this.read()
+    if(g.opts.voice){this.read();if(!g.audio.ctx)this.manual=false}
   }
   caption(key){
     if(key===this.currentCaption)return
@@ -223,12 +252,12 @@ class Teacher {
     this.film.speak(0)
     this.g.audio.queue(lines,0,(id,duration)=>{
       if(this.active!=='lesson'||this.deck[this.index]!==d)return
-      $('.english').classList.toggle('reading',id==='e'+d.rank)
-      const isSpeech=id.startsWith('j')||id.startsWith('act/')||id===String(d.rank)
-      this.film.speak(isSpeech?duration:0)
-      if(id===this.part.voice)this.caption('j')
-      else if(/^[kmhs]\d+$/.test(id))this.caption(id[0])
-      else if(id===String(d.rank))this.caption(this.initial)
+      const ids=this.ids
+      $('.english').classList.toggle('reading',id===ids.english)
+      const spoken=id===String(ids.word)
+      this.film.speak(id===ids.j||spoken?duration:0)
+      if(spoken)this.caption(this.initial)
+      else for(const key of ['m','h','j','k','s'])if(id===ids[key])this.caption(key)
     })
   }
   pen(){
@@ -239,14 +268,14 @@ class Teacher {
     const g=this.g
     this.show('centered',`<article>${wordPic(d.image)}<h1>找到「${d.hanzi}」啦！</h1>
       <p>${d.word}　·　获得 ${g.earned+g.bonus} 颗星</p>
-      <nav>${btn('home','回地图')}${btn('retry','重练这个字')}${btn('search','继续查字','orange primary')}</nav></article>`)
+      <nav>${btn('home','回首页')}${btn('retry','重练这个字')}${btn('search','继续查字','orange primary')}</nav></article>`)
     g.speak(d.rank)
   }
   options(){
     const g=this.g
     this.show('centered',`<article><h1>教学与进度</h1>
       <nav>${btn('toggle','课前教学　'+(g.opts.teach?'开':'关'),g.opts.teach?'teal':'')}</nav>
-      <p>在地图直接打拼音，或按 / 输入汉字。</p>
+      <p>在首页直接打拼音，或按 / 输入汉字。</p>
       <p>听 qinqin 讲汉字，顺便听一遍英语。</p>
       <nav>${btn('save','导出存档')}${g.scene!=='game'?btn('load','导入存档'):''}</nav>
       <p>当前进度保存在这个浏览器。导入支持电脑版的 journey.json。</p>
@@ -258,6 +287,7 @@ class Teacher {
       <p>${this.g.warned?'请先导出存档，再关闭页面。':'已保存进度，可以关闭页面了。'}</p><nav>${btn('save','导出存档')}${btn('home','继续玩','primary orange')}</nav></article>`)
   }
   action(a){
+    if(this.yard.active)return this.yard.action(a)
     if(this.rescue.active)return this.rescue.action(a)
     const g=this.g
     g.sound('tap',1,-14)
@@ -267,6 +297,7 @@ class Teacher {
     switch(a){
       case 'back':
         if(this.active==='lesson'){
+          if(this.origin==='yard')return this.yard.show()
           if(this.origin==='round')return g.navigate(g.travel.active?'missions':'map')
           if(this.origin==='lookup')return this.search()
           if(this.origin==='story')return this.theater.back()
@@ -275,6 +306,7 @@ class Teacher {
         if(this.active==='centered'&&(!g.overlay||g.overlay==='exit'))return g.navigate('map')
         this.close();break
       case 'launch':g.launch();break
+      case 'workFor':return this.yard.visit()
       case 'driveFor':{
         const level=this.rescue.levelFor(this.deck[this.index].hanzi)
         if(level>=0)this.rescue.open(level)
@@ -286,6 +318,8 @@ class Teacher {
         break
       case 'prev':this.select(this.index-1);break
       case 'next':
+        if(this.origin==='priority')return this.siteGame()
+        if(this.origin==='yard')return this.yard.show()
         if(this.origin==='rescue')return this.rescue.returnFromLesson(false)
         if(this.origin==='story')return this.theater.play(this.index)
         if(this.index+1<this.deck.length)this.select(this.index+1)
@@ -302,8 +336,8 @@ class Teacher {
       case 'movie':
       case 'english':{
         this.hold()
-        const d=this.deck[this.index],n=d.rank
-        const ids={movie:[this.part.voice],word:[n],english:['e'+n],meaning:['m'+n,'h'+n],sentence:['s'+n]}
+        const {word,english,m,h,s,j}=this.ids
+        const ids={movie:[j],word:[word],english:[english],meaning:[m,h],sentence:[s]}
         if(a==='movie')this.film.poke()
         if(a==='meaning'||a==='sentence')this.caption(a==='sentence'?'s':'m')
         this.read(ids[a])
@@ -323,6 +357,7 @@ class Teacher {
     }
   }
   key(e){
+    if(this.yard.active)return this.yard.key(e)
     if(this.rescue.active)return this.rescue.key(e)
     if(e.repeat||this.composing)return
     if(this.theater.active)return this.theater.key(e)
@@ -332,6 +367,12 @@ class Teacher {
       e.preventDefault();$('.candidate')?.focus();return
     }
     if(this.active==='lesson'){
+      if(e.key.toLowerCase()==='v'&&$('[data-do=workFor]')){
+        e.preventDefault();this.action('workFor');return
+      }
+      if(['a','d'].includes(e.key.toLowerCase())){
+        e.preventDefault();this.film.moveToy(e.key.toLowerCase()==='a'?-.083:.083);return
+      }
       if(['Enter',' '].includes(e.key)&&!e.target.closest('#app button')){
         e.preventDefault();this.action(this.origin==='round'?'launch':'next');return
       }
@@ -344,6 +385,8 @@ class Teacher {
     else if(e.key==='Enter'&&!e.target.closest('#app')){e.preventDefault();this.pad(0)}
   }
   pad(k){
+    if(this.yard.active)return this.yard.pad(k)
+    if(['priority','yard'].includes(this.origin)&&this.active==='lesson'&&(k===15||k===5))return this.select(this.index+1)
     if(this.rescue.active)return this.rescue.pad(k)
     if(this.theater.active)return this.theater.pad(k)
     if(k===1)return this.action('back')
@@ -353,7 +396,9 @@ class Teacher {
         if(k===5||k===15)return this.select(this.index+1)
         if(k===12||k===13)return this.action('auto')
       }
-      if(k===9&&$('[data-do=driveFor]'))return this.action('driveFor')
+      if(k===8&&$('[data-do=workFor]'))return this.action('workFor')
+      if((k===9||k===13)&&$('[data-do=driveFor]'))return this.action('driveFor')
+      if((k===9||k===12)&&$('[data-do=storyFor]'))return this.action('storyFor')
       const op={0:'next',2:'pen',3:'read',6:'english',7:'sentence',4:'prev',5:'next',14:'prev',15:'next'}[k]
       if(op)this.action(op)
       return

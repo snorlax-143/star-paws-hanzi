@@ -32,7 +32,7 @@ def tone(spelling):
     return ''.join(c for c in decomposed if c.isalpha()) + str(pitch)
 
 
-def reading(d):
+def reading(d,line=None):
     # The isolated character keeps the textbook tone. Inside the example
     # word, use natural tone sandhi (e.g. 一颗星 and 小狗).
     sequence = [tone(p) for p in d['word_pinyin'].split()]
@@ -46,7 +46,7 @@ def reading(d):
         elif sequence[i].endswith('3') and after=='3':
             sequence[i]=sequence[i][:-1]+'2'
     pitch=tone(d['pinyin'])
-    line=LINES[str(d['rank'])]
+    if line is None:line=LINES[str(d['rank'])]
     if line=='么在怎么里读轻声。':
         return [pitch,'zai4']+sequence+['li3','du2','qing1','sheng1']
     before=['gen1','wo3','du2'] if line.startswith('跟我读，') else []
@@ -73,7 +73,7 @@ def clip_path(k,version=0):
 unique_keys = unique()
 
 
-def prepare_model(args,lines=LINES):
+def prepare_model(args,lines=LINES,card_hints=None):
     helper = runpy.run_path(str(args.helper.resolve()))
     repo = (args.repo or helper['DEFAULT_REPO']).resolve()
     profile = helper['profile_defaults'](repo, 'qinqin')
@@ -99,14 +99,14 @@ def prepare_model(args,lines=LINES):
 
     def feature(k,version):
         text=lines[k].replace('“','').replace('”','')
-        if k.isdigit():
+        if k.isdigit() or (card_hints and k in card_hints):
             # Supply the textbook phonemes to the model without substituting
             # homophones in its BERT text or relying on isolated polyphones.
-            d=CARDS[int(k)-1]
+            d=CARDS[int(k)-1] if k.isdigit() else card_hints[k]
             # An optional spoken lead-in stabilizes very short utterances.
             # Trim it and recheck the result before selecting that take.
             norm=('跟我读.' if args.lead else '.')+text.replace('，',',').replace('。','.')
-            syllables=iter((['gen1','wo3','du2'] if args.lead else [])+reading(d))
+            syllables=iter((['gen1','wo3','du2'] if args.lead else [])+reading(d,text))
             ph=[]
             lengths=[]
             for c in norm:

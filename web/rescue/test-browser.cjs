@@ -13,7 +13,7 @@ module.exports=function checkRescue(noGL){
     for(const id of ids){
       const name=String(id)
       check(ui.active==='lesson'||!/^e\d/.test(name),'English during driving')
-      if(ride.active)check(name.startsWith('ride/'),'unrelated lesson cue '+name)
+      if(ride.active)check(name.startsWith('ride/')||name.startsWith('site/run_'),'unrelated lesson cue '+name)
       cues.push(name)
       callback?.(name,.8)
     }
@@ -32,7 +32,7 @@ module.exports=function checkRescue(noGL){
   const before=original()
   g.draw()
   check(g.zones.some(([,name])=>name==='rescue'),'map entry')
-  check(g.pad.menu_rows()[3].join(',')==='buddy,rescue,theater,lesson,garage','map pad row')
+  check(g.pad.menu_rows()[1].join(',')==='rescue,theater'&&g.pad.menu_rows()[2].join(',')==='yard,shuffle,missions,garage','map pad row')
   g.activate('rescue')
   check(ui.active==='rescue'&&ride.run.level===0,'start')
   check(!!ride.soft===noGL,'expected graphics')
@@ -73,7 +73,7 @@ module.exports=function checkRescue(noGL){
   press(Start);ui.action('retry')
   check(ride.run.index===0&&!g.rescue.trips[0],'restart discards partial run')
   let paid=0,paws=0
-  for(let level=0;level<6;level++){
+  for(let level=0;level<12;level++){
     const run=ride.run
     check(run.level===level,'advance to next course')
     freeze()
@@ -96,14 +96,17 @@ module.exports=function checkRescue(noGL){
     check(!g.rescue.trips[level]&&original()===before,'independent campaign progress')
     press(A)
   }
-  check(paws===18,'display collected medals')
+  check(paws===36,'display collected medals')
   check(ride.party?.roster.length===6&&ride.party?.rainbow&&ui.active==='parade','all musicians')
-  for(let mode=0;mode<5;mode++){
+  for(const mode of [0,1,2,3,4,6,7,8,9,10,11]){
     check(ride.party.mode===mode,'instrument '+mode)
     press(R);tick(9);ride.paint(0)
     if(mode===3)check(ride.party.dark,'bedtime')
+    if(mode>=6)check(ride.party.mix>.43&&cues.includes('site/run_band'+mode),'moving instrument and matching voice')
     press(L);tick(10);press(A)
   }
+  check(ride.party.mode===0,'instrument loop')
+  press(8);check(ride.party.mode===11,'previous instrument')
   press(B)
   check(ui.active==='station','return from band')
   press(B)

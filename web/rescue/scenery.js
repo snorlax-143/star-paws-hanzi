@@ -183,7 +183,7 @@ class RideScene extends Landscape{
     })
   }
   friend(){
-    const {t,r,g,theme}=this,level=g.level
+    const {t,r,g,theme}=this,level=g.level%6
     const age=g.elapsed,u=ramp(.08,1.34,age),happy=g.end>=0
     const dx=g.finish-g.x
     const x=this.hx+dx+3.54-.26*u
@@ -292,14 +292,14 @@ class RideScene extends Landscape{
     this.g=g
     this.calm=!!calm
     this.tick(g.t,Number(talking))
-    this.theme=g.level===5?5:g.mode
+    this.theme=chapters[g.level].theme??(g.level===5?5:g.mode)
     this.hx=lerp(-3.489,-1.587,ramp(-3,2.135,g.x-g.finish+g.elapsed))
     const near=ramp(.147,1.562,g.elapsed)
     const aspect=r.canvas.width/r.canvas.height
     // Lead the top of an airborne vehicle. This keeps even a giant
     // somersault below the HUD without pushing the track under the keys.
     const rise=min(3.58,g.y+max(0,g.vy*.162-.195))
-    const target=max(8.23,13.56/aspect,1.647*(rise+3.028*g.size))
+    const target=max(g.mode===6?9.77:8.23,13.56/aspect,1.647*(rise+3.028*g.size))
     const dt=max(0,min(.22,g.t-(this.frame??g.t)))
     this.frame=g.t
     this.zoom=this.zoom==null?target:lerp(this.zoom,target,1-Math.exp(-dt*(target>this.zoom?15.7:5.6)))

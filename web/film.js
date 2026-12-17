@@ -1,7 +1,10 @@
 const {ToyStage}=require('./diorama')
+const SoftStage=require('./rescue/soft')
 const Jobs=require('./jobs')
-const {items,prompts}=require('./stories')
+const {items}=require('./stories')
+const siteVoices=require('./siteplay/voices')
 const {reprises,castRoutine}=require('./casting')
+const {work,cycle,siteTheme}=require('./toybox/vehicles')
 
 // A short cartoon accent at the physical beat, never a loop of spoken
 // instructions. Frequencies sweep into the note instead of using sample files.
@@ -40,14 +43,21 @@ class Film{
     canvas.width=1056;canvas.height=594
     canvas.addEventListener('webglcontextlost',e=>{
       e.preventDefault()
-      this.fallback()
-    })
-    canvas.addEventListener('webglcontextrestored',()=>{
-      this.scene=null
-      this.canvas=null
+      if(this.canvas!==canvas)return
+      if(!this.active){this.canvas=this.scene=null;return}
+      if(this.host.classList.contains('runScene'))return this.fallback()
+      this.software()
+      canvas.replaceWith(this.canvas)
+      this.resize()
+      this.paint()
     })
     this.scene=new Jobs(new ToyStage(canvas))
     this.slowFrames=0
+  }
+  software(){
+    const canvas=this.canvas=Object.assign(document.createElement('canvas'),{className:'movie',width:760,height:428})
+    canvas.setAttribute('aria-hidden','true')
+    this.scene=new Jobs(new SoftStage(canvas))
   }
   stop(){
     for(const sound of this.tones||[])sound.stop()
@@ -61,6 +71,8 @@ class Film{
     this.h=''
     this.last=0
     this.react=0
+    this.hand=null
+    this.spin=this.stick=this.rest=0
     this.t=0
     this.mute=false
   }
@@ -71,29 +83,91 @@ class Film{
     this.alt?.()
   }
   cast(d){
+    if(d.yard!=null)return {
+      word:d.word,theme:siteTheme(d.yard),beat:[1.42,'knock'],voice:'site/intro'+d.yard,
+      line:siteVoices['intro'+d.yard],
+      draw(v,t,q){
+        // Start on the action named by the card and keep the complete
+        // motion visible for the rest of the six-second loop.
+        const a=d.pose
+        const pose=t<.48?a:t<1.33?a*(1-(t-.48)/.85):t>5.47?3+(a-3)*(t-5.47)/.53:cycle((t-1.33)*1.24)
+        work(v,d.yard,pose,-.24+.095*Math.sin(q),.974)
+      }
+    }
     const actor=items[d.hanzi]?d.hanzi:reprises[d.word]
     if(actor)return {actor,voice:'j'+this.g.by_char[actor].rank,line:items[actor].joke}
     const part=castRoutine(d)
-    return {...part,line:prompts[part.voice.slice(4)]}
+    // Replaying a toy should always say something about that toy.
+    if(!part.voice)return {...part,line:d.sentence,voice:'s'+d.rank}
+    return {...part,line:siteVoices[part.voice.slice(5)]}
   }
   mount(host,d,draw,alt){
     this.stop()
     this.host=host
     const part=this.cast(d)
-    this.h=part.actor||d.hanzi
+    this.h=part.actor||(d.yard!=null?'':d.hanzi)
     this.beat=part.beat||beats[this.h]
     this.draw=draw
     this.alt=alt
     if(!this.canvas){
       try{this.create()}catch{this.scene=null}
     }
-    if(!this.scene||this.scene.r.gl.isContextLost())return this.fallback()
-    if(!part.actor)this.prop={...part,id:d.image,img:this.g.image_for(d.image),rank:d.rank,word:d.word}
+    if(!this.scene||this.scene.r.gl?.isContextLost()){
+      if(host.classList.contains('runScene'))return this.fallback()
+      this.software()
+    }
+    if(this.scene.r instanceof SoftStage&&host.classList.contains('runScene'))return this.fallback()
+    if(!part.actor)this.prop=part
     this.active=true
     host.prepend(this.canvas)
+    if(host.dataset.do==='movie')this.bindToy(host)
     this.resize()
     this.paint()
   }
+  // On the lesson card, objects turn like toys. In a scene with several
+  // actors the child can wind the action back and forth instead. The rest
+  // of the stage, including the words and camera, stays in place.
+  bindToy(host){
+    let suppress=false
+    host.classList.toggle('turntable',!!this.prop?.turntable)
+    host.onpointerdown=e=>{
+      if(!e.isPrimary||e.button!==0||this.hand)return
+      suppress=false
+      host.setPointerCapture(e.pointerId)
+      this.hand={id:e.pointerId,x:e.clientX,y:e.clientY,drag:false}
+    }
+    host.onpointermove=e=>{
+      const p=this.hand
+      if(p?.id!==e.pointerId)return
+      const dx=e.clientX-p.x,dy=e.clientY-p.y
+      if(!p.drag&&Math.hypot(dx,dy)<6)return
+      if(!p.drag){
+        p.drag=true
+        host.classList.add('handling')
+        p.axis=this.prop?.turntable||Math.abs(dx)>=Math.abs(dy)?'x':'y'
+      }
+      const box=host.getBoundingClientRect()
+      this.moveToy(p.axis==='x'?dx/box.width:-dy/box.height)
+      p.x=e.clientX;p.y=e.clientY
+    }
+    host.onpointerup=host.onpointercancel=host.onlostpointercapture=e=>{
+      if(e.pointerId!==this.hand?.id)return
+      suppress=this.hand.drag
+      this.hand=null
+      host.classList.remove('handling')
+    }
+    host.onclick=e=>{
+      if(suppress&&e.detail>0){e.preventDefault();e.stopPropagation()}
+      suppress=false
+    }
+  }
+  moveToy(delta){
+    if(this.prop?.turntable)this.spin+=delta*8.24
+    else this.t=((this.t+delta*8.4)%6+6)%6
+    this.rest=.65
+    if(performance.now()-this.last>=24)this.paint()
+  }
+  get playingWithToy(){return !!this.hand||this.rest>0||!!this.stick}
   resize(){
     if(!this.active)return
     const {host,canvas}=this
@@ -139,7 +213,14 @@ class Film{
         this.last=0
       }
     }
-    this.t+=dt*(calm?.52:1)
+    if(this.stick&&!this.hand)this.moveToy(this.stick*dt*.45)
+    if(!this.hand)this.rest=Math.max(0,this.rest-dt)
+    if(!this.playingWithToy){
+      // Return along the shortest arc after any number of full turns.
+      if(this.spin)this.spin=Math.atan2(Math.sin(this.spin),Math.cos(this.spin))*Math.exp(-dt*3.6)
+      if(Math.abs(this.spin)<.001)this.spin=0
+      this.t+=dt*(calm?.52:1)
+    }
     this.react=Math.max(0,this.react-dt*1.7)
     if(!this.draw&&!this.mute&&!calm&&this.t<12){
       const [at,name,rep=6]=this.beat
@@ -152,7 +233,7 @@ class Film{
     this.last=performance.now()
     const talking=this.g.audio.ctx?.currentTime<this.talking?1:0
     if(this.draw)this.draw(this.scene,this.t,talking)
-    else this.scene.paint(this.h,this.t,{talk:talking,react:this.react,prop:this.prop})
+    else this.scene.paint(this.h,this.t,{talk:talking,react:this.react,prop:this.prop,spin:this.spin})
   }
 }
 module.exports=Film

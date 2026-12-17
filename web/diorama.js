@@ -129,7 +129,15 @@ function halfHeart(side){
   for(let i=0;i<mesh.v.length;i+=8)mesh.v[i]+=.389*side
   return mesh
 }
+// An irregular worn stone. Smooth displacements of a closed surface keep
+// the normals continuous around both poles when a child turns it over.
+function clod(u,v){
+  const [x,y,z]=ball(u,v)
+  const k=1+.141*sin(2.68*x+2*y+.49*z)*cos(2.78*z-1.13*x)+.084*sin(5*z-2*x+3*y)+.045*cos(5*x+6*y+3*z)
+  return [x*k+.105*y,y*(.52+.612*k-.18*y*y),z*k+.098*x]
+}
 const shapes={
+  clod:compact=>grid(compact?10:16,compact?7:12,clod),
   large:compact=>grid(compact?26:48,compact?18:32,ball,ball),
   ball:compact=>grid(compact?16:28,compact?11:18,ball,ball),
   bead:compact=>grid(compact?10:14,compact?7:9,ball,ball),
@@ -238,43 +246,6 @@ function program(gl,vs,fs){
   gl.linkProgram(p)
   if(!gl.getProgramParameter(p,gl.LINK_STATUS))throw Error(gl.getProgramInfoLog(p))
   return p
-}
-// Give the course's existing illustrations a rounded, solid relief. A two-pass
-// distance field puts a bevel on every silhouette (including holes). Both faces
-// share a seam and the resulting geometry casts a real shadow on the stage.
-function relief(ctx,id,img,n){
-  const w=img.naturalWidth/8
-  ctx.clearRect(0,0,w,w)
-  ctx.drawImage(img,id%8*w,(id>>3)%8*w,w,w,0,0,w,w)
-  const pixels=ctx.getImageData(0,0,w,w)
-  const field=new Float32Array(n*n)
-  const at=(x,y)=>pixels.data[4*(Math.round(y*(w-1)/(n-1))*w+Math.round(x*(w-1)/(n-1)))+3]
-  for(let j=1;j<n-1;j++)for(let i=1;i<n-1;i++){
-    const k=i+j*n
-    if(at(i,j)>70)field[k]=min(field[k-1]+1,field[k-n]+1,field[k-n-1]+1.414,field[k-n+1]+1.414)
-  }
-  for(let k=n*n-n-2;k>n;k--)field[k]=min(field[k],field[k+1]+1,field[k+n]+1,field[k+n+1]+1.414,field[k+n-1]+1.414)
-  const d=new Float32Array(field.length)
-  for(let i=0;i<d.length;i++)d[i]=.068*sqrt(field[i])
-  const soft=new Float32Array(d.length)
-  for(let pass=0;pass<9;pass++){
-    for(let i=n;i<d.length-n;i++)if(field[i])soft[i]=(d[i]*2+d[i+1]+d[i-1]+d[i+n]+d[i-n])/6
-    d.set(soft)
-  }
-  const mesh={v:[],i:[]}
-  for(const face of [1,-1]){
-    const offset=mesh.v.length/8
-    for(let j=0;j<n;j++)for(let i=0;i<n;i++){
-      const k=i+j*n,u=i/(n-1),v=j/(n-1)
-      const dx=((d[k-1]||0)-(d[k+1]||0))*n/4,dy=((d[k+n]||0)-(d[k-n]||0))*n/4
-      mesh.v.push(2*u-1,1-2*v,face*d[k],...unit([dx,dy,face]),u,v)
-      if(!i||!j||!(d[k]||d[k-n]||d[k-1]||d[k-n-1]))continue
-      const p=k+offset
-      if(face>0)mesh.i.push(p-n-1,p-1,p,p,p-n,p-n-1)
-      else mesh.i.push(p-n-1,p-n,p,p,p-1,p-n-1)
-    }
-  }
-  return {pixels,mesh,w}
 }
 const identity=pose(),blank=[0,0,0,0],halfPi=Math.PI*.5
 class ShapeBatch {
@@ -445,8 +416,7 @@ class ToyStage extends Geometry {
     gl.activeTexture(gl.TEXTURE1)
     gl.useProgram(this.lighting)
     gl.uniform1f(gl.getUniformLocation(this.lighting,'shadeSize'),1/this.dim)
-    for(const id of ['large','ball','bead'])this.shapes.get(id)?.replace(shapes[id](true))
-    this.souvenirId=null
+    for(const id of ['large','ball','bead','clod'])this.shapes.get(id)?.replace(shapes[id](true))
   }
   end(){
     const {gl}=this
@@ -468,25 +438,6 @@ class ToyStage extends Geometry {
     let batch=this.shapes.get(id)
     if(!batch)this.shapes.set(id,batch=new ShapeBatch(this.gl,shapes[id](this.compact)))
     batch.add(mul(this.matrix,m),c,g,region)
-  }
-  souvenir({img,id},x,y,z,s,rx=0,ry=0,rz=0){
-    // The WebP header can set naturalWidth before the tile has pixels. A
-    // premature read would cache an empty model for the rest of this lesson.
-    if(!img?.complete||!img.naturalWidth)return false
-    const {gl}=this
-    if(id!==this.souvenirId){
-      const ctx=this.brush.getContext('2d',{willReadFrequently:true})
-      const {pixels,mesh,w}=relief(ctx,id,img,this.compact?77:112)
-      if(!mesh.i.length)return false
-      let batch=this.shapes.get('souvenir')
-      if(batch)batch.replace(mesh)
-      else this.shapes.set('souvenir',new ShapeBatch(gl,mesh))
-      gl.texSubImage2D(gl.TEXTURE_2D,0,0,1792,gl.RGBA,gl.UNSIGNED_BYTE,pixels)
-      this.souvenirUV=[.5/2048,1792.5/2048,(w-1)/2048,(w-1)/2048]
-      this.souvenirId=id
-    }
-    this.draw('souvenir',pose(x,y,z,rx,ry,rz,s,s,s),'ffffff',.13,this.souvenirUV)
-    return true
   }
   label(text,x,y,z,w,h,col='183765',accent='',rx=0,ry=0,rz=0){
     if(!text)return

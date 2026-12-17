@@ -180,14 +180,16 @@ class World extends Toys{
       }
     }else if(theme==='room')this.interior(t)
     else{
-      r.ball('fff5a8',-4.622,4.468,-8,.971,.971,.944,0,0,0,-.97)
-      for(let i=0;i<5;i++){
+      const clear=h==='无云'
+      const ownSun=theme==='sky'||theme==='snow'||['雷雨','下雨','雨点','闪电','雨','雪','伞','雨伞','一把伞','阴天'].includes(h)
+      if(!ownSun)r.ball('fff5a8',-4.622,4.468,-8,.971,.971,.944,0,0,0,-.97)
+      if(!clear)for(let i=0;i<5;i++){
         const q=TAU*t/6+i*5.653
         this.cloud((i-2)*3.294+.629*sin(q),3.466+.853*cos(i*5.7)+.126*sin(q),-8.036,.837+.363*sin(i*8.927))
       }
       if(theme==='stadium')this.stadium()
       else if(theme==='sky'){
-        for(let i=-2;i<=2;i++)this.cloud(3.56*i+cos(t*1.047+i)*.972,.03+.31*sin(i*2.464),-4.406,1.726,i%2?'bbecff':'f8feff')
+        if(!clear)for(let i=-2;i<=2;i++)this.cloud(3.56*i+cos(t*1.047+i)*.972,.03+.31*sin(i*2.464),-4.406,1.726,i%2?'bbecff':'f8feff')
       }else this.garden(theme,t,h)
     }
   }

@@ -92,7 +92,7 @@ class Toys{
         r.drum('c26216',0,.32,.622,.132,.081,halfPi)
         this.star(0,.094,.71,.294,sin(t*3)*.12,false,'ffc01b')
         for(const a of sides){
-          const lift=arms+(a<0?(o.left||0):(o.right||0))
+          const lift=arms+(a<0?(o.left||0):(o.right||0)+(o.wave||0)*(1.453+.372*sin(t*8)))
           const dz=a*.28*walk
           r.ball('9497ad',a*.594,.128,0,.244,.24,.25)
           r.group(.65*a,.15,0,-.42+dz,0,a*(.54+lift+.076*sin(t*3+a)),1,()=>{
@@ -490,15 +490,17 @@ class Toys{
   person(x,y,z,size=1,adult=false,o={}){
     const {r,t}=this
     const {yaw=0,roll=0,walk=0,hands=0,tilt=0,joy=0,tee=adult?'2094d7':'ff7841',badge=''}=o
-    const skin='ffc38c',hair='5e2e27',pants='344c91'
+    const {skin='ffc38c',hair='5e2e27',pants='344c91',sit=0,nod=0,rest=0,look=0,sad=0,braids=false}=o
     r.group(x,y,z,0,yaw,roll,size,()=>{
       const l=adult?1.275:.926
       for(const a of sides){
-        r.group(.31*a,l,0,a*walk*.55,0,.04*a,1,()=>{
-          r.rod(pants,[0,0,0],[0,-l+.256,0],.224)
-          r.ball(cream,0,-l+.244,0,.232,.193,.228)
-          r.ball(red,0,-l+.186,.123,.252,.19,.411)
-          r.box(milk,0,-l+.083,.104,.506,.149,.769,0,0,0,.21,'pillow')
+        r.group(.31*a,l,0,a*walk*.55+(a>0?(o.lift||0):0),0,.04*a,1,()=>{
+          const reach=sit*(adult?.708:.609)
+          if(sit)r.rod(pants,[0,0,0],[0,0,reach],.223)
+          r.rod(pants,[0,0,reach],[0,-l+.256,reach],.224)
+          r.ball(cream,0,-l+.244,reach,.232,.193,.228)
+          r.ball(red,0,-l+.186,.123+reach,.252,.19,.411)
+          r.box(milk,0,-l+.083,.104+reach,.506,.149,.769,0,0,0,.21,'pillow')
         })
       }
       r.group(0,l+.489+.044*abs(walk),0,0,0,0,1,()=>{
@@ -514,7 +516,7 @@ class Toys{
         }
         if(badge)this.sign(badge,0,-.061,.556,1.038,.56,cream)
         else this.star(0,-.07,.558,.27,.105)
-        r.group(0,1.356,0,-.053,0,tilt,adult?.933:1.074,()=>{
+        r.group(0,1.356,0,-.053+nod,.184*look,tilt,adult?.933:1.074,()=>{
           for(const a of sides)r.ball(skin,a*.93,.02,0,.226,.257,.211)
           r.ball(hair,0,.153,-.122,1.056,1.015,.981)
           r.ball(skin,0,0,.083,1.017,.938,.957)
@@ -523,15 +525,29 @@ class Toys{
             r.ball(hair,d,.747-.256*d*d,.439-.311*d*d,.356,.302,.397,-.03,.096,.39)
           }
           for(const a of sides)r.ball('fc8b72',.623*a,-.184,.847,.183,.085,.059,0,a*.59)
-          this.eyes(.395,.037,.926,.216,0,joy>.79?1:joy*.24)
+          this.eyes(.395,.037,.926,.216,look,max(rest,joy>.79?1:joy*.24))
+          if(sad)for(const a of sides)r.ball(hair,.427*a,.398,.918,.203,.048,.053,0,0,-a*.37)
           r.ball('ffad70',0,-.146,1.036,.099,.08,.078)
-          this.mouth(0,-.36,.949,.798,.49+.22*joy)
-          r.box(milk,0,-.391,1.012,.293,.095,.051)
-          if(!adult){
+          if(sad)curved(r,ink,0,-.441,.986,.226,.143*sad,.037)
+          else if(rest>.84)r.ball('673439',0,-.389,.986,.112,.056+.055*sin(t*3.14),.036)
+          else{
+            this.mouth(0,-.36,.949,.798,o.open??(.49+.22*joy))
+            r.box(milk,0,-.391,1.012,.293,.095,.051)
+          }
+          if(o.beard)for(const a of sides)r.ball(hair,.19*a,-.288,1.002,.282,.094,.136,0,0,-.269*a)
+          if(braids){
+            for(const a of sides){
+              r.ball(hair,.994*a,.074,-.151,.294,.688,.461,0,0,a*.116)
+              r.ball(hair,1.056*a,-.445,-.241,.367,.573,.329,0,0,a*.143)
+              r.ball(rose,.936*a,.338,.282,.152)
+            }
+            r.mesh('heart',rose,-.653,.789,.784,.205,.199,.078,0,0,.267)
+          }else if(!adult&&o.cap!==false){
             r.ball('1682e1',0,.844,-.039,1.037,.586,.938)
             r.ball('ffbf18',.079,.854,.839,1.038,.109,.559,-.06,0,-.07)
             r.ball('ffd443',0,1.423,0,.131,.081,.126)
-          }else{
+          }
+          if(o.glasses??(adult&&!braids)){
             for(const a of sides)r.mesh('hoop',navy,.417*a,.04,1.078,.349,.544,.327,halfPi)
             r.rod(navy,[-.095,.059,1.09],[.095,.059,1.09],.029)
           }

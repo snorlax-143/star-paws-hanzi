@@ -1,7 +1,7 @@
 const assert=require('node:assert/strict')
 const {Ride,required}=require('./ride')
 const {route,chapters,medals,rescueSave}=require('./route')
-const lines=require('./voices')
+const lines={...require('./voices'),...require('./expansion').voices}
 function advance(run,dt){
   for(let i=0;i<dt-.00001;i+=.05)run.tick(Math.min(.05,dt-i))
 }
@@ -28,15 +28,15 @@ function complete(run,lazy,dt){
 function verify(){
   const seen=new Set()
   let checkpoints=0
-  assert.equal(chapters.length,6)
-  for(let level=0;level<6;level++)for(let lap=0;lap<2;lap++){
+  assert.equal(chapters.length,12)
+  for(let level=0;level<chapters.length;level++)for(let lap=0;lap<2;lap++){
     const course=route(level,lap),alt=route(level,lap+1)
     assert.notDeepEqual(course.items.map(c=>c.name),alt.items.map(c=>c.name))
     assert.deepEqual(course.stars.filter(s=>s.kind==='paw').map(s=>s.id),[0,1,2])
     assert(lines['intro'+level]&&lines['rescue'+level])
     for(const item of course.items){
       assert(item.name==='+'||lines[item.name])
-      assert(lines['try'+item.mode]&&lines['band'+item.mode])
+      assert(lines['try'+item.mode]&&(item.mode>=6||lines['band'+item.mode]))
     }
     const events=[],saves=[]
     const run=new Ride(level,lap,(event,v)=>{
@@ -69,7 +69,7 @@ function verify(){
       checkpoints++
     }
   }
-  assert.equal(seen.size,18)
+  assert.equal(seen.size,42)
   const run=new Ride(0)
   run.start()
   advance(run,1.91)
@@ -99,11 +99,33 @@ function verify(){
   advance(magnet,5)
   assert.equal(magnet.cargo,'')
   assert.equal(magnet.index,2)
+  // Pitch, duration and loudness make the same contrasts as the poses.
+  const {playNote}=require('./instruments')
+  function notes(mode,side){
+    const out=[]
+    playNote({mode,side},{g:{opts:{sound:true}},tone:(...args)=>out.push(args)},1)
+    assert(out.every(([hz,span,gain])=>hz>0&&span>0&&gain>0))
+    return out
+  }
+  assert(notes(6,0)[0][1]>6*notes(6,1)[0][1])
+  assert(notes(7,0)[0][2]<notes(7,1)[0][2])
+  assert(notes(8,0)[0][5]<notes(8,1)[0][5])
+  const climb=notes(9,0).map(a=>a[0])
+  assert(climb.every((v,i)=>!i||climb[i-1]<v))
+  assert.deepEqual(notes(9,1).map(a=>a[0]),climb.reverse())
+  assert(notes(10,0)[0][0]>notes(10,1)[0][0])
+  assert(notes(11,0).length<notes(11,1).length)
+  assert(notes(11,0)[0][2]>notes(11,1)[0][2])
+  const past={next:0,clears:[1,2,1,1,3,1],paws:[7,7,1,3,2,4]}
+  const expanded=rescueSave(past)
+  assert.equal(expanded.next,6)
+  assert.deepEqual(expanded.paws,past.paws.concat([0,0,0,0,0,0]))
+  assert.equal(rescueSave({...past,trips:[{level:0,lap:1,index:2}]}).next,0)
   const corrupt=rescueSave({next:57,clears:[-2],paws:[99,-1,3],trips:[{level:0,index:934,lap:0},null]})
-  assert.equal(corrupt.next,5);assert.equal(medals(corrupt),5)
+  assert.equal(corrupt.next,11);assert.equal(medals(corrupt),5)
   assert.equal(corrupt.trips.filter(Boolean).length,0)
   assert.equal(corrupt.clears[0],0)
-  console.log('PASS 6 rescues, 12 routes with perfect and assisted runs,',checkpoints,'safe restarts, vault and sprouting corn')
+  console.log('PASS 12 rescues, 24 routes with perfect and assisted runs,',checkpoints,'safe restarts, vault and sprouting corn')
 }
 if(require.main===module)verify()
 module.exports=verify

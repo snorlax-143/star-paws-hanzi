@@ -4,7 +4,7 @@ const {Party,Band}=require('./parade')
 const {RideScene}=require('./scenery')
 const SoftStage=require('./soft')
 const RescueSound=require('./sound')
-const lines=require('./voices')
+const lines={...require('./voices'),...require('./expansion').voices}
 const {dashboard,stamps,station,powerButtons,paused,conclusion}=require('./hud')
 const {$,btn}=require('../ui')
 
@@ -33,8 +33,9 @@ class Rescue{
     this.run=null
     this.paused=false
     const p=this.party=new Party(this.save)
+    if(this.ui.active==='station'&&this.stationOffset)p.mode=Math.max(6,this.save.next)
     this.ui.show('parade',`<div class="runScene"></div>
-      <div class="bandBar">${btn('station','‹ 选关')}<h1>伙伴乐队</h1>${btn('map','地图')}</div>
+      <div class="bandBar">${btn('station','‹ 选关')}<h1>伙伴乐队</h1>${btn('map','首页')}</div>
       <div class="rideWords">点点伙伴，一起演奏！</div>
       <div class="rideControls">${p.controls()}</div>`)
     this.layout()
@@ -42,12 +43,18 @@ class Rescue{
     this.buttons=$('.rideControls')
     this.words=$('.rideWords')
     this.filmScene(q)
-    this.sound.say(p.roster.length===6?'party':'band')
+    if(p.special){
+      this.sound.say('band'+p.mode)
+      this.words.textContent=lines['band'+p.mode]
+    }else this.sound.say(p.roster.length===6?'party':'band')
     this.until=3
     q.onpointerdown=e=>{
       if(e.button!==0||!this.view?.centers)return
       const rect=q.getBoundingClientRect()
       const x=(e.clientX-rect.left)/rect.width
+      const y=(e.clientY-rect.top)/rect.height
+      if(p.special&&y>=this.view.instrumentTop&&y<=this.view.instrumentBottom&&Math.abs(x-.5)<.34)
+        return this.partyAction('power'+(1-p.side))
       let closest=0
       const points=this.view.centers
       for(let i=1;i<points.length;i++){
@@ -62,14 +69,14 @@ class Rescue{
   }
   partyAction(id){
     const p=this.party
-    if(id==='hop'){
-      p.cycle()
+    if(id==='hop'||id==='lastSound'){
+      p.cycle(id==='hop'?1:-1)
       this.buttons.innerHTML=p.controls()
       this.sound.jingle([1,3,5])
       this.sound.say('band'+p.mode)
       this.words.textContent=lines['band'+p.mode]
       this.words.hidden=false
-      this.until=p.t+1.97
+      this.until=p.t+(p.special?3.25:1.97)
     }else if(id==='power0'||id==='power1'){
       p.tap(Number(id[5]),this.sound)
       this.words.textContent=p.powerSet.words[p.side]
@@ -83,8 +90,9 @@ class Rescue{
     else if(pointKeys[key.toLowerCase()]!==undefined)this.partyAction('power'+pointKeys[key.toLowerCase()])
   }
   partyPad(k){
-    if(k===1||k===9)return this.station()
+    if(k===1||k===9)return this.station(this.party.mode)
     if(k===0)return this.partyAction('hop')
+    if(k===8)return this.partyAction('lastSound')
     if(k===12||k===13){
       if(this.party.mode===1)return this.partyAction('power'+(k-12))
       return this.party.hit((this.party.last+1)%this.party.roster.length,this.sound)
@@ -108,6 +116,7 @@ class Rescue{
     this.run=this.soft=this.view=this.party=null
     this.paused=false
     this.g.play_music()
+    this.stationOffset=selected<6?0:6
     this.ui.show('station',station(this.save,selected))
     this.layout()
   }
@@ -249,7 +258,7 @@ class Rescue{
     save.clears[g.level]++
     save.trips[g.level]=null
     const n=save.clears.findIndex(a=>!a)
-    save.next=g.level===5&&n!==-1?n:(g.level+1)%chapters.length
+    save.next=g.level===chapters.length-1&&n!==-1?n:(g.level+1)%chapters.length
     this.g.money+=g.reward
     for(const h of g.used)if(this.g.by_char[h])this.g.stats[h]=(this.g.stats[h]||0)+1
     this.g.store_progress()
@@ -359,10 +368,15 @@ class Rescue{
   action(id){
     this.layout()
     if(id==='map')return this.g.navigate('map')
-    if(id==='station')return this.station(this.run?.level)
+    if(id==='station')return this.station(this.run?.level??this.party?.mode)
     if(id==='party')return this.startParty()
     if(this.ui.active==='station'){
-      if(/^drive[0-5]$/.test(id))this.open(Number(id[5]))
+      if(id==='otherLine'){
+        const offset=this.stationOffset?0:6
+        const n=this.save.clears.slice(offset,offset+6).findIndex(v=>!v)
+        return this.station(offset+Math.max(0,n))
+      }
+      if(/^drive(1[01]|[0-9])$/.test(id))this.open(Number(id.slice(5)))
       return
     }
     if(this.ui.active==='parade')return this.partyAction(id)
@@ -371,7 +385,7 @@ class Rescue{
     if(id==='playOn')return this.resume()
     if(id==='retry')return this.open(this.run.level,true,true)
     if(id==='advance'){
-      if(this.run.level===5&&this.save.clears.every(Boolean))return this.startParty()
+      if(this.run.level===chapters.length-1&&this.save.clears.every(Boolean))return this.startParty()
       return this.open()
     }
     if(id.startsWith('learn')){
@@ -409,6 +423,7 @@ class Rescue{
     this.layout()
     if(this.ui.active==='parade')return this.partyPad(k)
     if(!this.running){
+      if(this.ui.active==='station'&&(k===4||k===5))return this.action('otherLine')
       if(k===1)return this.action(this.ui.active==='station'?'map':this.paused?'playOn':'station')
       if(k===9&&this.paused)return this.resume()
       return this.select(k)
@@ -434,8 +449,12 @@ class Rescue{
     if(key==='p'||key==='P')return this.pad(9)
     if(arrowKeys[key])return this.pad(arrowKeys[key])
     if(confirm)return this.pad(0)
-    if(this.ui.active==='station'&&/^[1-6]$/.test(key))return this.open(Number(key)-1)
-    if(this.ui.active==='parade')return this.partyKey(key)
+    if(this.ui.active==='station'&&/^[1-6]$/.test(key))return this.open(this.stationOffset+Number(key)-1)
+    if(this.ui.active==='station'&&['PageDown','PageUp'].includes(key))return this.action('otherLine')
+    if(this.ui.active==='parade'){
+      if(key==='PageUp'||key==='PageDown')return this.partyAction(key==='PageUp'?'lastSound':'hop')
+      return this.partyKey(key)
+    }
     if(!this.running)return
     if(key==='r'||key==='R')return this.act('call')
     if(key==='w'||key==='W')return this.pad(12)

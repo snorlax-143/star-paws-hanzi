@@ -8,6 +8,10 @@ const tasks={
   耳:['耳朵'],孩:['孩子','大人'],目:['眼睛'],牙:5,心:2
 }
 const things={三:'花',四:'篮球',五:'苹果',七:'气球',九:'树叶',十:'星星',牙:'黑点',心:'半颗爱心'}
+for(const [h,[,word,,n]] of Object.entries(require('./siteplay/bills').playbills)){
+  tasks[h]=n||[word]
+  if(n)things[h]=word
+}
 const count=n=>'零一二三四五六七八九十'[n]
 const measure={三:'朵',四:'个',五:'个',七:'个',九:'片',十:'颗'}
 const quantity=n=>n===2?'两':count(n)
@@ -21,7 +25,7 @@ class Job{
     this.need=this.many?a:1
     this.flip=flip&&this.labels.length===2&&!this.many
     this.goal=h==='二'?2:0
-    this.swipe='三四五七九十牙心'.includes(h)
+    this.swipe=this.many
     this.reached=new Map()
     this.order=[]
     this.time=0

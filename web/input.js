@@ -14,7 +14,12 @@ function size(){
 }
 function bindInputs(g,board){
   size()
-  window.addEventListener('resize',()=>{size();g.teacher.film.resize()})
+  window.addEventListener('resize',()=>{
+    size()
+    const {film}=g.teacher
+    film.resize()
+    if(film.active)film.paint()
+  })
   const pad=g.pad
   const controllers=new Map()
   let unlocked=false
@@ -59,6 +64,11 @@ function bindInputs(g,board){
     if(g.teacher.active)return g.teacher.key(e)
     if(g.loading)return
     const k=gameKey(e)
+    if(k===32&&g.scene==='map'&&!g.overlay){
+      e.preventDefault()
+      if(!e.repeat)g.activate('shuffle')
+      return
+    }
     if((k===48||k===57)&&g.scene==='map'&&!g.overlay){
       e.preventDefault()
       if(!e.repeat)g.activate(k===48?'rescue':'theater')
@@ -113,6 +123,10 @@ function bindInputs(g,board){
     let pads
     try{pads=Array.from(navigator.getGamepads?.()||[]).filter(Boolean)}catch{return}
     Input.controllers=pads.map(p=>p.index)
+    if(g.teacher.active==='lesson'){
+      const p=pads.find(p=>p.index===pad.device)||pads[0],stick=p?.axes[2]||0
+      g.teacher.film.stick=Math.abs(stick)>.24?stick:0
+    }
     for(const id of controllers.keys())if(!Input.controllers.includes(id)){
       controllers.delete(id)
       if(g.teacher.active&&id===pad.device){

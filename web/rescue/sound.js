@@ -1,7 +1,9 @@
-const lines=require('./voices')
+const extra=require('./expansion').voices
+const lines={...require('./voices'),...extra}
 const {tally}=require('./route')
 const cues=[
-  ['tweet','knock'],['fly','drop'],['drop','pop'],['bell','step'],['beat','horn']
+  ['tweet','knock'],['fly','drop'],['drop','pop'],['bell','step'],['beat','horn'],null,
+  ['fly','step'],['tweet','knock'],['pop','fly'],['jump','drop'],['drop','pop'],['step','horn']
 ]
 const motif=[
   [0,2,4,-1,2,3,-1,1],[0,-1,3,4,2,-1,1,-1],
@@ -64,11 +66,11 @@ class RescueSound{
       }
     }
     if(!this.g.opts.music||!run.active||ctx?.state!=='running')return
-    const step=run.tempo||[.246,.289,.249,.223,.197][run.mode]
+    const step=run.tempo||[.246,.289,.249,.223,.197,.243][run.mode%6]
     if(this.next<ctx.currentTime-.14)this.next=ctx.currentTime
     while(this.next<=ctx.currentTime+.14){
       const bar=Math.floor(this.beat/8)%8,i=this.beat%8
-      const key=[0,5,2,-2,7,0][run.level],q=motif[bar][i]
+      const key=[0,5,2,-2,7,0][run.level%6],q=motif[bar][i]
       if(i%4===0){
         this.tone(freq(key+root[bar]-12+(i?7:0)),step*2.66,.025,0,'triangle',undefined,this.next)
         this.tone(128,.119,.017,0,'sine',48,this.next)
@@ -93,7 +95,7 @@ class RescueSound{
   say(id,force=false){
     this.reply=null
     if(!lines[id]||!this.g.opts.voice&&!force)return
-    this.audio.queue(['ride/'+id],0,(_,duration)=>this.film.speak(duration))
+    this.audio.queue([(extra[id]?'site/run_':'ride/')+id],0,(_,duration)=>this.film.speak(duration))
   }
   // A power command always has an immediate sound. When tapped repeatedly
   // the car still responds but the voice doesn't restart on every press.

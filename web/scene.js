@@ -1,6 +1,6 @@
 // Six-second performances. The same cast and scenery move into the playable
 // story after the narrated demonstration. Time is in seconds, independent of FPS.
-const Interludes=require('./interludes')
+const World=require('./world')
 const {items}=require('./stories')
 const {TAU,halfPi,pulse,ramp,arc,clamp,lerp}=require('./diorama')
 const {milk,cream,sun,ink,navy,blue,aqua,leaf,red,gold,pink,rose,mint,steel,sides,palette,curved}=require('./toys')
@@ -10,16 +10,17 @@ const balloons=[[-2.91,3.06],[-2.05,3.74],[-1.14,2.89],[-.19,3.68],[.86,3.12],[1
 const rows=(n,cols,x,y,dx,dy)=>Array.from({length:n},(_,i)=>[x+i%cols*dx,y-floor(i/cols)*dy])
 const wave=(a,b,c,d,t)=>ramp(a,b,t)-ramp(c,d,t)
 const loop=(t,d=1)=>(t%d+d)%d/d
-class Scene extends Interludes{
-  paint(h,t,{talk=0,react=0,prop=null}={}){
+class Scene extends World{
+  paint(h,t,{talk=0,react=0,prop=null,spin=0}={}){
     const r=this.r,scene=items[h],q=TAU*t/6
     this.tick(t,talk)
     this.react=react
+    this.spin=spin
     const height=scene?(h==='飞'?6.31:h==='八'?5.67:5.45)-.15*react:5.72-.056*react
     r.begin(height,(scene?2:2.15)+.025*sin(q),.044*sin(q),.145+.016*cos(q))
-    this.world(scene?scene.theme:prop.theme,t,h)
+    this.world(scene?scene.theme:prop.theme,t,scene?h:prop.word)
     if(scene)this.perform(h,t%6,q)
-    else this.surprise(prop,t%6,q)
+    else prop.draw(this,t%6,q,prop.word,h)
     if(react)this.sparkle(0,2.18,2.2,2.76,1-react,10)
     r.end()
   }

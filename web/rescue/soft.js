@@ -18,7 +18,7 @@ class SoftStage extends Geometry{
   }
   begin(...args){
     const {canvas,ctx}=this
-    const ratio=canvas.clientHeight/(canvas.clientWidth||1)||.5625
+    const ratio=this.ratio||canvas.clientHeight/(canvas.clientWidth||1)||.5625
     const w=this.res,h=Math.round(w*ratio)
     if(w!==this.w||h!==this.h){
       this.w=canvas.width=w;this.h=canvas.height=h

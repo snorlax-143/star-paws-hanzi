@@ -61,6 +61,7 @@ function verify(){
 
 async function run(){
   verify()
+  execFileSync(process.execPath,['test-models.cjs'],{stdio:'inherit'})
   require('./rescue/test.cjs')()
   execFileSync(process.execPath,['build.cjs','--quick','--test'])
   const b=await chromium.launch({headless:true})
@@ -98,6 +99,9 @@ async function run(){
     return {p,requests}
   }
   try{
+    const {p:map}=await open(true)
+    console.log('PASS home buttons, live previews and renderer fallback',await require('./test-home.cjs')(map))
+    await map.close()
     const {p:rounds}=await open(true)
     const count=await rounds.evaluate(require('./test-rounds.cjs'))
     console.log('PASS automatic teaching, exit, replay, review and',count,'characters in rotation')
@@ -122,11 +126,19 @@ async function run(){
     },voiceIds)
     console.log('PASS Web Audio decoded',voiceIds.length,'speech recordings,',seconds,'seconds')
     await rounds.close()
-    const sequence=require('./stories').groups.map(([,chars])=>chars).join('')
+    const {showOrder,groups}=require('./siteplay/bills')
+    const sequence=showOrder.map(i=>groups[i][1]).join('')
+    assert.equal(sequence.length,60)
+    assert.equal(new Set(sequence).size,60)
     for(const noGL of [false,true]){
+      const {p:site}=await open(true,false,false,noGL)
+      const worksite=await site.evaluate(require('./test-site.cjs'))
+      if(noGL)assert.equal(worksite.stage,'software')
+      console.log('PASS fleet, priority lessons, toy controls and random draws',worksite)
+      await site.close()
       const {p:theater}=await open(true,false,false,noGL)
       const result=await theater.evaluate(require('./test-theater.cjs'),sequence)
-      if(noGL)assert.equal(result.render,'fallback')
+      if(noGL)assert.equal(result.render,'software')
       console.log('PASS story lessons, jobs, save and controller',result)
       await theater.close()
       const {p:ride}=await open(true,false,false,noGL)
@@ -135,6 +147,7 @@ async function run(){
       await ride.close()
     }
     await require('./rescue/test-touch.cjs')(b,offline)
+    await require('./test-toys.cjs')(b,offline)
     const {p:controls}=await open(false,true)
     console.log('PASS offline story controls',await require('./test-gestures.cjs')(controls))
     await controls.close()

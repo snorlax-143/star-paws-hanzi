@@ -50,6 +50,7 @@ async function artwork() {
   }
 }
 async function build() {
+  require('./model-audit.cjs').report()
   const lines = read('meaning.txt').trim().split(/\s+/)
   if(lines.length!==cards.length)throw Error('Meaning count')
   const bytes=[]
@@ -65,7 +66,7 @@ async function build() {
     return [h,p,w,wp,s,image(pic),n,lines[i].slice(1),d.target_index,dialogue['e'+d.rank]]
   })
   for(const m of missions) if(m.art.endsWith('.png'))m.art=image(m.art)
-  const fleet=trucks.map(({id,name,feature,sentence,image})=>({id,name,feature,sentence,image}))
+  const fleet=trucks.map(({id,name,action,pinyin,action_pinyin,feature,sentence,image})=>({id,name,action,pinyin,action_pinyin,feature,sentence,image}))
   const db=JSON.stringify([lessons,missions,fleet])
   const strokes=Buffer.concat([Buffer.from('Star Paws, 2026-12-16: rescaled and quantized 1100 Hanzi Writer medians to uint8. Arphic Public License, see credits.txt.\n'),Buffer.from(bytes)])
   out('pen.bin',strokes)
@@ -82,7 +83,7 @@ async function build() {
   }else await artwork()
   if(process.argv.includes('--art'))return
   const {index,files,version}=require('./pack-audio.cjs')(out)
-  const css = esbuild.transformSync(read('style.css')+'\n'+read('rescue/style.css'),{loader:'css',minify:true}).code
+  const css = esbuild.transformSync(read('style.css')+'\n'+read('rescue/style.css')+'\n'+read('siteplay/style.css'),{loader:'css',minify:true}).code
   const classes=execFileSync(process.env.PYTHON||'python',['compile.py'],{encoding:'utf8'})
   const engine=read('engine.js').replace('// GDSCRIPT_CLASSES',()=>classes)
   const output = await esbuild.build({absWorkingDir:__dirname,entryPoints:['main.js'],bundle:true,charset:'utf8',minify:true,target:'es2020',write:false,

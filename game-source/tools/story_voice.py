@@ -53,9 +53,11 @@ def english(args,keys):
 
 
 def chinese(args,keys):
+    # Bind each worksite word to its contextual pronunciation (钻孔 and 钻石).
+    hints=json.loads(subprocess.check_output(['node','web/dialogue.cjs','--site-words'],cwd=ROOT))
     with (BASE/f'generate-{args.take}.log').open('w',encoding='utf8') as log:
         with redirect_stdout(log),redirect_stderr(log):
-            render=prepare_model(args,TEXT)
+            render=prepare_model(args,TEXT,hints)
         for i in range(0,len(keys),args.batch):
             group=keys[i:i+args.batch]
             with redirect_stdout(log),redirect_stderr(log):

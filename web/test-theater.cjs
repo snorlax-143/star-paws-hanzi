@@ -30,16 +30,17 @@ module.exports=async function storyWalk(expected){
   const original=[g.book,g.half,g.last_game].join(',')
   g.activate('theater')
   check(ui.active==='gallery'&&stage.group===0,'first chapter')
-  press(RB);press(R);check(stage.card.hanzi==='星','pad chapter and word')
+  press(RB);press(R);check(stage.card.hanzi==='木','pad chapter and word')
   press(L);press(LB)
   let total=0,picks=0
-  for(let group=0;group<6;group++){
-    check(ui.active==='gallery'&&stage.group===group,'chapter order')
+  for(let group=0;group<expected.length/5;group++){
+    check(ui.active==='gallery'&&stage.deck[0].hanzi===expected[total],'chapter order')
     press(A)
     for(let i=0;i<5;i++){
       const d=stage.card
       check(ui.active==='lesson'&&ui.origin==='story'&&d.hanzi===expected[total],'teach the same word')
-      check(ui.lines.join(',')===[d.rank,'e'+d.rank,'j'+d.rank,'k'+d.rank,'s'+d.rank].join(','),'one English aside')
+      const classic='车狗猫山水火星小大飞一二三四五六七八九十人入口手足耳孩目牙心'.includes(d.hanzi)
+      check(ui.lines.join(',')===[d.rank,'e'+d.rank,...(classic?['j'+d.rank,'k'+d.rank]:['m'+d.rank,'h'+d.rank]),'s'+d.rank].join(','),'one English aside')
       check(query('.example h2').textContent===d.word&&query('.english').textContent===d.english,'word card')
       check(query('.subtitles span:not([hidden])').textContent===d.sentence,'narration and example together')
       check(!query('.english.reading'),'cue finished')
@@ -53,13 +54,13 @@ module.exports=async function storyWalk(expected){
       }else press(A)
       const j=stage.job
       check(ui.active==='showtime'&&j.h===d.hanzi,'launch playable scene')
-      check(events.at(-1)==='t'+d.rank,'game has a Chinese instruction')
+      check(events.at(-1)===(classic?'t'+d.rank:'site/noun'+d.hanzi),'game has a Chinese instruction')
       check(!query('.english')&&query('.spokenWord').textContent===d.word,'only Chinese in gameplay')
       if(ui.film.active){
         check(j.points.length===j.labels.length&&j.points.every(({u,v,width,height})=>
-          u>0&&u<1&&v>0&&v<1&&width>.08&&height>.14),'targets in frame')
-        check(ui.film.scene.r.gl.getError()===0,'WebGL error')
-      }else check(query('.still .wordpic')&&query('.still .hot'),'fallback')
+          u>0&&u<1&&v>0&&v<1&&width>.047&&height>.07),'targets in frame')
+        check((ui.film.scene.r.gl?.getError()??0)===0,'WebGL error')
+      }else check(false,'interactive 3D unavailable')
       if(!j.many&&j.labels.length>1){
         if(j.selected===j.goal)press(R)
         press(A)
@@ -75,14 +76,22 @@ module.exports=async function storyWalk(expected){
       check(j.solved&&g.money===2*(total+1)&&g.stats[d.hanzi]===1,'award exactly once')
       check(g.faults.includes(d.rank)===!!j.misses,'review mistakes')
       press(A);check(g.stats[d.hanzi]===1&&ui.active==='showtime','prevent duplicate completion')
+      if(j.h==='土'){
+        stage.pointer={id:4}
+        tick(145)
+        check(stage.job===j&&ui.active==='showtime','long hold before releasing a prop')
+        query('.playbox .screen').dispatchEvent(new PointerEvent('pointercancel',{pointerId:4}))
+        tick(12)
+        check(ui.active==='showtime'&&!stage.pointer,'result remains visible on release')
+      }
       total++
       tick(51)
     }
     check(ui.active==='curtain'&&query('.prizes').children.length===5,'chapter complete')
-    if(group<5)press(A)
+    if(total<expected.length)press(A)
   }
   g.restore()
-  check(g.shows.length===30&&g.money===60&&Object.keys(g.stats).length===30,'theater save')
+  check(g.shows.length===expected.length&&g.money===2*expected.length&&Object.keys(g.stats).length===expected.length,'theater save')
   check(original===[g.book,g.half,g.last_game].join(','),'theater must leave normal progress alone')
   press(B);press(B)
   check(!ui.active&&g.scene==='map','pad return')
@@ -103,9 +112,10 @@ module.exports=async function storyWalk(expected){
   for(const d of g.cards){
     const part=ui.film.cast(d)
     check(part.line&&part.voice&&(!part.actor||g.by_char[part.actor]),'missing character voice '+d.word)
-    if(part.kind)samples.set(part.kind,d)
+    if(part.type)samples.set(part.type+part.theme,d)
+    if(['挖','土','机','激','字','火','钻','让'].includes(d.hanzi))samples.set(d.hanzi,d)
   }
-  check(samples.size===14,'sets for later lessons')
+  check(samples.size>=23,'representative models and settings')
   for(const d of samples.values()){
     ui.teach([d],'lookup')
     const film=ui.film
@@ -116,11 +126,11 @@ module.exports=async function storyWalk(expected){
       for(const t of [.25,film.beat[0]+.1,3.24,6.11]){
         film.t=t
         film.paint()
-        check(film.scene.r.gl.getError()===0,'WebGL loop '+d.word)
+        check(!film.scene.r.gl?.getError(),'WebGL loop '+d.word)
       }
     }
   }
-  if(ui.film.active){
+  if(ui.film.scene.r.gl){
     stage.open(2)
     stage.play(4)
     const film=ui.film,r=film.scene.r,width=r.canvas.width
@@ -134,21 +144,25 @@ module.exports=async function storyWalk(expected){
     ui.teach([g.by_char.字],'lookup')
     film.paint()
     check(r.gl.getError()===0,'low-resolution word mesh')
-    // A network image can have a width before its final chunk arrives.
-    const dig=g.by_char.挖
-    await g.preload([dig.image])
-    const sheet=g.image_for(dig.image)
-    Object.defineProperty(sheet,'complete',{value:false,configurable:true})
-    ui.teach([dig],'lookup')
-    check(sheet.naturalWidth&&r.souvenirId!==dig.image,'wait for the whole illustration')
-    delete sheet.complete
-    film.paint()
-    check(r.souvenirId===dig.image&&r.shapes.get('souvenir').size>0,'show prop without opening the lesson again')
   }
+  // Refuse all image lookups. The full teaching scene still has to run.
+  const image=g.image_for
+  g.image_for=()=>{throw Error('image lookup in a 3D lesson')}
+  for(const h of ['土','挖','机','灯','齿','拉','车']){
+    const d=g.by_char[h]
+    ui.teach([d],'lookup')
+    for(const t of [.118,2.633,4.461]){
+      ui.film.t=t;ui.film.paint()
+      const r=ui.film.scene.r
+      check(ui.film.active&&query('.screen canvas.movie')&&!query('.screen .wordpic')&&!r.shapes.has('souvenir'),'solid subject '+h)
+      if(!r.gl)check(r.depth.some(v=>v>0),'software image '+h)
+    }
+  }
+  g.image_for=image
   // The reprise shows the same flying plane, but the lesson must teach 机.
   const other=g.by_char.机
   ui.teach([other],'lookup')
   check(ui.film.h==='飞'&&query('.paper span').textContent==='机','new character in familiar word')
   check(ui.lines[0]===other.rank&&!query('[data-do=storyFor]'),'reprise keeps its own reading')
-  return {stories:total,sets:samples.size,actions:picks,render:ui.film.active?'3D':'fallback',cues:events.length}
+  return {stories:total,sets:samples.size,actions:picks,render:ui.film.scene.r.gl?'WebGL':'software',cues:events.length}
 }

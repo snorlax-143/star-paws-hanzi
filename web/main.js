@@ -1,6 +1,8 @@
 const {Rules,Menus,Missions,Controller,vec,Input}=require('./engine')
 const {color}=require('./canvas')
 const AudioBank=require('./audio')
+const {deckFor}=require('./siteplay/words')
+const Home=require('./home')
 const Progress=require('./progress')
 const Teacher=require('./teacher')
 const {items}=require('./stories')
@@ -16,37 +18,26 @@ const actors=[
   [],['heart'],['gear']
 ]
 class WebMenus extends Menus {
-  map(){
-    super.map()
-    const g=this.g
-    if(!g.pad.active&&!g.overlay&&!matchMedia('(pointer:coarse)').matches){
-      const title=g.pad.remembered==='missions'?'星球任务':g.TITLES[Number(g.pad.remembered.slice(4))]
-      g.text('回车进入「'+title+'」   ·   直接打拼音查字',vec(874,870),22,g.WHITE,720,0,5)
-    }
-    this.g.button('lookup',vec(this.g.faults.length?562:647,65),'我想学',this.g.faults.length?149:214,62,this.TEAL,27,'book')
+  // A link straight to a word, a ride or a truck can skip both map previews.
+  get demo(){return this._demo??=new Home.Demo()}
+  map(){Home.map(this)}
+  garage(){Home.pets(this)}
+  open_garage(){
+    this.tab=0
+    this.select=this.g.pet
+    this.g.speak('site/pets',.1)
   }
-  map_tip(text){
-    const g=this.g
-    g.button('rescue',vec(360,806),'汉字变形车',334,76,color('ff7826'),34)
-    g.button('theater',vec(689,806),'字词剧场',272,74,color('e14953'),32)
-    if(!g.pad.active){
-      for(const [n,x,c] of [['0',236,'b84a13'],['9',592,'a52945']]){
-        g.circle(vec(x,805),21,color(c))
-        g.text(n,vec(x,804),25,g.WHITE,32,2)
-      }
+  action(id){
+    if(id==='cars'||id.startsWith('item')&&!/^item[0-5]$/.test(id))return
+    if(id==='take0'||id==='take1')this.g.priority=-1
+    if(id==='pat')this.patAt=this.g.age
+    if(id==='garage'){
+      const g=this.g,prize=g.overlay==='done'&&g.prize_tab===0?g.prize_index:g.pet
+      g.navigate('garage')
+      this.select=prize
+      return
     }
-    g.symbol_at('play',vec(486,805),24,g.WHITE)
-    g.symbol_at('play',vec(787,805),22,g.WHITE)
-    if(!g.pad.active&&(this.greeting.includes(text)||text.startsWith('我叫')))
-      g.text(text,vec(359,871),22,g.WHITE,344,0,5)
-  }
-  map_lesson(line){
-    const g=this.g
-    g.pill(vec(1016,806),337,67,color('09225cd9'),31,2,color('62affd'))
-    g.text('这次学',vec(908,805),23,g.SKY,87)
-    g.text(line.replace(/ +/g,' '),vec(1058,806),31,g.WHITE,198,1)
-    g.symbol_at('next',vec(1161,806),17,g.SKY)
-    g.tap_area('lesson',vec(1016,806),337,67)
+    super.action(id)
   }
   hud(){
     reward(this.g,vec)
@@ -59,6 +50,8 @@ class WebMenus extends Menus {
     this.g.button('lookup',vec(1228,68),'我想学',197,60,this.TEAL,26,'book')
   }
   modal(){
+    if(this.g.overlay==='draw')return Home.drawing(this)
+    if(this.g.overlay==='guide')return Home.guide(this)
     super.modal()
     const g=this.g
     if(g.overlay==='settings'){
@@ -68,15 +61,38 @@ class WebMenus extends Menus {
   }
 }
 class WebPad extends Controller {
-  menu_rows(){
-    const rows=super.menu_rows()
+  pick(id,noise=false){
+    super.pick(id,noise)
+    if(!this.g.overlay&&this.g.scene==='map'&&(Home.primary.includes(id)||Home.secondary.includes(id)))this.remembered=id
+  }
+  sync(){
+    if(this.remembered.startsWith('isle'))this.remembered='rescue'
+    super.sync()
+    if(this.active&&this.g.overlay==='draw'&&!['finishRoll','cancelRoll'].includes(this.focus))this.pick('finishRoll')
+  }
+  press(b){
     const g=this.g
+    if(!g.overlay&&g.scene==='garage'&&[4,5].includes(b)){
+      this.pick('item'+((g.ui.select+(b===4?5:1))%6),true)
+      return
+    }
+    super.press(b)
+  }
+  caption(){
+    if(!this.g.overlay&&this.device!==-2){
+      if(this.g.scene==='map')return 'A 进入    Y 星球任务    LB 识字本    RB 萌宠伙伴    START 设置'
+      if(this.g.scene==='garage')return 'LB / RB 换萌宠     A 摸一摸     X 带上出发     B 返回'
+    }
+    return super.caption()
+  }
+  menu_rows(){
+    const g=this.g
+    if(g.overlay==='draw')return [['cancelRoll'],['finishRoll']]
+    if(!g.overlay&&g.scene==='map')return [['lookup',...g.faults.length?['review']:[],'book','settings'],Home.primary,Home.secondary,['lesson']]
+    if(!g.overlay&&g.scene==='garage')return [['home'],this.row('item',0,3),this.row('item',3,3),['pat','equip']]
+    const rows=super.menu_rows()
     if(g.overlay==='settings')rows.unshift(['options'])
     else if(g.overlay==='pause')rows.push(['studyAgain'])
-    else if(!g.overlay&&g.scene==='map'){
-      rows[0].unshift('lookup')
-      rows[3].splice(1,0,'rescue','theater')
-    }
     else if(!g.overlay&&g.scene==='book'){
       rows[0].push('lookup')
       rows[1].splice(1,0,'animate')
@@ -90,7 +106,7 @@ class Game extends Rules {
     this.ctx=board.getContext('2d',{alpha:false})
     this.audio=new AudioBank()
     this.audio.unavailable=id=>{
-      if(this.scene==='game'&&this.pack.some(d=>String(d.rank)===String(id)))this.cue=true
+      if(this.scene==='game'&&this.pack.some(d=>String(d.rank)===String(id)||d.say===id))this.cue=true
     }
     this.data={missions,trucks}
     this.trucks=trucks
@@ -117,6 +133,12 @@ class Game extends Rules {
   speak(id,delay=0,after='',manual=false){
     if(!this.opts.voice&&!manual&&!/^\d+$/.test(String(id)))return
     const queue=after===''?[id]:[id,after]
+    if(this.scene==='game'&&this.pack[0]?.yard!=null){
+      for(const [i,key] of queue.entries()){
+        const card=this.pack.find(d=>String(d.rank)===String(key))
+        if(card)queue[i]=card.say
+      }
+    }
     if(this.preparing)this.welcome={queue,delay}
     else this.audio.queue(queue,delay)
   }
@@ -130,8 +152,27 @@ class Game extends Rules {
     this.audio.music(null)
     this.teacher.rest()
   }
+  vehicle_cost(){return 0}
+  siteCards(i){
+    if(this.siteHand?.[0].yard!==i)this.siteHand=deckFor(this,i)
+    return this.siteHand.slice()
+  }
+  schedule(){
+    if(!this.review&&this.priority>=0)return this.siteCards(this.priority)
+    return super.schedule()
+  }
+  advance_lesson(){
+    if(this.priority>=0){
+      this.priority=-1
+      this.store_progress()
+      return
+    }
+    super.advance_lesson()
+  }
   button(id,pos,title,width,h,c,size,icon){
-    if(id==='review'){pos=vec(734,64);width=165;size=22}
+    if(id==='garage')title='萌宠伙伴'
+    if(id==='home'&&title==='回星球地图')title='回首页'
+    if(id==='more'&&!this.travel.active)title='再抽一个'
     super.button(id,pos,title,width,h,c,size,icon)
   }
   navigate(page){
@@ -141,9 +182,36 @@ class Game extends Rules {
     super.navigate(page)
   }
   activate(id){
+    if(id==='lesson'&&this.priority>=0)return this.teacher.teach(this.siteCards(this.priority),'priority')
+    if(id==='station')return this.teacher.rescue.station()
+    if(id==='shuffle'||id==='more'&&!this.travel.active){
+      this.silence()
+      this.sound('shimmer',1.14)
+      const draft={bag:this.bag.slice(),dealt:this.dealt,last_game:this.last_game}
+      this.roll={mode:Home.deal(draft),bag:draft.bag,age:0,previous:this.overlay}
+      this.overlay='draw'
+      this.zones=[]
+      this.preload(Array.from({length:7},(_,i)=>'isle'+i)).catch(()=>{})
+      return
+    }
+    if(id==='cancelRoll')return this.escape()
+    if(id==='finishRoll'&&this.roll){
+      const {mode,bag}=this.roll
+      this.roll=null
+      this.bag=bag;this.dealt=true
+      this.review=false
+      this.sound('shimmer',1.32)
+      return this.play(mode)
+    }
+    if(!this.overlay&&this.scene==='map'&&(Home.primary.includes(id)||Home.secondary.includes(id)))this.pad.remembered=id
+    if(id==='yard')return this.teacher.yard.open()
     if(id==='animate')return this.teacher.teach([this.ui.rows()[this.ui.focus]],'book')
     if(id==='rescue')return this.teacher.rescue.open()
     if(id==='theater')return this.teacher.theater.open()
+    if(id==='storyDemo'){
+      this.pad.remembered='theater'
+      return this.teacher.theater.playPreview(this.ui.demo.showing)
+    }
     if(id==='lookup')return this.teacher.search()
     if(id==='options')return this.teacher.options()
     if(id==='studyAgain')return this.teacher.teach(this.solo?[this.card()]:this.pack,'pause')
@@ -152,6 +220,13 @@ class Game extends Rules {
   play(which,replay=false,quest=false){
     this.solo=false
     this.begin(which,replay,quest)
+  }
+  escape(){
+    if(this.overlay!=='draw')return super.escape()
+    this.overlay=this.roll.previous
+    this.roll=null
+    this.zones=[]
+    this.pad.context=''
   }
   practice(card){
     this.solo=true
@@ -166,12 +241,14 @@ class Game extends Rules {
     this.preparing=true
     this.welcome=null
     super.play(which,replay,quest)
+    if(!replay&&!quest&&!this.review)this.pad.remembered='shuffle'
     this.preparing=false
-    if(which===0&&items[this.card().hanzi]&&['mine','pad0'].includes(this.welcome?.queue[0]))
+    if(which===0&&this.card().yard==null&&items[this.card().hanzi]&&['mine','pad0'].includes(this.welcome?.queue[0]))
       this.welcome.queue[0]='act/cargo'
+    if(this.pack[0]?.yard!=null)this.ui.demo.snapshots(this.pack)
     const assets=[scenes[which],...actors[which],'pet'+this.pet,...this.pack.map(d=>d.image)]
     if(this.audio.ctx&&this.opts.voice){
-      for(const d of this.pack)this.audio.clip(String(d.rank)).catch(()=>{})
+      for(const d of this.pack)this.audio.clip(d.say||String(d.rank)).catch(()=>{})
     }
     if([0,3,4].includes(which))assets.push(this.trucks[this.truck].image)
     if(which===1||which===5)assets.push(...this.PET_NAMES.map((_,i)=>'pet'+i))
@@ -180,7 +257,7 @@ class Game extends Rules {
     else this.launch()
   }
   success(d,p,delay=1){
-    if(items[d.hanzi]&&this.mode!==1&&this.mode!==6&&!this.done.includes(d.rank))
+    if(d.yard==null&&items[d.hanzi]&&this.mode!==1&&this.mode!==6&&!this.done.includes(d.rank))
       this.delivery={card:d,p,at:this.clock,mode:this.mode,current:this.current,duration:delay}
     super.success(d,p,delay)
   }
@@ -205,6 +282,10 @@ class Game extends Rules {
   step(dt){
     if(this.loading)return
     if(this.teacher.active)return this.teacher.tick(dt)
+    if(this.overlay==='draw'&&this.roll){
+      this.roll.age+=dt
+      if(this.roll.age>=(this.opts.calm?.72:1.42))return this.activate('finishRoll')
+    }
     // A keyboard lookup has its own one-character practice. It reuses the
     // actual mining game but never advances a lesson or a mission.
     if(this.solo&&this.done.length===1&&!this.overlay&&this.next_delay<=dt){
@@ -235,17 +316,33 @@ class Game extends Rules {
 async function boot(){
   const g=new Game()
   const poll=bindInputs(g,board)
-  const names=['orbit','logo','star','box','pet'+g.pet,...Array.from({length:8},(_,i)=>'isle'+i)]
+  const names=['orbit','logo','star','pet'+g.pet,'isle7',g.trucks[g.truck].image]
   await g.preload(names)
   loading.hidden=true
-  g.draw()
-  const theater=/^#theater(?:\/([1-6]))?$/.exec(location.hash)
-  if(theater)g.teacher.theater.open(theater[1]?Number(theater[1])-1:undefined)
-  const rescue=/^#rescue(?:\/([1-6]))?$/.exec(location.hash)
-  if(rescue){
-    if(rescue[1])g.teacher.rescue.open(Number(rescue[1])-1,false)
-    else g.teacher.rescue.station()
+  const openSection=()=>{
+    if(location.hash.startsWith('#learn/')){
+      let h=''
+      try{h=decodeURIComponent(location.hash.slice(7))}catch{}
+      if(h.length===1&&g.by_char[h])g.teacher.teach([g.by_char[h]],'lookup')
+    }
+    const yard=/^#yard(?:\/(1[0-8]|[1-9]))?$/.exec(location.hash)
+    if(yard){if(yard[1])g.teacher.yard.start(Number(yard[1])-1,'home');else g.teacher.yard.open()}
+    const theater=/^#theater(?:\/(1[0-2]|[1-9]))?$/.exec(location.hash)
+    if(theater)g.teacher.theater.open(theater[1]?Number(theater[1])-1:undefined)
+    const rescue=/^#rescue(?:\/(1[0-2]|[1-9]))?$/.exec(location.hash)
+    if(rescue){
+      if(rescue[1])g.teacher.rescue.open(Number(rescue[1])-1,false)
+      else g.teacher.rescue.station()
+    }
   }
+  openSection()
+  g.draw()
+  window.addEventListener('hashchange',()=>{
+    g.roll=null
+    g.navigate('map')
+    openSection()
+    g.draw()
+  })
   let prev=performance.now()
   const frame=now=>{
     const dt=Math.max(0,(now-prev)/1000)

@@ -1,3 +1,4 @@
+const {gear}=require('./rigs')
 const World=require('../world')
 const {cream,milk,navy,steel,sun,gold,red,blue,aqua,mint,pink,sides,palette}=require('../toys')
 const {halfPi,TAU,ramp,clamp,pulse,arc,lerp}=require('../diorama')
@@ -183,6 +184,7 @@ class Rover extends World{
       r.box(tint,-1.012,1.459,0,.653,.824,1.154,0,0,-.082,.426,'pillow')
       this.paw(-1.028,1.514,.593,.612,milk)
     }
+    if(g.mode>=6)gear(this,tint)
     if(g.mode===2)this.stream(tint)
     if(g.mode===3)this.magnet()
     if(g.mode===4)this.turbo(tint)

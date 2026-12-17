@@ -201,6 +201,8 @@ def emit_class(name, cls, parent='', inherited=()):
         scope.update(x.target.id for x in ast.walk(node) if isinstance(x,(ast.AnnAssign,ast.For)))
         for i,default in enumerate(node.args.defaults, -len(node.args.defaults)):
             args[i]+='='+expr(default)
+        # These HTML screens use live 3D previews and a pet-only gallery.
+        if name=='menus' and node.name in ('map','map_tip','map_lesson','garage','open_garage'):continue
         method='constructor' if node.name=='_init' else node.name
         output.append(method+'('+','.join(args)+')'+block(node.body))
     print('\n'.join(output)+'\n}')

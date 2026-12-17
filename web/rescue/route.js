@@ -35,6 +35,13 @@ const encore=[
   'arch bell * |2 bud corn ice |1 jelly reef * |4 ramp sneak |3 battery charger + *'
 ]
 
+const more=require('./expansion')
+for(const [id,[,tag]] of Object.entries(more.obstacles))tags[id]=tag
+for(const c of more.chapters){
+  chapters.push(c)
+  courses.push(c.course)
+  encore.push(c.encore)
+}
 function route(level,lap=0){
   const items=[],stars=[],sections=[{at:0,mode:level===5?0:level}]
   const tokens=(lap%2?encore:courses)[level].split(' ')
@@ -87,6 +94,10 @@ function rescueSave(src){
     return {level,lap:cp.lap,index:cp.index,side:normalize(cp.side,1),mask:normalize(cp.mask,7),
       notes:normalize(cp.notes,path.stars.length),used}
   })
-  return {next:normalize(src?.next,chapters.length-1),clears,paws:row('paws',7),trips}
+  let next=normalize(src?.next,chapters.length-1)
+  // A completed six-route save used to loop back to the first ride. Show
+  // the second page on upgrade, unless there's a checkpoint to return to.
+  if(src?.clears?.length===6&&clears.slice(0,6).every(Boolean)&&!trips[next])next=6
+  return {next,clears,paws:row('paws',7),trips}
 }
 module.exports={chapters,route,tags,tally,medals,rescueSave}

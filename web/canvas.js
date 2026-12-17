@@ -28,6 +28,7 @@ class BrowserCanvas {
   gradients=new Map()
   read_data(name){return this.data[name]}
   image_for(name){
+    if(name?.getContext)return name
     if(typeof name==='number')name='w'+(name>>6)
     if(name.endsWith('.png'))name=name.split('/').pop().slice(0,-4)
     if(!this.images.has(name)){
@@ -39,7 +40,7 @@ class BrowserCanvas {
     return this.images.get(name)
   }
   preload(names){
-    return Promise.all(names.map(n=>this.image_for(n).decode()))
+    return Promise.all(names.map(n=>this.image_for(n).decode?.()))
   }
   draw_set_transform(p,angle=0,scale={x:1,y:1}){
     const cos=Math.cos(angle),sin=Math.sin(angle)
@@ -55,11 +56,12 @@ class BrowserCanvas {
   }
   art(name,p,w,h=0,angle=0,tint=this.WHITE,flip=false){
     const img=this.image_for(name)
-    if(!img.naturalWidth||w<=0)return
+    const iw=img.naturalWidth??img.width,ih=img.naturalHeight??img.height
+    if(!iw||w<=0)return
     const c=this.ctx
     const tile=typeof name==='number'
-    const sw=tile?img.naturalWidth/8:img.naturalWidth
-    const sh=tile?sw:img.naturalHeight
+    const sw=tile?iw/8:iw
+    const sh=tile?sw:ih
     const f=Math.min(w/sw,(h||w)/sh)
     c.save()
     c.translate(p.x,p.y)

@@ -2,7 +2,8 @@
 // hit areas are projected from their world positions for touch, mouse and pad.
 const Scene=require('./scene')
 const {loop,rows,apples,balloons}=Scene
-const {items}=require('./stories')
+const {shows:items,playbills}=require('./siteplay/bills')
+const playNoun=require('./siteplay/nouns')
 const {count}=require('./job')
 const {TAU,halfPi,pulse,ramp,arc,clamp,lerp,ease}=require('./diorama')
 const {milk,cream,sun,ink,navy,blue,aqua,leaf,red,gold,pink,rose,mint,steel,sides,palette}=require('./toys')
@@ -92,7 +93,8 @@ class Jobs extends Scene{
     j.handle=null
     this.r.begin(5.56,2,0,.151)
     this.world(items[j.h].theme,t,j.h)
-    this.play(j,t)
+    if(playbills[j.h])playNoun(this,j,t)
+    else this.play(j,t)
     if(j.solved){
       const f=(j.elapsed-.353)/1.642
       for(const a of sides)this.confetti(a*1.996,1.363,2.291,1.716,f,18)
