@@ -1,6 +1,6 @@
 // Six-second performances. The same cast and scenery move into the playable
 // story after the narrated demonstration. Time is in seconds, independent of FPS.
-const World=require('./world')
+const Interludes=require('./interludes')
 const {items}=require('./stories')
 const {TAU,halfPi,pulse,ramp,arc,clamp,lerp}=require('./diorama')
 const {milk,cream,sun,ink,navy,blue,aqua,leaf,red,gold,pink,rose,mint,steel,sides,palette,curved}=require('./toys')
@@ -10,13 +10,14 @@ const balloons=[[-2.91,3.06],[-2.05,3.74],[-1.14,2.89],[-.19,3.68],[.86,3.12],[1
 const rows=(n,cols,x,y,dx,dy)=>Array.from({length:n},(_,i)=>[x+i%cols*dx,y-floor(i/cols)*dy])
 const wave=(a,b,c,d,t)=>ramp(a,b,t)-ramp(c,d,t)
 const loop=(t,d=1)=>(t%d+d)%d/d
-class Scene extends World{
+class Scene extends Interludes{
   paint(h,t,{talk=0,react=0,prop=null}={}){
     const r=this.r,scene=items[h],q=TAU*t/6
     this.tick(t,talk)
     this.react=react
-    r.begin((h==='飞'?6.31:h==='八'?5.67:5.45)-.15*react,2+.025*sin(q),.044*sin(q),.145+.016*cos(q))
-    this.world(scene?scene.theme:'room',t,h)
+    const height=scene?(h==='飞'?6.31:h==='八'?5.67:5.45)-.15*react:5.72-.056*react
+    r.begin(height,(scene?2:2.15)+.025*sin(q),.044*sin(q),.145+.016*cos(q))
+    this.world(scene?scene.theme:prop.theme,t,h)
     if(scene)this.perform(h,t%6,q)
     else this.surprise(prop,t%6,q)
     if(react)this.sparkle(0,2.18,2.2,2.76,1-react,10)
@@ -125,7 +126,7 @@ class Scene extends World{
       }
       case '猫':{
         const go=wave(.34,1.957,3.843,5.548,t),pounce=pulse(1.28,2.55,t)+pulse(3.381,4.66,t)
-        this.pet('cat',-.866+go*.644,.041,.031,1.055,{yaw:.24*(1-go),jump:.42*pounce,tilt:.156*sin(4*q)*go+.09*b,nod:.192*go,squint:.922*pounce,arms:go*(.753+.316*sin(q*6)),look:.55-go*.44})
+        this.pet('cat',-.866+go*.644,.041,.031,1.022,{yaw:.24*(1-go),jump:.296*pounce,tilt:.156*sin(4*q)*go+.09*b,nod:.192*go,squint:.922*pounce,arms:go*(.753+.316*sin(q*6)),look:.55-go*.44})
         this.yarn(2.819-go*2.638,.735+.16*abs(sin(8*q))*go,1.625,.746,go*6+b*.29)
         this.puff(-1.384,.239,1.104,.76,(t-2.535)/.689)
         for(const a of sides)this.note(-.514+a*2.204,2.284+go*.783+.26*sin(q*5+a),.57,.377*go,pink,a*.39)
@@ -174,7 +175,7 @@ class Scene extends World{
         const single=h==='一',x=single?0:-.916+.263*b,y=2.1+.187*bob
         const blink=wave(.69,1.266,1.33,1.598,t)+wave(3.381,3.846,4.436,4.713,t)
         this.blink*=1-blink
-        this.star(x,y,.118,2.013+.193*sin(2*q)+react*.217,.176*b,true,sun,.39*c+TAU*ramp(2.031,2.833,t))
+        this.star(x,y,.118,2.013+.193*sin(2*q)+react*.16,.176*b,true,sun,.39*c+TAU*ramp(2.031,2.833,t))
         this.sparkle(x,y,.873,2.226,loop(t,2),9)
         if(!single){
           r.group(2.545,2.686+.255*c,-.545,0,0,.187*b,1.226,()=>{
@@ -204,18 +205,18 @@ class Scene extends World{
       }
       case '飞':{
         const roll=ramp(1.978,3.516,t)
-        this.plane(1.174*b,2.114-.398*c,.04+.937*sin(q*2),1.114-.226*pulse(1.839,3.656,t),.24*b,-.687+.313*c,TAU*roll-.254*sin(2*q))
+        this.plane(1.174*b,2.072-.188*c,.04+.937*sin(q*2),1.114-.226*pulse(1.839,3.656,t),.24*b,-.687+.313*c,TAU*roll-.254*sin(2*q))
         for(let j=0;j<4;j++){
           const x=4.96-10*loop(t+j*.576,2.304)
           this.cloud(x,.338+.762*sin(4*j+q),-1.837,.493+j*.134)
         }
-        this.puff(1.174*b-1.811,2.318-.398*c,-1,1.076,loop(t,.75))
+        this.puff(1.174*b-1.811,2.276-.188*c,-1,1.076,loop(t,.75))
         break
       }
       case '二':{
         this.podium(['第三名','第一名','第二名'])
         const up=wave(.576,1.694,4.61,5.759,t),x=-1.365+3.801*up
-        const jump=arc((t-.576)/1.118)+arc((t-4.61)/1.149),y=.057+up*1.119+jump*1.151
+        const jump=arc((t-.576)/1.118)+arc((t-4.61)/1.149),y=.057+up*1.119+jump*.896
         this.bot(x,y,1.48*(1-up),.796,{arms:up*.911+jump,tilt:-.121*b,wow:true,walk:jump*sin(13*q)})
         if(up>.7){
           const v=wave(1.49,1.941,4.424,4.793,t),lift=pulse(2.169,3.835,t)
@@ -252,7 +253,7 @@ class Scene extends World{
         this.bot(x,.045,1.515,.474,{tilt:.071*sin(7*q)*fall,arms:.37+fall,look:-1,nod:-.235,wow:fall>.8})
         for(const [i,[ax,ay]] of apples.entries()){
           const p=i===4?fall:0
-          this.apple(lerp(ax,x,p)+.063*b,lerp(ay,2.152,p)+flip*.575,.521+p*1.238,.489, .181*sin(2*q+i)+p*TAU,i===4)
+          this.apple(lerp(ax,x,p)+.063*b,lerp(ay,2.152,p)+flip*(i===4?.575:.118),.521+p*1.238,.489, .181*sin(2*q+i)+p*TAU,i===4)
         }
         this.sparkle(x,2.339,1.894,.883,(t-2.014)/1.178,7)
         break
@@ -418,33 +419,6 @@ class Scene extends World{
         break
       }
     }
-  }
-  // For lessons without their own playlet, Starbean presents the matching
-  // sculpted example. The mechanism, hands and reaction vary between shows.
-  surprise(prop,t,q){
-    const {r}=this,b=sin(q),kind=(prop?.rank||0)%3
-    const pop=wave(.447,1.263,5.155,5.931,t),hop=pulse(.669,1.554,t)
-    const x=-1.464+.17*b,y=2.336+.134*sin(3*q)
-    const scale=1.826+.182*hop
-    if(kind===0){
-      r.drum('1963b8',x,.175,0,1.817,.351)
-      r.drum('43ddff',x,.391,0,1.644,.125)
-      for(let i=0;i<8;i++)this.gleam(x+1.38*cos(i*TAU/8+q),.541,.96*sin(i*TAU/8+q),.123,sun)
-    }else if(kind===1){
-      this.cloud(-1.5,.238+.152*b,-.178,1.526,'ffdee3')
-      for(const a of sides)this.balloon(-1.53+a*2.033,2.712+.384*b*a,-1.861,.572,a>0?mint:gold,a*.221)
-    }else{
-      r.box('ffb328',x,.267,0,3.065,.554,1.906)
-      r.box('f72b61',x,.26,0,.42,.576,1.928)
-      r.box('ff7f32',x,.556,-.039,3.339,.245,2.12)
-    }
-    this.bot(1.902+.164*b,.033,.061,.961,{yaw:-.361,tilt:.144*sin(3*q),arms:.215+hop,
-      left:.876*pop,look:-1,ears:.419*hop,wow:hop>.46,happy:t>4.143&&t<5.337,jump:hop*.328})
-    if(prop&&r.souvenir(prop,x,y-hop*.055,.212,scale*(.818+.182*pop),-.087+.071*b,.365*sin(q*2),.081*b-.161*hop)){
-      this.sparkle(x,y,.901,2.133,loop(t,3))
-      this.puff(x,.687,.481,1.653,(t-.617)/.819)
-      this.confetti(x,1.671,-.873,1.394,(t-.731)/1.266,11)
-    }else this.star(x,2.4,0,1.376,b*.174,true)
   }
 }
 module.exports=Object.assign(Scene,{loop,wave,rows,apples,balloons})

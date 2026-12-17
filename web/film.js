@@ -1,6 +1,7 @@
 const {ToyStage}=require('./diorama')
 const Jobs=require('./jobs')
-const {items}=require('./stories')
+const {items,prompts}=require('./stories')
+const {reprises,castRoutine}=require('./casting')
 
 // A short cartoon accent at the physical beat, never a loop of spoken
 // instructions. Frequencies sweep into the note instead of using sample files.
@@ -46,6 +47,7 @@ class Film{
       this.canvas=null
     })
     this.scene=new Jobs(new ToyStage(canvas))
+    this.slowFrames=0
   }
   stop(){
     for(const sound of this.tones||[])sound.stop()
@@ -68,17 +70,25 @@ class Film{
     this.host.classList.add('still')
     this.alt?.()
   }
+  cast(d){
+    const actor=items[d.hanzi]?d.hanzi:reprises[d.word]
+    if(actor)return {actor,voice:'j'+this.g.by_char[actor].rank,line:items[actor].joke}
+    const part=castRoutine(d)
+    return {...part,line:prompts[part.voice.slice(4)]}
+  }
   mount(host,d,draw,alt){
     this.stop()
     this.host=host
-    this.h=d.hanzi
+    const part=this.cast(d)
+    this.h=part.actor||d.hanzi
+    this.beat=part.beat||beats[this.h]
     this.draw=draw
     this.alt=alt
     if(!this.canvas){
       try{this.create()}catch{this.scene=null}
     }
     if(!this.scene||this.scene.r.gl.isContextLost())return this.fallback()
-    if(!items[this.h])this.prop={id:d.image,img:this.g.image_for(d.image),rank:d.rank}
+    if(!part.actor)this.prop={...part,id:d.image,img:this.g.image_for(d.image),rank:d.rank,word:d.word}
     this.active=true
     host.prepend(this.canvas)
     this.resize()
@@ -95,8 +105,7 @@ class Film{
   }
   poke(){
     this.react=1
-    const a=beats[this.h]||[1,'pop']
-    this.fx(a[1])
+    this.fx(this.beat[1])
   }
   fx(name,pitch=1,volume=1){
     const {opts,audio}=this.g,ctx=audio.ctx
@@ -122,10 +131,18 @@ class Film{
     if(!this.active||document.hidden||!this.g.pad.has_focus)return
     const now=performance.now(),prev=this.t
     const calm=this.g.opts.calm&&!this.draw
+    if(!this.scene.r.compact){
+      this.slowFrames=dt>.061?this.slowFrames+1:Math.max(0,this.slowFrames-1)
+      if(this.slowFrames>=6){
+        this.scene.r.simplify()
+        this.resize()
+        this.last=0
+      }
+    }
     this.t+=dt*(calm?.52:1)
     this.react=Math.max(0,this.react-dt*1.7)
     if(!this.draw&&!this.mute&&!calm&&this.t<12){
-      const [at,name,rep=6]=beats[this.h]||[1,'pop']
+      const [at,name,rep=6]=this.beat
       if(prev%rep<at%rep&&this.t%rep>=at%rep)this.fx(name,1,.85)
     }
     if(now-this.last>=(calm?58:27))this.paint()

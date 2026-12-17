@@ -151,6 +151,7 @@ class Teacher {
     const {hanzi:h,word:w}=d,skit=items[h]
     const [label,tip]=explain(h,d.strokes)
     this.initial=skit?'k':'m'
+    this.part=this.film.cast(d)
     this.lines=[n,'e'+n,...(skit?['j'+n,'k'+n]:['m'+n,'h'+n]),'s'+n]
     this.elapsed=this.quiet=0
     this.duration=6
@@ -161,7 +162,7 @@ class Teacher {
     const steps=deck.length<2?'':deck.map((x,j)=>btn('card:'+j,`<span>${x.hanzi}</span>`,j===i?'now':j<i?'done':'')).join('')
     const caption={
       m:h+'，'+d.meaning+'。',h:tip,s:d.sentence.replace(w,term(d)),
-      ...(skit?{k:skit.hint,j:skit.joke}:{})
+      j:this.part.line,...(skit?{k:skit.hint}:{})
     }
     const captions=Object.entries(caption).map(([key,line])=>`<span data-cue="${key}" hidden>${line}</span>`).join('')
     const roundTitle=g.travel.active?'星球任务':g.TITLES[g.mode]
@@ -217,7 +218,8 @@ class Teacher {
       $('.english').classList.toggle('reading',id==='e'+d.rank)
       const isSpeech=id.startsWith('j')||id.startsWith('act/')||id===String(d.rank)
       this.film.speak(isSpeech?duration:0)
-      if(/^[jkmhs]\d+$/.test(id))this.caption(id[0])
+      if(id===this.part.voice)this.caption('j')
+      else if(/^[kmhs]\d+$/.test(id))this.caption(id[0])
       else if(id===String(d.rank))this.caption(this.initial)
     })
   }
@@ -285,8 +287,7 @@ class Teacher {
       case 'english':{
         this.hold()
         const d=this.deck[this.index],n=d.rank
-        const joke=items[d.hanzi]?'j'+n:['act/peek','act/tada','act/yip'][n%3]
-        const ids={movie:[joke],word:[n],english:['e'+n],meaning:['m'+n,'h'+n],sentence:['s'+n]}
+        const ids={movie:[this.part.voice],word:[n],english:['e'+n],meaning:['m'+n,'h'+n],sentence:['s'+n]}
         if(a==='movie')this.film.poke()
         if(a==='meaning'||a==='sentence')this.caption(a==='sentence'?'s':'m')
         this.read(ids[a])

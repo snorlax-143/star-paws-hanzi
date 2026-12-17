@@ -99,5 +99,46 @@ module.exports=async function storyWalk(expected){
   press(B);press(B)
   ui.teach([g.by_char.雨],'lookup')
   check(ui.lines.join(',')===[g.by_char.雨.rank,...['e','m','h','s'].map(p=>p+g.by_char.雨.rank)].join(','),'other lessons')
-  return {stories:total,actions:picks,render:ui.film.active?'3D':'fallback',cues:events.length}
+  const samples=new Map()
+  for(const d of g.cards){
+    const part=ui.film.cast(d)
+    check(part.line&&part.voice&&(!part.actor||g.by_char[part.actor]),'missing character voice '+d.word)
+    if(part.kind)samples.set(part.kind,d)
+  }
+  check(samples.size===14,'sets for later lessons')
+  for(const d of samples.values()){
+    ui.teach([d],'lookup')
+    const film=ui.film
+    ui.action('movie')
+    check(events.at(-1)===ui.part.voice,'character voice '+d.word)
+    check(query('.subtitles span:not([hidden])').textContent===ui.part.line,'spoken caption '+d.word)
+    if(film.active){
+      for(const t of [.25,film.beat[0]+.1,3.24,6.11]){
+        film.t=t
+        film.paint()
+        check(film.scene.r.gl.getError()===0,'WebGL loop '+d.word)
+      }
+    }
+  }
+  if(ui.film.active){
+    stage.open(2)
+    stage.play(4)
+    const film=ui.film,r=film.scene.r,width=r.canvas.width
+    const before=stage.job.points[0]
+    for(let i=0;i<8;i++)g.step(.09)
+    film.paint()
+    const after=stage.job.points[0]
+    check(r.compact&&r.canvas.width<width,'adapt to a slow device')
+    check(Math.abs(before.u-after.u)<.002&&Math.abs(before.v-after.v)<.002,'alignment in low resolution')
+    check(film.t>.71&&r.gl.getError()===0,'slow device keeps narration time')
+    ui.teach([g.by_char.字],'lookup')
+    film.paint()
+    check(r.gl.getError()===0,'low-resolution word mesh')
+  }
+  // The reprise shows the same flying plane, but the lesson must teach 机.
+  const other=g.by_char.机
+  ui.teach([other],'lookup')
+  check(ui.film.h==='飞'&&query('.paper span').textContent==='机','new character in familiar word')
+  check(ui.lines[0]===other.rank&&!query('[data-do=storyFor]'),'reprise keeps its own reading')
+  return {stories:total,sets:samples.size,actions:picks,render:ui.film.active?'3D':'fallback',cues:events.length}
 }

@@ -230,10 +230,12 @@ async function boot(){
   if(theater)g.teacher.theater.open(theater[1]?Number(theater[1])-1:undefined)
   let prev=performance.now()
   const frame=now=>{
-    const dt=Math.max(0,Math.min(.05,(now-prev)/1000))
+    const dt=Math.max(0,(now-prev)/1000)
     prev=now
     poll()
-    g.step(dt)
+    // Classroom cartoons keep pace with the audio on slower devices.
+    // Leave the desktop physics timestep limit in place for the seven games.
+    g.step(Math.min(g.teacher.active?.25:.05,dt))
     g.draw()
     requestAnimationFrame(frame)
   }

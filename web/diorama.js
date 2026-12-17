@@ -130,9 +130,9 @@ function halfHeart(side){
   return mesh
 }
 const shapes={
-  large:()=>grid(48,32,ball,ball),
-  ball:()=>grid(28,18,ball,ball),
-  bead:()=>grid(14,9,ball,ball),
+  large:compact=>grid(compact?26:48,compact?18:32,ball,ball),
+  ball:compact=>grid(compact?16:28,compact?11:18,ball,ball),
+  bead:compact=>grid(compact?10:14,compact?7:9,ball,ball),
   block:()=>rounded(.29),pillow:()=>rounded(.57),tile:()=>rounded(.11),
   drum:()=>lathe([[0,-1],[.86,-1],[.96,-.96],[1,-.82],[1,.82],[.96,.96],[.86,1],[0,1]],32),
   stick:()=>lathe([[0,-1],[.96,-1],[1,-.97],[1,.97],[.96,1],[0,1]],12),
@@ -242,8 +242,8 @@ function program(gl,vs,fs){
 // Give the course's existing illustrations a rounded, solid relief. A two-pass
 // distance field puts a bevel on every silhouette (including holes). Both faces
 // share a seam and the resulting geometry casts a real shadow on the stage.
-function relief(ctx,id,img){
-  const n=112,w=img.naturalWidth/8
+function relief(ctx,id,img,n){
+  const w=img.naturalWidth/8
   ctx.clearRect(0,0,w,w)
   ctx.drawImage(img,id%8*w,(id>>3)%8*w,w,w,0,0,w,w)
   const pixels=ctx.getImageData(0,0,w,w)
@@ -365,7 +365,7 @@ class ToyStage {
         gl.texParameteri(gl.TEXTURE_2D,k,v)
       return gl.getParameter(gl.TEXTURE_BINDING_2D)
     }
-    const tex=texture(0)
+    const tex=this.depthMap=texture(0)
     gl.texImage2D(gl.TEXTURE_2D,0,gl.DEPTH_COMPONENT24,this.dim,this.dim,0,gl.DEPTH_COMPONENT,gl.UNSIGNED_INT,null)
     gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_COMPARE_MODE,gl.COMPARE_REF_TO_TEXTURE)
     gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_COMPARE_FUNC,gl.LEQUAL)
@@ -381,6 +381,22 @@ class ToyStage {
     this.brush.width=512;this.brush.height=192
     gl.enable(gl.DEPTH_TEST);gl.enable(gl.CULL_FACE)
     gl.clearColor(0,0,0,0)
+  }
+  // Called once if sustained frame times are too high. Reduce the number of
+  // pixels and triangles without changing the camera, labels or hit areas.
+  simplify(){
+    const gl=this.gl
+    this.compact=true
+    this.canvas.width=608
+    this.dim=512
+    gl.activeTexture(gl.TEXTURE0)
+    gl.bindTexture(gl.TEXTURE_2D,this.depthMap)
+    gl.texImage2D(gl.TEXTURE_2D,0,gl.DEPTH_COMPONENT24,this.dim,this.dim,0,gl.DEPTH_COMPONENT,gl.UNSIGNED_INT,null)
+    gl.activeTexture(gl.TEXTURE1)
+    gl.useProgram(this.lighting)
+    gl.uniform1f(gl.getUniformLocation(this.lighting,'shadeSize'),1/this.dim)
+    for(const id of ['large','ball','bead'])this.shapes.get(id)?.replace(shapes[id](true))
+    this.souvenirId=null
   }
   begin(height=5.45,focus=2,yaw=.035,pitch=.152){
     const {width,height:h}=this.canvas,aspect=width/h
@@ -419,7 +435,7 @@ class ToyStage {
   }
   draw(id,m,c,g=.19,region){
     let batch=this.shapes.get(id)
-    if(!batch)this.shapes.set(id,batch=new ShapeBatch(this.gl,shapes[id]()))
+    if(!batch)this.shapes.set(id,batch=new ShapeBatch(this.gl,shapes[id](this.compact)))
     batch.add(mul(this.matrix,m),c,g,region)
   }
   mesh(id,c,x,y,z,w,h=w,d=w,rx=0,ry=0,rz=0,g=.19){
@@ -455,7 +471,7 @@ class ToyStage {
     const {gl}=this
     if(id!==this.souvenirId){
       const ctx=this.brush.getContext('2d',{willReadFrequently:true})
-      const {pixels,mesh,w}=relief(ctx,id,img)
+      const {pixels,mesh,w}=relief(ctx,id,img,this.compact?77:112)
       let batch=this.shapes.get('souvenir')
       if(batch)batch.replace(mesh)
       else this.shapes.set('souvenir',new ShapeBatch(gl,mesh))

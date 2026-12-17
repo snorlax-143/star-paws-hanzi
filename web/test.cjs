@@ -129,6 +129,9 @@ async function run(){
       console.log('PASS story lessons, jobs, save and controller',result)
       await theater.close()
     }
+    const {p:controls}=await open(false,true)
+    console.log('PASS offline story controls',await require('./test-gestures.cjs')(controls))
+    await controls.close()
     const {p}=await open(true)
     const report=await p.evaluate(require('./test-rules.cjs'))
     console.log('PASS desktop scenarios',report)
